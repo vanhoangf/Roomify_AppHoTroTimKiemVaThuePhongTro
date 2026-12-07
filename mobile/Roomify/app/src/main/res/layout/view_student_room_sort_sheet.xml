@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/student_surface"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+        <View
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@color/student_border_highlight" />
+        <TextView
+            style="@style/TextAppearance.Student.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/student_sort_title" />
+        <TextView
+            style="@style/TextAppearance.Student.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ROOM SCANNER / SORT"
+            android:textColor="@color/student_secondary" />
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:background="@color/student_primary" />
+        <RadioGroup
+            android:id="@+id/sortOptions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical" />
+        <LinearLayout
+            android:id="@+id/distancePanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:background="@drawable/student_bg_glass"
+            android:visibility="gone">
+            <TextView
+                style="@style/TextAppearance.Student.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/student_sort_distance_note"
+                android:textColor="@color/student_text_secondary" />
+            <ProgressBar
+                android:id="@+id/sortUniversityProgress"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center_horizontal"
+                android:indeterminateTint="@color/student_primary"
+                android:visibility="gone" />
+            <Spinner
+                android:id="@+id/sortUniversitySpinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:spinnerMode="dropdown"
+                android:visibility="gone" />
+            <TextView
+                android:id="@+id/tvSortUniversityError"
+                style="@style/TextAppearance.Student.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/student_warning"
+                android:accessibilityLiveRegion="polite"
+                android:visibility="gone" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSortRetry"
+                style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/student_sort_retry"
+                android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSortCancel"
+                style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:minHeight="48dp"
+                android:text="@string/student_sort_cancel" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSortApply"
+                style="@style/Widget.Roomify.Student.Button.Hud"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:minHeight="48dp"
+                android:text="@string/student_sort_apply" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

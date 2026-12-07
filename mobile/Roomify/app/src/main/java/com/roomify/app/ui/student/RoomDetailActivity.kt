@@ -1,6 +1,8 @@
 package com.roomify.app.ui.student
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
@@ -15,15 +17,18 @@ import com.google.android.material.chip.Chip
 import com.roomify.app.R
 import com.roomify.app.data.remote.api.MessagingApi
 import com.roomify.app.data.remote.api.RoomApi
+import com.roomify.app.data.remote.api.StudentRoomContactApi
 import com.roomify.app.data.remote.api.SavedRoomApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.dto.rooms.RoomDetailResponse
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.MessagingRepository
 import com.roomify.app.data.repository.RoomRepository
+import com.roomify.app.data.repository.StudentRoomContactRepository
 import com.roomify.app.data.repository.SavedRoomRepository
 import com.roomify.app.databinding.ActivityRoomDetailBinding
 import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
+import com.roomify.app.ui.common.feedback.TitaniumDialogHelper
 import java.math.BigDecimal
 import java.text.NumberFormat
 import java.util.Locale
@@ -101,6 +106,8 @@ class RoomDetailActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityRoomDetailBinding
     private lateinit var roomRepository: RoomRepository
+    private lateinit var contactRepository: StudentRoomContactRepository
+    private var isLoadingContact = false
     private lateinit var savedRoomRepository: SavedRoomRepository
     private var isRoomSaved = false
     private var isSavingRoom = false
@@ -156,6 +163,9 @@ class RoomDetailActivity : AppCompatActivity() {
         val api = RetrofitClient.createService(RoomApi::class.java)
 
         roomRepository = RoomRepository(api)
+        contactRepository = StudentRoomContactRepository(
+            RetrofitClient.createService(StudentRoomContactApi::class.java)
+        )
 
         savedRoomRepository = SavedRoomRepository(
             RetrofitClient.createService(SavedRoomApi::class.java)
@@ -285,7 +295,70 @@ class RoomDetailActivity : AppCompatActivity() {
         }
     }
 
+    // Liên hệ chủ trọ: lấy số đã được cho phép chia sẻ từ API Student.
+    private fun requestLandlordContact() {
+        val room = currentRoom ?: return
+        if (isLoadingContact) return
+
+        isLoadingContact = true
+        binding.btnCall.isEnabled = false
+
+        lifecycleScope.launch {
+            try {
+                when (val result = contactRepository.getContact(room.roomId)) {
+                    is ApiResult.Success -> {
+                        val phone = result.data?.phone?.trim()
+                        if (phone == null || !Regex("[+]?[0-9]{8,15}").matches(phone)) {
+                            TitaniumFeedbackHelper.info(
+                                activity = this@RoomDetailActivity,
+                                message = "Chủ trọ chưa cung cấp số liên hệ. Bạn có thể nhắn tin."
+                            )
+                        } else if (currentRoom?.roomId == room.roomId) {
+                            TitaniumDialogHelper.confirm(
+                                activity = this@RoomDetailActivity,
+                                title = "Gọi điện cho chủ trọ?",
+                                message = "Bạn muốn liên hệ chủ trọ của ${room.propertyName}?\n\nSố điện thoại: $phone",
+                                confirmLabel = "GỌI ĐIỆN",
+                                cancelLabel = "QUAY LẠI",
+                                type = TitaniumFeedbackHelper.Type.INFORMATION,
+                                onConfirm = { openLandlordDialer(phone) }
+                            )
+                        }
+                    }
+                    is ApiResult.Error -> TitaniumFeedbackHelper.error(
+                        activity = this@RoomDetailActivity,
+                        message = "Không thể tải số liên hệ. Vui lòng thử lại hoặc nhắn tin."
+                    )
+                    ApiResult.Loading -> Unit
+                }
+            } finally {
+                isLoadingContact = false
+                binding.btnCall.isEnabled = currentRoom != null
+            }
+        }
+    }
+
+    // ACTION_DIAL chỉ mở trình quay số, không tự thực hiện cuộc gọi.
+    private fun openLandlordDialer(phone: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", phone, null)))
+        } catch (_: ActivityNotFoundException) {
+            TitaniumFeedbackHelper.warning(
+                activity = this,
+                message = "Thiết bị không có ứng dụng gọi điện."
+            )
+        } catch (_: SecurityException) {
+            TitaniumFeedbackHelper.warning(
+                activity = this,
+                message = "Không thể mở ứng dụng gọi điện trên thiết bị này."
+            )
+        }
+    }
+
     private fun setupListeners() {
+        binding.btnCall.isEnabled = false
+        binding.btnCall.setOnClickListener { requestLandlordContact() }
+
         binding.btnMessage
             .setOnClickListener {
                 openConversation()
@@ -623,7 +696,7 @@ class RoomDetailActivity : AppCompatActivity() {
          * Không bật button giả khi chưa có workflow.
          */
 
-        binding.btnCall.isEnabled = false
+        binding.btnCall.isEnabled = !isLoadingContact
 
         binding.btnMessage.isEnabled = true
 

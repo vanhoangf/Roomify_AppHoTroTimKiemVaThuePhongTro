@@ -1,6 +1,7 @@
 package com.roomify.app.ui.student
 
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.inputmethod.EditorInfo
 import androidx.activity.result.contract.ActivityResultContracts
@@ -12,10 +13,13 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.roomify.app.R
+import com.roomify.app.data.remote.api.CatalogApi
 import com.roomify.app.data.remote.api.RoomApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.network.RetrofitClient
+import com.roomify.app.data.repository.CatalogRepository
 import com.roomify.app.data.repository.RoomRepository
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import com.roomify.app.databinding.ActivityRoomSearchBinding
 import java.math.BigDecimal
 import kotlinx.coroutines.CancellationException
@@ -43,6 +47,12 @@ class RoomSearchActivity : AppCompatActivity() {
 
     private var searchJob: Job? = null
     private var searchVersion = 0
+    private var roomSort = StudentRoomSort.NEWEST
+    private var sortUniversityId: Long? = null
+    private var sortUniversityName: String? = null
+    private var sortSheet: StudentRoomSortSheet? = null
+    private var scrollHelper: StudentRoomSearchScrollHelper? = null
+
 
     // 01. TRẠNG THÁI BỘ LỌC
 
@@ -93,7 +103,18 @@ class RoomSearchActivity : AppCompatActivity() {
         setupListeners()
         setupBottomNavigation()
 
-        val initialKeyword = intent.getStringExtra(EXTRA_KEYWORD).orEmpty()
+        // Khôi phục tiêu chí sắp xếp sau khi Activity được tạo lại.
+        roomSort = StudentRoomSort.fromKey(savedInstanceState?.getString("room_sort"))
+        sortUniversityId = savedInstanceState?.getLong("sort_university_id")?.takeIf { it > 0 }
+        sortUniversityName = savedInstanceState?.getString("sort_university_name")
+        if (roomSort == StudentRoomSort.DISTANCE && sortUniversityId == null) {
+            roomSort = StudentRoomSort.NEWEST
+        }
+        restoreSearchFilters(savedInstanceState)
+        updateSortButton()
+
+        val initialKeyword = savedInstanceState?.getString("search_keyword")
+            ?: intent.getStringExtra(EXTRA_KEYWORD).orEmpty()
 
         binding.edtKeyword.setText(initialKeyword)
 
@@ -147,6 +168,22 @@ class RoomSearchActivity : AppCompatActivity() {
 
             setHasFixedSize(false)
         }
+
+        // Chỉ đổi bố cục ngang; giao diện dọc giữ nguyên XML và Adapter.
+        if (resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+            scrollHelper = StudentRoomSearchScrollHelper(binding, roomAdapter)
+        }
+    }
+
+    // Ở chế độ ngang, RecyclerView còn chứa công cụ tìm kiếm và trạng thái.
+    // Không ẩn cả RecyclerView khi đang tải, không có kết quả hoặc có lỗi.
+    private fun setRoomResultsVisible(visible: Boolean) {
+        val helper = scrollHelper
+        if (helper != null) {
+            helper.setRoomsVisible(visible)
+        } else {
+            binding.rvSearchRooms.isVisible = visible
+        }
     }
 
     private fun openRoomDetail(roomId: Long) {
@@ -183,6 +220,11 @@ class RoomSearchActivity : AppCompatActivity() {
                 openFilter()
             }
 
+        binding.btnSort.setOnClickListener {
+            hideKeyboard()
+            openSortSheet()
+        }
+
         binding.edtKeyword
             .setOnEditorActionListener {
                 _, actionId, _ ->
@@ -206,6 +248,72 @@ class RoomSearchActivity : AppCompatActivity() {
             .setOnClickListener {
                 scheduleSearch(immediate = true)
             }
+    }
+
+    // 06B. SẮP XẾP PHÒNG — ST-05
+
+    private fun openSortSheet() {
+        sortSheet?.dismiss()
+        sortSheet = StudentRoomSortSheet(
+            activity = this,
+            catalogRepository = CatalogRepository(
+                RetrofitClient.createService(CatalogApi::class.java)
+            ),
+            currentSort = roomSort,
+            currentUniversityId = sortUniversityId,
+            onApply = { sort, university ->
+                roomSort = sort
+                sortUniversityId = university?.universityId
+                sortUniversityName = university?.universityName
+                updateSortButton()
+                scheduleSearch(immediate = true)
+            }
+        ).also { it.show() }
+    }
+
+    private fun updateSortButton() {
+        val label = getString(roomSort.label)
+        binding.btnSort.text = getString(R.string.student_sort_button, label)
+        binding.btnSort.contentDescription = binding.btnSort.text
+        binding.tvSortLocation.isVisible = roomSort == StudentRoomSort.DISTANCE
+        binding.tvSortLocation.text = getString(
+            R.string.student_sort_location_summary,
+            sortUniversityName.orEmpty()
+        )
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString("room_sort", roomSort.key)
+        outState.putLong("sort_university_id", sortUniversityId ?: -1L)
+        outState.putString("sort_university_name", sortUniversityName)
+        outState.putString("search_keyword", binding.edtKeyword.text?.toString())
+        filterProvinceId?.let { outState.putInt("sort_filter_province", it) }
+        filterWardId?.let { outState.putInt("sort_filter_ward", it) }
+        filterPropertyTypeId?.let { outState.putInt("sort_filter_type", it) }
+        filterMinPrice?.let { outState.putLong("sort_filter_min_price", it) }
+        filterMaxPrice?.let { outState.putLong("sort_filter_max_price", it) }
+        outState.putString("sort_filter_min_area", filterMinArea?.toPlainString())
+        outState.putString("sort_filter_max_area", filterMaxArea?.toPlainString())
+        outState.putIntArray("sort_filter_amenities", filterAmenityIds.toIntArray())
+    }
+
+    private fun restoreSearchFilters(state: Bundle?) {
+        if (state == null) return
+        filterProvinceId = state.getInt("sort_filter_province").takeIf { state.containsKey("sort_filter_province") }
+        filterWardId = state.getInt("sort_filter_ward").takeIf { state.containsKey("sort_filter_ward") }
+        filterPropertyTypeId = state.getInt("sort_filter_type").takeIf { state.containsKey("sort_filter_type") }
+        filterMinPrice = state.getLong("sort_filter_min_price").takeIf { state.containsKey("sort_filter_min_price") }
+        filterMaxPrice = state.getLong("sort_filter_max_price").takeIf { state.containsKey("sort_filter_max_price") }
+        filterMinArea = state.getString("sort_filter_min_area")?.toBigDecimalOrNull()
+        filterMaxArea = state.getString("sort_filter_max_area")?.toBigDecimalOrNull()
+        filterAmenityIds = state.getIntArray("sort_filter_amenities")?.toList().orEmpty()
+    }
+
+    override fun onDestroy() {
+        sortSheet?.dismiss()
+        sortSheet = null
+        super.onDestroy()
     }
 
     // 07. MỞ BỘ LỌC
@@ -452,7 +560,10 @@ class RoomSearchActivity : AppCompatActivity() {
 
                 page = 1,
 
-                pageSize = 20
+                pageSize = 20,
+                sortBy = roomSort.key,
+                universityId = sortUniversityId.takeIf { roomSort == StudentRoomSort.DISTANCE },
+                radiusKm = StudentRoomSort.DISTANCE_RADIUS_KM.takeIf { roomSort == StudentRoomSort.DISTANCE }
             )
 
             if (
@@ -472,16 +583,23 @@ class RoomSearchActivity : AppCompatActivity() {
                     ?.totalCount
                         ?: rooms.size
 
-                    roomAdapter
-                        .submitList(rooms)
+                    if (scrollHelper != null) {
+                        // Chỉ gắn kết quả mới sau khi ListAdapter cập nhật xong.
+                        roomAdapter.submitList(rooms) {
+                            if (version == searchVersion && !isFinishing && !isDestroyed) {
+                                setRoomResultsVisible(rooms.isNotEmpty())
+                            }
+                        }
+                    } else {
+                        roomAdapter.submitList(rooms)
+                    }
 
                     binding.tvResultCount.text = "Hiển thị " +
                     "${rooms.size}/" +
                     "$totalCount phòng"
 
                     if (rooms.isEmpty()) {
-                        binding.rvSearchRooms
-                            .isVisible = false
+                        setRoomResultsVisible(false)
 
                         binding.stateContainer
                             .isVisible = true
@@ -502,8 +620,9 @@ class RoomSearchActivity : AppCompatActivity() {
                         }
 
                     } else {
-                        binding.rvSearchRooms
-                            .isVisible = true
+                        if (scrollHelper == null) {
+                            setRoomResultsVisible(true)
+                        }
 
                         binding.stateContainer
                             .isVisible = false
@@ -511,10 +630,20 @@ class RoomSearchActivity : AppCompatActivity() {
                 }
 
                 is ApiResult.Error -> {
-                    showError(
-                        "Không thể tải danh sách phòng.\n" +
-                        "Vui lòng kiểm tra kết nối và thử lại."
-                    )
+                    val locationError = roomSort == StudentRoomSort.DISTANCE &&
+                        result.exception.errorCode in setOf(
+                            "UNIVERSITY_LOCATION_UNAVAILABLE", "UNIVERSITY_NOT_FOUND", "UNIVERSITY_REQUIRED"
+                        )
+                    if (locationError) {
+                        val message = "Không thể sắp xếp theo trường này. Vui lòng chọn trường khác hoặc kiểu sắp xếp khác."
+                        showError(message)
+                        TitaniumFeedbackHelper.warning(this, message)
+                    } else {
+                        showError(
+                            "Không thể tải danh sách phòng.\n" +
+                                "Vui lòng kiểm tra kết nối và thử lại."
+                        )
+                    }
                 }
 
                 ApiResult.Loading -> Unit
@@ -551,8 +680,7 @@ class RoomSearchActivity : AppCompatActivity() {
         binding.progressSearch
             .isVisible = true
 
-        binding.rvSearchRooms
-            .isVisible = false
+        setRoomResultsVisible(false)
 
         binding.stateContainer
             .isVisible = false
@@ -566,8 +694,7 @@ class RoomSearchActivity : AppCompatActivity() {
                 emptyList()
             )
 
-        binding.rvSearchRooms
-            .isVisible = false
+        setRoomResultsVisible(false)
 
         binding.stateContainer
             .isVisible = true

@@ -156,6 +156,24 @@
                 app:icon="@drawable/student_ic_filter"
                 app:iconGravity="textStart" />
         </LinearLayout>
+        <!-- ST-05: nút sắp xếp độc lập, không thu hẹp nút bộ lọc. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSort"
+            style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/student_sort_newest"
+            android:textAllCaps="false"
+            app:icon="@drawable/student_ic_sort"
+            app:iconGravity="textStart" />
+        <TextView
+            android:id="@+id/tvSortLocation"
+            style="@style/TextAppearance.Student.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:textColor="@color/student_text_secondary" />
     </LinearLayout>
     <!-- ===================================================== -->
     <!-- 02. NỘI DUNG -->
