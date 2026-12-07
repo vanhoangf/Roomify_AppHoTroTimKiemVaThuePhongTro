@@ -17,6 +17,7 @@ import com.roomify.app.data.remote.dto.rentals.CreateRentalRequestRequest
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.RentalRequestRepository
 import com.roomify.app.databinding.ActivityRentalRequestBinding
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -236,11 +237,10 @@ class RentalRequestActivity : AppCompatActivity() {
 
         if (moveInDate == null) {
 
-            Toast.makeText(
-                this,
-                "Vui lòng chọn ngày dự kiến chuyển vào.",
-                Toast.LENGTH_SHORT
-            ).show()
+            TitaniumFeedbackHelper.warning(
+                activity = this,
+                message = "Vui lòng chọn ngày dự kiến chuyển vào."
+            )
 
             return
         }
@@ -337,17 +337,11 @@ class RentalRequestActivity : AppCompatActivity() {
 
                     is ApiResult.Success -> {
 
-                        Toast.makeText(
-                            this@RentalRequestActivity,
-                            "Đã gửi yêu cầu thuê phòng.",
-                            Toast.LENGTH_LONG
-                        ).show()
-
                         startActivity(
                             Intent(
                                 this@RentalRequestActivity,
                                 MyRentalRequestsActivity::class.java
-                            )
+                            ).putExtra("roomify.student.feedback.submitted", true)
                         )
 
                         finish()
@@ -355,11 +349,10 @@ class RentalRequestActivity : AppCompatActivity() {
 
                     is ApiResult.Error -> {
 
-                        Toast.makeText(
-                            this@RentalRequestActivity,
-                            result.exception.message,
-                            Toast.LENGTH_LONG
-                        ).show()
+                        TitaniumFeedbackHelper.error(
+                            activity = this@RentalRequestActivity,
+                            message = result.exception.message
+                        )
                     }
 
                     ApiResult.Loading -> Unit

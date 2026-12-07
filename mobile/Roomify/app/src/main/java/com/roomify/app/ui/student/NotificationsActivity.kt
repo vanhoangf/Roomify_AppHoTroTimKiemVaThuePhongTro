@@ -2,7 +2,6 @@ package com.roomify.app.ui.student
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -16,6 +15,7 @@ import com.roomify.app.data.remote.dto.notifications.NotificationResponse
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.NotificationRepository
 import com.roomify.app.databinding.ActivityNotificationsBinding
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import kotlinx.coroutines.launch
 import java.util.Locale
 
@@ -194,11 +194,10 @@ class NotificationsActivity : AppCompatActivity() {
 
                 is ApiResult.Error -> {
 
-                    Toast.makeText(
-                        this@NotificationsActivity,
-                        result.exception.message,
-                        Toast.LENGTH_LONG
-                    ).show()
+                    TitaniumFeedbackHelper.error(
+                        activity = this@NotificationsActivity,
+                        message = result.exception.message
+                    )
                 }
 
                 ApiResult.Loading ->
@@ -235,11 +234,10 @@ class NotificationsActivity : AppCompatActivity() {
 
             else -> {
 
-                Toast.makeText(
-                    this,
-                    "Đã đánh dấu thông báo là đã đọc.",
-                    Toast.LENGTH_SHORT
-                ).show()
+                TitaniumFeedbackHelper.success(
+                    activity = this,
+                    message = "Đã đánh dấu thông báo là đã đọc."
+                )
             }
         }
     }
@@ -255,11 +253,10 @@ class NotificationsActivity : AppCompatActivity() {
 
                 is ApiResult.Success -> {
 
-                    Toast.makeText(
-                        this@NotificationsActivity,
-                        "Đã đánh dấu tất cả là đã đọc.",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    TitaniumFeedbackHelper.success(
+                        activity = this@NotificationsActivity,
+                        message = "Đã đánh dấu tất cả là đã đọc."
+                    )
 
                     loadNotifications()
                 }
@@ -268,11 +265,10 @@ class NotificationsActivity : AppCompatActivity() {
 
                     binding.btnReadAll.isEnabled = true
 
-                    Toast.makeText(
-                        this@NotificationsActivity,
-                        result.exception.message,
-                        Toast.LENGTH_LONG
-                    ).show()
+                    TitaniumFeedbackHelper.error(
+                        activity = this@NotificationsActivity,
+                        message = result.exception.message
+                    )
                 }
 
                 ApiResult.Loading ->

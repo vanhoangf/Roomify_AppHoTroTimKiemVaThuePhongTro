@@ -2,14 +2,12 @@ package com.roomify.app.ui.student
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.roomify.app.R
 import com.roomify.app.data.remote.api.SavedRoomApi
 import com.roomify.app.data.remote.common.ApiResult
@@ -17,6 +15,8 @@ import com.roomify.app.data.remote.dto.savedrooms.SavedRoomResponse
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.SavedRoomRepository
 import com.roomify.app.databinding.ActivitySavedRoomsBinding
+import com.roomify.app.ui.common.feedback.TitaniumDialogHelper
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import kotlinx.coroutines.launch
 
 class SavedRoomsActivity : AppCompatActivity() {
@@ -208,19 +208,17 @@ class SavedRoomsActivity : AppCompatActivity() {
     // 08. XÁC NHẬN BỎ LƯU
 
     private fun confirmRemove(room: SavedRoomResponse) {
-        MaterialAlertDialogBuilder(this)
-            .setTitle("Bỏ lưu phòng?")
-            .setMessage(
-                "Bạn có muốn bỏ \"${room.title}\" khỏi danh sách đã lưu?"
-            )
-                .setNegativeButton(
-                    "Không",
-                    null
-                )
-                    .setPositiveButton("Bỏ lưu") { _, _ ->
-                        removeRoom(room.roomId)
-                    }
-                        .show()
+        TitaniumDialogHelper.confirm(
+            activity = this,
+            title = "Bỏ lưu phòng?",
+            message = "Bạn có muốn bỏ \"${room.title}\" khỏi danh sách đã lưu?",
+            confirmLabel = "Bỏ lưu",
+            cancelLabel = "Không",
+            type = TitaniumFeedbackHelper.Type.WARNING,
+            onConfirm = {
+                removeRoom(room.roomId)
+            }
+        )
     }
 
     private fun removeRoom(roomId: Long) {
@@ -229,21 +227,19 @@ class SavedRoomsActivity : AppCompatActivity() {
                 val result = repository.deleteSavedRoom(roomId)
             ) {
                 is ApiResult.Success -> {
-                    Toast.makeText(
-                        this@SavedRoomsActivity,
-                        "Đã bỏ lưu phòng.",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    TitaniumFeedbackHelper.success(
+                        activity = this@SavedRoomsActivity,
+                        message = "Đã bỏ lưu phòng."
+                    )
 
                     loadSavedRooms()
                 }
 
                 is ApiResult.Error -> {
-                    Toast.makeText(
-                        this@SavedRoomsActivity,
-                        result.exception.message,
-                        Toast.LENGTH_LONG
-                    ).show()
+                    TitaniumFeedbackHelper.error(
+                        activity = this@SavedRoomsActivity,
+                        message = result.exception.message
+                    )
                 }
 
                 ApiResult.Loading ->

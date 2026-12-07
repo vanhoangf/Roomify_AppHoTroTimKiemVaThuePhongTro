@@ -2,14 +2,12 @@ package com.roomify.app.ui.student
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.roomify.app.R
 import com.roomify.app.data.remote.api.RentalRequestApi
 import com.roomify.app.data.remote.common.ApiResult
@@ -17,6 +15,8 @@ import com.roomify.app.data.remote.dto.rentals.RentalRequestResponse
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.RentalRequestRepository
 import com.roomify.app.databinding.ActivityMyRentalRequestsBinding
+import com.roomify.app.ui.common.feedback.TitaniumDialogHelper
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import kotlinx.coroutines.launch
 
 /**
@@ -43,6 +43,15 @@ class MyRentalRequestsActivity : AppCompatActivity() {
         setupListeners()
 
         loadRequests()
+    }
+
+    // Chỉ hiển thị phản hồi một lần sau khi màn hình đích đã sẵn sàng.
+    override fun onResume() {
+        super.onResume()
+        if (intent.getBooleanExtra("roomify.student.feedback.submitted", false)) {
+            intent.removeExtra("roomify.student.feedback.submitted")
+            TitaniumFeedbackHelper.success(this, "Đã gửi yêu cầu thuê phòng.")
+        }
     }
 
     private fun setupInsets() {
@@ -187,20 +196,17 @@ class MyRentalRequestsActivity : AppCompatActivity() {
         item: RentalRequestResponse
     ) {
 
-        MaterialAlertDialogBuilder(this)
-            .setTitle("Hủy yêu cầu thuê?")
-            .setMessage(
-                "Bạn có chắc muốn hủy yêu cầu thuê \"${item.roomTitle}\"?"
-            )
-            .setNegativeButton(
-                "Không",
-                null
-            )
-            .setPositiveButton("Hủy yêu cầu") { _, _ ->
-
+        TitaniumDialogHelper.confirm(
+            activity = this,
+            title = "Hủy yêu cầu thuê?",
+            message = "Bạn có chắc muốn hủy yêu cầu thuê \"${item.roomTitle}\"?",
+            confirmLabel = "Hủy yêu cầu",
+            cancelLabel = "Không",
+            type = TitaniumFeedbackHelper.Type.WARNING,
+            onConfirm = {
                 cancelRequest(item.rentalRequestId)
             }
-            .show()
+        )
     }
 
     private fun cancelRequest(
@@ -216,22 +222,20 @@ class MyRentalRequestsActivity : AppCompatActivity() {
 
                 is ApiResult.Success -> {
 
-                    Toast.makeText(
-                        this@MyRentalRequestsActivity,
-                        "Đã hủy yêu cầu thuê.",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    TitaniumFeedbackHelper.success(
+                        activity = this@MyRentalRequestsActivity,
+                        message = "Đã hủy yêu cầu thuê."
+                    )
 
                     loadRequests()
                 }
 
                 is ApiResult.Error -> {
 
-                    Toast.makeText(
-                        this@MyRentalRequestsActivity,
-                        result.exception.message,
-                        Toast.LENGTH_LONG
-                    ).show()
+                    TitaniumFeedbackHelper.error(
+                        activity = this@MyRentalRequestsActivity,
+                        message = result.exception.message
+                    )
                 }
 
                 ApiResult.Loading ->

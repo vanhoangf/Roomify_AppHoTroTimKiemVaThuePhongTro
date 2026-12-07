@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nhãn HUD và khóa lưu banner đang hiển thị trên content host. -->
+    <string name="student_feedback_success" translatable="false">SUCCESS</string>
+    <string name="student_feedback_information" translatable="false">INFORMATION</string>
+    <string name="student_feedback_warning" translatable="false">WARNING</string>
+    <string name="student_feedback_error" translatable="false">ERROR</string>
+    <string name="student_feedback_close">Đóng thông báo</string>
+    <item name="student_feedback_active" type="id" />
+</resources>

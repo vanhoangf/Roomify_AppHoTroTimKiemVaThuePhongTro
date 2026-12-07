@@ -2,7 +2,6 @@ package com.roomify.app.ui.student
 
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -14,6 +13,7 @@ import com.roomify.app.data.remote.dto.reviews.ReviewResponse
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.ReviewRepository
 import com.roomify.app.databinding.ActivityCreateReviewBinding
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import kotlinx.coroutines.launch
 
 class CreateReviewActivity : AppCompatActivity() {
@@ -181,11 +181,10 @@ class CreateReviewActivity : AppCompatActivity() {
                 .toInt()
 
         if (rating !in 1..5) {
-            Toast.makeText(
-                this,
-                "Vui lòng chọn số sao đánh giá.",
-                Toast.LENGTH_SHORT
-            ).show()
+            TitaniumFeedbackHelper.warning(
+                activity = this,
+                message = "Vui lòng chọn số sao đánh giá."
+            )
 
             return
         }
@@ -213,11 +212,10 @@ class CreateReviewActivity : AppCompatActivity() {
                         )
                 ) {
                     is ApiResult.Success -> {
-                        Toast.makeText(
-                            this@CreateReviewActivity,
-                            "Cảm ơn bạn đã đánh giá.",
-                            Toast.LENGTH_LONG
-                        ).show()
+                        TitaniumFeedbackHelper.success(
+                            activity = this@CreateReviewActivity,
+                            message = "Cảm ơn bạn đã đánh giá."
+                        )
 
                         result.data?.let {
                             showExistingReview(it)
@@ -225,11 +223,10 @@ class CreateReviewActivity : AppCompatActivity() {
                     }
 
                     is ApiResult.Error -> {
-                        Toast.makeText(
-                            this@CreateReviewActivity,
-                            result.exception.message,
-                            Toast.LENGTH_LONG
-                        ).show()
+                        TitaniumFeedbackHelper.error(
+                            activity = this@CreateReviewActivity,
+                            message = result.exception.message
+                        )
                     }
 
                     ApiResult.Loading ->

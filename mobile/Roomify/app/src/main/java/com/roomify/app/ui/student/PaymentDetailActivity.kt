@@ -10,7 +10,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.roomify.app.R
 import com.roomify.app.data.remote.api.PaymentApi
 import com.roomify.app.data.remote.common.ApiResult
@@ -19,6 +18,8 @@ import com.roomify.app.data.remote.dto.payments.SubmitPaymentRequest
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.PaymentRepository
 import com.roomify.app.databinding.ActivityPaymentDetailBinding
+import com.roomify.app.ui.common.feedback.TitaniumDialogHelper
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.time.LocalDate
@@ -511,11 +512,10 @@ class PaymentDetailActivity : AppCompatActivity() {
 
                     is ApiResult.Success -> {
 
-                        Toast.makeText(
-                            this@PaymentDetailActivity,
-                            "Đã gửi thông tin thanh toán.",
-                            Toast.LENGTH_LONG
-                        ).show()
+                        TitaniumFeedbackHelper.success(
+                            activity = this@PaymentDetailActivity,
+                            message = "Đã gửi thông tin thanh toán."
+                        )
 
                         result.data
                             ?.let {
@@ -525,11 +525,10 @@ class PaymentDetailActivity : AppCompatActivity() {
 
                     is ApiResult.Error -> {
 
-                        Toast.makeText(
-                            this@PaymentDetailActivity,
-                            result.exception.message,
-                            Toast.LENGTH_LONG
-                        ).show()
+                        TitaniumFeedbackHelper.error(
+                            activity = this@PaymentDetailActivity,
+                            message = result.exception.message
+                        )
                     }
 
                     ApiResult.Loading ->
@@ -546,24 +545,17 @@ class PaymentDetailActivity : AppCompatActivity() {
     }
 
     private fun confirmCancel() {
-        MaterialAlertDialogBuilder(this)
-            .setTitle(
-                "Hủy khoản thanh toán?"
-            )
-            .setMessage(
-                "Bạn có chắc muốn hủy khoản thanh toán này?"
-            )
-            .setNegativeButton(
-                "Không",
-                null
-            )
-            .setPositiveButton(
-                "Hủy"
-            ) { _, _ ->
-
+        TitaniumDialogHelper.confirm(
+            activity = this,
+            title = "Hủy khoản thanh toán?",
+            message = "Bạn có chắc muốn hủy khoản thanh toán này?",
+            confirmLabel = "Hủy",
+            cancelLabel = "Không",
+            type = TitaniumFeedbackHelper.Type.WARNING,
+            onConfirm = {
                 cancelPayment()
             }
-            .show()
+        )
     }
 
     private fun cancelPayment() {
@@ -579,11 +571,10 @@ class PaymentDetailActivity : AppCompatActivity() {
 
                     is ApiResult.Success -> {
 
-                        Toast.makeText(
-                            this@PaymentDetailActivity,
-                            "Đã hủy khoản thanh toán.",
-                            Toast.LENGTH_SHORT
-                        ).show()
+                        TitaniumFeedbackHelper.success(
+                            activity = this@PaymentDetailActivity,
+                            message = "Đã hủy khoản thanh toán."
+                        )
 
                         result.data
                             ?.let {
@@ -593,11 +584,10 @@ class PaymentDetailActivity : AppCompatActivity() {
 
                     is ApiResult.Error -> {
 
-                        Toast.makeText(
-                            this@PaymentDetailActivity,
-                            result.exception.message,
-                            Toast.LENGTH_LONG
-                        ).show()
+                        TitaniumFeedbackHelper.error(
+                            activity = this@PaymentDetailActivity,
+                            message = result.exception.message
+                        )
                     }
 
                     ApiResult.Loading ->

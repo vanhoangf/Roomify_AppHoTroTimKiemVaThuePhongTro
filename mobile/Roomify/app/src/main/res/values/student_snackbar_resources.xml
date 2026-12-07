@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Khóa quản lý Snackbar riêng, không ghi đè banner ở bước 4.2. -->
+    <item name="student_snackbar_active" type="id" />
+</resources>

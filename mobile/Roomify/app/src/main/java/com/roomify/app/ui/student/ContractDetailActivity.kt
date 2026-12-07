@@ -13,7 +13,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.roomify.app.R
 import com.roomify.app.data.remote.api.RentalContractApi
 import com.roomify.app.data.remote.common.ApiResult
@@ -21,6 +20,8 @@ import com.roomify.app.data.remote.dto.contracts.RentalContractResponse
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.RentalContractRepository
 import com.roomify.app.databinding.ActivityContractDetailBinding
+import com.roomify.app.ui.common.feedback.TitaniumDialogHelper
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.time.LocalDate
@@ -508,11 +509,10 @@ class ContractDetailActivity : AppCompatActivity() {
             exception: Exception
         ) {
 
-            Toast.makeText(
-                this,
-                "Không thể mở file hợp đồng.",
-                Toast.LENGTH_LONG
-            ).show()
+            TitaniumFeedbackHelper.error(
+                activity = this,
+                message = "Không thể mở file hợp đồng."
+            )
         }
     }
 
@@ -520,24 +520,17 @@ class ContractDetailActivity : AppCompatActivity() {
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun confirmActivate() {
-        MaterialAlertDialogBuilder(this)
-            .setTitle(
-                "Kích hoạt hợp đồng?"
-            )
-            .setMessage(
-                "Sau khi kích hoạt, phòng sẽ được ghi nhận là đã thuê."
-            )
-            .setNegativeButton(
-                "Để sau",
-                null
-            )
-            .setPositiveButton(
-                "Kích hoạt"
-            ) { _, _ ->
-
+        TitaniumDialogHelper.confirm(
+            activity = this,
+            title = "Kích hoạt hợp đồng?",
+            message = "Sau khi kích hoạt, phòng sẽ được ghi nhận là đã thuê.",
+            confirmLabel = "Kích hoạt",
+            cancelLabel = "Để sau",
+            type = TitaniumFeedbackHelper.Type.INFORMATION,
+            onConfirm = {
                 activate()
             }
-            .show()
+        )
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -554,11 +547,10 @@ class ContractDetailActivity : AppCompatActivity() {
 
                     is ApiResult.Success -> {
 
-                        Toast.makeText(
-                            this@ContractDetailActivity,
-                            "Hợp đồng đã được kích hoạt.",
-                            Toast.LENGTH_SHORT
-                        ).show()
+                        TitaniumFeedbackHelper.success(
+                            activity = this@ContractDetailActivity,
+                            message = "Hợp đồng đã được kích hoạt."
+                        )
 
                         result.data
                             ?.let {
@@ -569,11 +561,10 @@ class ContractDetailActivity : AppCompatActivity() {
 
                     is ApiResult.Error -> {
 
-                        Toast.makeText(
-                            this@ContractDetailActivity,
-                            result.exception.message,
-                            Toast.LENGTH_LONG
-                        ).show()
+                        TitaniumFeedbackHelper.error(
+                            activity = this@ContractDetailActivity,
+                            message = result.exception.message
+                        )
                     }
 
                     ApiResult.Loading -> {
@@ -592,24 +583,17 @@ class ContractDetailActivity : AppCompatActivity() {
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun confirmCancel() {
-        MaterialAlertDialogBuilder(this)
-            .setTitle(
-                "Hủy hợp đồng?"
-            )
-            .setMessage(
-                "Bạn có chắc muốn hủy hợp đồng này?"
-            )
-            .setNegativeButton(
-                "Không",
-                null
-            )
-            .setPositiveButton(
-                "Hủy hợp đồng"
-            ) { _, _ ->
-
+        TitaniumDialogHelper.confirm(
+            activity = this,
+            title = "Hủy hợp đồng?",
+            message = "Bạn có chắc muốn hủy hợp đồng này?",
+            confirmLabel = "Hủy hợp đồng",
+            cancelLabel = "Không",
+            type = TitaniumFeedbackHelper.Type.WARNING,
+            onConfirm = {
                 cancel()
             }
-            .show()
+        )
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -626,11 +610,10 @@ class ContractDetailActivity : AppCompatActivity() {
 
                     is ApiResult.Success -> {
 
-                        Toast.makeText(
-                            this@ContractDetailActivity,
-                            "Đã hủy hợp đồng.",
-                            Toast.LENGTH_SHORT
-                        ).show()
+                        TitaniumFeedbackHelper.success(
+                            activity = this@ContractDetailActivity,
+                            message = "Đã hủy hợp đồng."
+                        )
 
                         result.data
                             ?.let {
@@ -641,11 +624,10 @@ class ContractDetailActivity : AppCompatActivity() {
 
                     is ApiResult.Error -> {
 
-                        Toast.makeText(
-                            this@ContractDetailActivity,
-                            result.exception.message,
-                            Toast.LENGTH_LONG
-                        ).show()
+                        TitaniumFeedbackHelper.error(
+                            activity = this@ContractDetailActivity,
+                            message = result.exception.message
+                        )
                     }
 
                     ApiResult.Loading -> {

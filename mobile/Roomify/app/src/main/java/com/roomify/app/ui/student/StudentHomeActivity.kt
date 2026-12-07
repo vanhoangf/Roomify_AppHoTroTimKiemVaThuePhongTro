@@ -3,7 +3,6 @@ package com.roomify.app.ui.student
 import android.content.Intent
 import android.os.Bundle
 import android.view.inputmethod.EditorInfo
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -21,6 +20,7 @@ import com.roomify.app.data.repository.RoomRepository
 import com.roomify.app.data.repository.SavedRoomRepository
 import com.roomify.app.databinding.ActivityStudentHomeBinding
 import com.roomify.app.ui.common.RoleSessionGuard
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -202,17 +202,26 @@ class StudentHomeActivity : AppCompatActivity() {
                     is ApiResult.Success -> {
                         val current = savedIds.orEmpty()
                         savedIds = if (wasSaved) current - roomId else current + roomId
-                        Toast.makeText(this@StudentHomeActivity, if (wasSaved) "Đã bỏ lưu phòng." else "Đã lưu phòng.", Toast.LENGTH_SHORT).show()
+                        TitaniumFeedbackHelper.success(
+                            activity = this@StudentHomeActivity,
+                            message = if (wasSaved) "Đã bỏ lưu phòng." else "Đã lưu phòng."
+                        )
                     }
                     is ApiResult.Error -> {
-                        Toast.makeText(this@StudentHomeActivity, result.exception.message, Toast.LENGTH_LONG).show()
+                        TitaniumFeedbackHelper.error(
+                            activity = this@StudentHomeActivity,
+                            message = result.exception.message
+                        )
                         refreshFavoritesPending = true
                     }
                     ApiResult.Loading -> Unit
                 }
             } catch (e: CancellationException) { throw e }
             catch (e: Exception) {
-                Toast.makeText(this@StudentHomeActivity, "Không thể cập nhật phòng yêu thích.", Toast.LENGTH_SHORT).show()
+                TitaniumFeedbackHelper.error(
+                    activity = this@StudentHomeActivity,
+                    message = "Không thể cập nhật phòng yêu thích."
+                )
                 refreshFavoritesPending = true
             } finally {
                 busyIds.remove(roomId)
@@ -247,7 +256,10 @@ class StudentHomeActivity : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         RoleSessionGuard.verify(activity = this, expectedRole = "STUDENT", onNetworkError = { message ->
-            Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+            TitaniumFeedbackHelper.error(
+                activity = this,
+                message = message
+            )
         })
     }
 }

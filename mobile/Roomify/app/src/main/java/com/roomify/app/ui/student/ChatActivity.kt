@@ -1,7 +1,6 @@
 package com.roomify.app.ui.student
 
 import android.os.Bundle
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -11,6 +10,7 @@ import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.MessagingRepository
 import com.roomify.app.databinding.ActivityChatBinding
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -169,11 +169,10 @@ class ChatActivity : AppCompatActivity() {
 
                     if (adapter.itemCount == 0) {
 
-                        Toast.makeText(
-                            this@ChatActivity,
-                            result.exception.message,
-                            Toast.LENGTH_LONG
-                        ).show()
+                        TitaniumFeedbackHelper.error(
+                            activity = this@ChatActivity,
+                            message = result.exception.message
+                        )
                     }
                 }
 
@@ -224,11 +223,10 @@ class ChatActivity : AppCompatActivity() {
 
                     is ApiResult.Error -> {
 
-                        Toast.makeText(
-                            this@ChatActivity,
-                            result.exception.message,
-                            Toast.LENGTH_LONG
-                        ).show()
+                        TitaniumFeedbackHelper.error(
+                            activity = this@ChatActivity,
+                            message = result.exception.message
+                        )
                     }
 
                     ApiResult.Loading ->

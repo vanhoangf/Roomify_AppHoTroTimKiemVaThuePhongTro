@@ -17,6 +17,7 @@ import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.UserRepository
 import com.roomify.app.databinding.ActivityStudentAccountBinding
 import com.roomify.app.ui.common.LogoutHandler
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import kotlinx.coroutines.launch
 
 class StudentAccountActivity : AppCompatActivity() {
@@ -131,7 +132,10 @@ class StudentAccountActivity : AppCompatActivity() {
         binding.btnLogout.setOnClickListener {
             LogoutHandler.logout(
                 activity = this,
-                logoutButton = binding.btnLogout
+                logoutButton = binding.btnLogout,
+                onErrorFeedback = { message ->
+                    TitaniumFeedbackHelper.error(this, message)
+                }
             )
         }
     }

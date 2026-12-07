@@ -9,7 +9,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.chip.Chip
-import com.google.android.material.snackbar.Snackbar
 import com.roomify.app.R
 import com.roomify.app.data.remote.api.CatalogApi
 import com.roomify.app.data.remote.common.ApiResult
@@ -20,6 +19,8 @@ import com.roomify.app.data.remote.dto.catalog.WardResponse
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.CatalogRepository
 import com.roomify.app.databinding.ActivityRoomFilterBinding
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
+import com.roomify.app.ui.common.feedback.TitaniumSnackbarHelper
 import java.math.BigDecimal
 import kotlinx.coroutines.launch
 
@@ -779,11 +780,11 @@ class RoomFilterActivity : AppCompatActivity() {
     // 16. XỬ LÝ LỖI
 
     private fun showCatalogError(message: String) {
-        Snackbar.make(
-            binding.root,
-            message,
-            Snackbar.LENGTH_LONG
-        ).show()
+        TitaniumSnackbarHelper.show(
+            activity = this,
+            type = TitaniumFeedbackHelper.Type.ERROR,
+            message = message
+        )
     }
 
     // 17. HÀM HỖ TRỢ INTENT

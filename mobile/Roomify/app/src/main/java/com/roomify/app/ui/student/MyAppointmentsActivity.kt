@@ -1,14 +1,12 @@
 package com.roomify.app.ui.student
 
 import android.os.Bundle
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.roomify.app.R
 import com.roomify.app.data.remote.api.ViewingAppointmentApi
 import com.roomify.app.data.remote.common.ApiResult
@@ -16,6 +14,8 @@ import com.roomify.app.data.remote.dto.appointments.ViewingAppointmentResponse
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.ViewingAppointmentRepository
 import com.roomify.app.databinding.ActivityMyAppointmentsBinding
+import com.roomify.app.ui.common.feedback.TitaniumDialogHelper
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import kotlinx.coroutines.launch
 
 /**
@@ -44,6 +44,15 @@ class MyAppointmentsActivity : AppCompatActivity() {
         setupListeners()
 
         loadAppointments()
+    }
+
+    // Chỉ hiển thị phản hồi một lần sau khi màn hình đích đã sẵn sàng.
+    override fun onResume() {
+        super.onResume()
+        if (intent.getBooleanExtra("roomify.student.feedback.submitted", false)) {
+            intent.removeExtra("roomify.student.feedback.submitted")
+            TitaniumFeedbackHelper.success(this, "Đã gửi yêu cầu đặt lịch xem phòng.")
+        }
     }
 
     private fun setupInsets() {
@@ -190,20 +199,17 @@ class MyAppointmentsActivity : AppCompatActivity() {
         item: ViewingAppointmentResponse
     ) {
 
-        MaterialAlertDialogBuilder(this)
-            .setTitle("Hủy lịch xem phòng?")
-            .setMessage(
-                "Bạn có chắc muốn hủy lịch xem \"${item.roomTitle}\"?"
-            )
-            .setNegativeButton("Không") { dialog, _ ->
-
-                dialog.dismiss()
-            }
-            .setPositiveButton("Hủy lịch") { _, _ ->
-
+        TitaniumDialogHelper.confirm(
+            activity = this,
+            title = "Hủy lịch xem phòng?",
+            message = "Bạn có chắc muốn hủy lịch xem \"${item.roomTitle}\"?",
+            confirmLabel = "Hủy lịch",
+            cancelLabel = "Không",
+            type = TitaniumFeedbackHelper.Type.WARNING,
+            onConfirm = {
                 cancelAppointment(item.appointmentId)
             }
-            .show()
+        )
     }
 
     private fun cancelAppointment(
@@ -228,11 +234,10 @@ class MyAppointmentsActivity : AppCompatActivity() {
 
                 is ApiResult.Success -> {
 
-                    Toast.makeText(
-                        this@MyAppointmentsActivity,
-                        "Đã hủy lịch xem phòng.",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    TitaniumFeedbackHelper.success(
+                        activity = this@MyAppointmentsActivity,
+                        message = "Đã hủy lịch xem phòng."
+                    )
 
                     actionRunning =
                         false
@@ -261,18 +266,17 @@ class MyAppointmentsActivity : AppCompatActivity() {
         item: ViewingAppointmentResponse
     ) {
 
-        MaterialAlertDialogBuilder(this)
-            .setTitle("Chấp nhận giờ mới?")
-            .setMessage("Xác nhận sử dụng thời gian mới do chủ trọ đề xuất?")
-            .setNegativeButton(
-                "Để sau",
-                null
-            )
-            .setPositiveButton("Chấp nhận") { _, _ ->
-
+        TitaniumDialogHelper.confirm(
+            activity = this,
+            title = "Chấp nhận giờ mới?",
+            message = "Xác nhận sử dụng thời gian mới do chủ trọ đề xuất?",
+            confirmLabel = "Chấp nhận",
+            cancelLabel = "Để sau",
+            type = TitaniumFeedbackHelper.Type.INFORMATION,
+            onConfirm = {
                 acceptProposal(item.appointmentId)
             }
-            .show()
+        )
     }
 
     private fun acceptProposal(
@@ -298,11 +302,10 @@ class MyAppointmentsActivity : AppCompatActivity() {
 
                 is ApiResult.Success -> {
 
-                    Toast.makeText(
-                        this@MyAppointmentsActivity,
-                        "Đã chấp nhận giờ xem mới.",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    TitaniumFeedbackHelper.success(
+                        activity = this@MyAppointmentsActivity,
+                        message = "Đã chấp nhận giờ xem mới."
+                    )
 
                     actionRunning =
                         false
@@ -398,10 +401,9 @@ class MyAppointmentsActivity : AppCompatActivity() {
         message: String
     ) {
 
-        Toast.makeText(
-            this,
-            message,
-            Toast.LENGTH_LONG
-        ).show()
+        TitaniumFeedbackHelper.error(
+            activity = this,
+            message = message
+        )
     }
 }

@@ -18,6 +18,7 @@ import com.roomify.app.data.remote.dto.appointments.CreateViewingAppointmentRequ
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.ViewingAppointmentRepository
 import com.roomify.app.databinding.ActivityViewingAppointmentBinding
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
@@ -330,11 +331,10 @@ class ViewingAppointmentActivity : AppCompatActivity() {
 
         if (date == null) {
 
-            Toast.makeText(
-                this,
-                "Vui lòng chọn ngày xem phòng.",
-                Toast.LENGTH_SHORT
-            ).show()
+            TitaniumFeedbackHelper.warning(
+                activity = this,
+                message = "Vui lòng chọn ngày xem phòng."
+            )
 
             return
         }
@@ -363,11 +363,10 @@ class ViewingAppointmentActivity : AppCompatActivity() {
             )
         ) {
 
-            Toast.makeText(
-                this,
-                "Lịch xem phải cách hiện tại ít nhất 2 giờ.",
-                Toast.LENGTH_LONG
-            ).show()
+            TitaniumFeedbackHelper.warning(
+                activity = this,
+                message = "Lịch xem phải cách hiện tại ít nhất 2 giờ."
+            )
 
             return
         }
@@ -378,11 +377,10 @@ class ViewingAppointmentActivity : AppCompatActivity() {
             )
         ) {
 
-            Toast.makeText(
-                this,
-                "Chỉ được đặt lịch trong 30 ngày tới.",
-                Toast.LENGTH_LONG
-            ).show()
+            TitaniumFeedbackHelper.warning(
+                activity = this,
+                message = "Chỉ được đặt lịch trong 30 ngày tới."
+            )
 
             return
         }
@@ -447,17 +445,11 @@ class ViewingAppointmentActivity : AppCompatActivity() {
                             return@launch
                         }
 
-                        Toast.makeText(
-                            this@ViewingAppointmentActivity,
-                            "Đã gửi yêu cầu đặt lịch xem phòng.",
-                            Toast.LENGTH_LONG
-                        ).show()
-
                         startActivity(
                             Intent(
                                 this@ViewingAppointmentActivity,
                                 MyAppointmentsActivity::class.java
-                            )
+                            ).putExtra("roomify.student.feedback.submitted", true)
                         )
 
                         finish()
@@ -489,10 +481,9 @@ class ViewingAppointmentActivity : AppCompatActivity() {
         message: String
     ) {
 
-        Toast.makeText(
-            this,
-            message,
-            Toast.LENGTH_LONG
-        ).show()
+        TitaniumFeedbackHelper.error(
+            activity = this,
+            message = message
+        )
     }
 }

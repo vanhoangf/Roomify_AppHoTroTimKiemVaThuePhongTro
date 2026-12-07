@@ -19,6 +19,7 @@ import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.CatalogRepository
 import com.roomify.app.data.repository.UserRepository
 import com.roomify.app.databinding.ActivityEditStudentProfileBinding
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import kotlinx.coroutines.launch
 
 class EditStudentProfileActivity : AppCompatActivity() {
@@ -224,11 +225,10 @@ class EditStudentProfileActivity : AppCompatActivity() {
 
         binding.btnSave.isEnabled = false
 
-        Toast.makeText(
-            this,
-            message,
-            Toast.LENGTH_LONG
-        ).show()
+        TitaniumFeedbackHelper.error(
+            activity = this,
+            message = message
+        )
     }
 
     // LƯU HỒ SƠ
@@ -329,11 +329,10 @@ class EditStudentProfileActivity : AppCompatActivity() {
                 if (
                     userResult is ApiResult.Error
                 ) {
-                    Toast.makeText(
-                        this@EditStudentProfileActivity,
-                        userResult.exception.message,
-                        Toast.LENGTH_LONG
-                    ).show()
+                    TitaniumFeedbackHelper.error(
+                        activity = this@EditStudentProfileActivity,
+                        message = userResult.exception.message
+                    )
 
                     return@launch
                 }
@@ -364,11 +363,10 @@ class EditStudentProfileActivity : AppCompatActivity() {
                     }
 
                     is ApiResult.Error -> {
-                        Toast.makeText(
-                            this@EditStudentProfileActivity,
-                            studentResult.exception.message,
-                            Toast.LENGTH_LONG
-                        ).show()
+                        TitaniumFeedbackHelper.error(
+                            activity = this@EditStudentProfileActivity,
+                            message = studentResult.exception.message
+                        )
                     }
 
                     ApiResult.Loading ->

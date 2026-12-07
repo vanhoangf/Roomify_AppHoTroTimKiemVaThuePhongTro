@@ -4,7 +4,6 @@ import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
@@ -24,6 +23,7 @@ import com.roomify.app.data.repository.MessagingRepository
 import com.roomify.app.data.repository.RoomRepository
 import com.roomify.app.data.repository.SavedRoomRepository
 import com.roomify.app.databinding.ActivityRoomDetailBinding
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import java.math.BigDecimal
 import java.text.NumberFormat
 import java.util.Locale
@@ -71,11 +71,10 @@ class RoomDetailActivity : AppCompatActivity() {
         if (
             currentImageUrls.isEmpty()
         ) {
-            Toast.makeText(
-                this,
-                "Phòng này chưa có ảnh.",
-                Toast.LENGTH_SHORT
-            ).show()
+            TitaniumFeedbackHelper.info(
+                activity = this,
+                message = "Phòng này chưa có ảnh."
+            )
 
             return
         }
@@ -270,11 +269,10 @@ class RoomDetailActivity : AppCompatActivity() {
                     }
 
                     is ApiResult.Error -> {
-                        Toast.makeText(
-                            this@RoomDetailActivity,
-                            result.exception.message,
-                            Toast.LENGTH_LONG
-                        ).show()
+                        TitaniumFeedbackHelper.error(
+                            activity = this@RoomDetailActivity,
+                            message = result.exception.message
+                        )
                     }
 
                     ApiResult.Loading ->
@@ -423,19 +421,17 @@ class RoomDetailActivity : AppCompatActivity() {
                         is ApiResult.Success -> {
                             isRoomSaved = false
 
-                            Toast.makeText(
-                                this@RoomDetailActivity,
-                                "Đã bỏ lưu phòng.",
-                                Toast.LENGTH_SHORT
-                            ).show()
+                            TitaniumFeedbackHelper.success(
+                                activity = this@RoomDetailActivity,
+                                message = "Đã bỏ lưu phòng."
+                            )
                         }
 
                         is ApiResult.Error -> {
-                            Toast.makeText(
-                                this@RoomDetailActivity,
-                                result.exception.message,
-                                Toast.LENGTH_LONG
-                            ).show()
+                            TitaniumFeedbackHelper.error(
+                                activity = this@RoomDetailActivity,
+                                message = result.exception.message
+                            )
                         }
 
                         ApiResult.Loading ->
@@ -450,19 +446,17 @@ class RoomDetailActivity : AppCompatActivity() {
                         is ApiResult.Success -> {
                             isRoomSaved = true
 
-                            Toast.makeText(
-                                this@RoomDetailActivity,
-                                "Đã lưu phòng.",
-                                Toast.LENGTH_SHORT
-                            ).show()
+                            TitaniumFeedbackHelper.success(
+                                activity = this@RoomDetailActivity,
+                                message = "Đã lưu phòng."
+                            )
                         }
 
                         is ApiResult.Error -> {
-                            Toast.makeText(
-                                this@RoomDetailActivity,
-                                result.exception.message,
-                                Toast.LENGTH_LONG
-                            ).show()
+                            TitaniumFeedbackHelper.error(
+                                activity = this@RoomDetailActivity,
+                                message = result.exception.message
+                            )
                         }
 
                         ApiResult.Loading ->
