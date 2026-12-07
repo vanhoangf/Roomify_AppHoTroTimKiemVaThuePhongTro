@@ -2,16 +2,13 @@ package com.roomify.app.ui.student
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-
 import com.roomify.app.R
 import com.roomify.app.data.remote.dto.payments.PaymentResponse
 import com.roomify.app.databinding.ItemStudentPaymentBinding
-
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -33,9 +30,7 @@ class MyPaymentsAdapter(
     inner class PaymentViewHolder(
         private val binding:
         ItemStudentPaymentBinding
-    ) : RecyclerView.ViewHolder(
-        binding.root
-    ) {
+    ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(
             item: PaymentResponse
@@ -57,19 +52,14 @@ class MyPaymentsAdapter(
                 item.roomTitle
 
             binding.tvAmount.text =
-                money.format(
-                    item.amount
-                )
+                money.format(item.amount)
 
             binding.tvDueDate.text =
                 item.dueDate?.let {
                     "Hạn thanh toán: ${formatDate(it)}"
                 } ?: "Không có hạn thanh toán"
 
-            val status =
-                item.status.uppercase(
-                    Locale.ROOT
-                )
+            val status = item.status.uppercase(Locale.ROOT)
 
             binding.chipStatus.text =
                 when (status) {
@@ -94,14 +84,14 @@ class MyPaymentsAdapter(
                 when (status) {
 
                     "PAID" ->
-                        R.color.status_success
+                        R.color.student_success
 
                     "FAILED",
                     "CANCELLED" ->
-                        R.color.status_error
+                        R.color.student_error
 
                     else ->
-                        R.color.primary_blue
+                        R.color.student_warning
                 }
 
             binding.chipStatus.setTextColor(
@@ -123,10 +113,7 @@ class MyPaymentsAdapter(
         }
     }
 
-    private fun formatDate(
-        value: String
-    ): String {
-
+    private fun formatDate(value: String): String {
         return runCatching {
 
             LocalDate.parse(value)
@@ -149,9 +136,7 @@ class MyPaymentsAdapter(
 
         return PaymentViewHolder(
             ItemStudentPaymentBinding.inflate(
-                LayoutInflater.from(
-                    parent.context
-                ),
+                LayoutInflater.from(parent.context),
                 parent,
                 false
             )

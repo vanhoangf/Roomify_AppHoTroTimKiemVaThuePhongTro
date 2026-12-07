@@ -3,16 +3,13 @@ package com.roomify.app.ui.student
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-
 import com.roomify.app.R
 import com.roomify.app.data.remote.dto.appointments.ViewingAppointmentResponse
 import com.roomify.app.databinding.ItemViewingAppointmentBinding
-
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
@@ -21,6 +18,9 @@ import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
+/**
+ * Hiển thị thông tin lịch xem và các thao tác được phép.
+ */
 class MyAppointmentsAdapter(
     private val onCancel:
         (ViewingAppointmentResponse) -> Unit,
@@ -32,21 +32,15 @@ class MyAppointmentsAdapter(
         >(DIFF) {
 
     private val appZone =
-        ZoneId.of(
-            "Asia/Ho_Chi_Minh"
-        )
+        ZoneId.of("Asia/Ho_Chi_Minh")
 
     private val formatter =
-        DateTimeFormatter.ofPattern(
-            "dd/MM/yyyy • HH:mm"
-        )
+        DateTimeFormatter.ofPattern("dd/MM/yyyy • HH:mm")
 
     inner class AppointmentViewHolder(
         private val binding:
         ItemViewingAppointmentBinding
-    ) : RecyclerView.ViewHolder(
-        binding.root
-    ) {
+    ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(
             item: ViewingAppointmentResponse
@@ -59,16 +53,11 @@ class MyAppointmentsAdapter(
                 item.propertyName
 
             binding.tvScheduledAt.text =
-                formatDateTime(
-                    item.scheduledAt
-                )
+                formatDateTime(item.scheduledAt)
 
-            bindStatus(
-                item.status
-            )
+            bindStatus(item.status)
 
-            val proposed =
-                item.proposedAt
+            val proposed = item.proposedAt
 
             binding.proposedContainer.visibility =
                 if (
@@ -84,9 +73,7 @@ class MyAppointmentsAdapter(
                 }
 
             binding.tvProposedAt.text =
-                formatDateTime(
-                    proposed
-                )
+                formatDateTime(proposed)
 
             binding.tvNote.visibility =
                 if (
@@ -115,9 +102,7 @@ class MyAppointmentsAdapter(
                         item.landlordNote.orEmpty()
 
             val status =
-                item.status.uppercase(
-                    Locale.ROOT
-                )
+                item.status.uppercase(Locale.ROOT)
 
             binding.btnAcceptProposal.visibility =
                 if (
@@ -156,17 +141,13 @@ class MyAppointmentsAdapter(
             binding.btnCancel
                 .setOnClickListener {
 
-                    onCancel(
-                        item
-                    )
+                    onCancel(item)
                 }
 
             binding.btnAcceptProposal
                 .setOnClickListener {
 
-                    onAcceptProposal(
-                        item
-                    )
+                    onAcceptProposal(item)
                 }
         }
 
@@ -175,9 +156,7 @@ class MyAppointmentsAdapter(
         ) {
 
             val normalized =
-                status.uppercase(
-                    Locale.ROOT
-                )
+                status.uppercase(Locale.ROOT)
 
             val text =
                 when (normalized) {
@@ -209,14 +188,14 @@ class MyAppointmentsAdapter(
 
                     "CONFIRMED",
                     "COMPLETED" ->
-                        R.color.status_success
+                        R.color.student_success
 
                     "REJECTED",
                     "CANCELLED" ->
-                        R.color.status_error
+                        R.color.student_error
 
                     else ->
-                        R.color.primary_blue
+                        R.color.student_warning
                 }
 
             binding.chipStatus.text =
@@ -241,9 +220,7 @@ class MyAppointmentsAdapter(
 
         val instant =
             runCatching {
-                Instant.parse(
-                    value
-                )
+                Instant.parse(value)
             }.getOrNull()
                 ?: runCatching {
                     OffsetDateTime
@@ -253,17 +230,13 @@ class MyAppointmentsAdapter(
                 ?: runCatching {
                     LocalDateTime
                         .parse(value)
-                        .toInstant(
-                            ZoneOffset.UTC
-                        )
+                        .toInstant(ZoneOffset.UTC)
                 }.getOrNull()
 
         return if (instant != null) {
 
             formatter.format(
-                instant.atZone(
-                    appZone
-                )
+                instant.atZone(appZone)
             )
 
         } else {
@@ -279,16 +252,12 @@ class MyAppointmentsAdapter(
 
         val binding =
             ItemViewingAppointmentBinding.inflate(
-                LayoutInflater.from(
-                    parent.context
-                ),
+                LayoutInflater.from(parent.context),
                 parent,
                 false
             )
 
-        return AppointmentViewHolder(
-            binding
-        )
+        return AppointmentViewHolder(binding)
     }
 
     override fun onBindViewHolder(

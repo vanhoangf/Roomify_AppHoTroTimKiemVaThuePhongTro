@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ======================================== -->
+    <!-- ROOMIFY - TITANIUM CORE                  -->
+    <!-- Hệ thống tương tác dành riêng Student    -->
+    <!-- ======================================== -->
+
+
+    <!-- 01. PRIMARY HUD OUTLINE BUTTON -->
+
+    <!-- Nút hành động chính với góc cắt cơ khí -->
+
+    <style
+        name="Widget.Roomify.Student.Button.Hud"
+        parent="Widget.Roomify.Student.Button">
+
+        <item name="shapeAppearance">
+            @style/ShapeAppearance.Roomify.Student.Medium
+        </item>
+
+        <item name="android:textColor">
+            @color/student_button_primary_text
+        </item>
+
+        <item name="strokeColor">
+            @color/student_button_primary_stroke
+        </item>
+
+        <item name="strokeWidth">
+            @dimen/student_stroke_medium
+        </item>
+
+        <item name="backgroundTint">
+            @color/student_button_primary_background
+        </item>
+
+        <item name="iconTint">
+            @color/student_button_primary_text
+        </item>
+
+        <item name="android:minHeight">
+            @dimen/student_button_height
+        </item>
+
+        <item name="android:insetTop">0dp</item>
+
+        <item name="android:insetBottom">0dp</item>
+
+        <item name="android:insetLeft">0dp</item>
+
+        <item name="android:insetRight">0dp</item>
+
+        <item name="android:elevation">0dp</item>
+
+        <item name="rippleColor">
+            @color/student_ripple
+        </item>
+
+        <item name="iconSize">
+            @dimen/student_icon_medium
+        </item>
+
+        <item name="iconPadding">
+            @dimen/student_space_8
+        </item>
+        <!-- Hiệu ứng phản hồi cơ khí khi nhấn -->
+
+        <item name="android:stateListAnimator">
+            @animator/student_press_animator
+        </item>
+
+    </style>
+
+
+
+    <!-- 02. LARGE HUD BUTTON -->
+
+    <!-- Dành cho hành động quan trọng -->
+
+    <style
+        name="Widget.Roomify.Student.Button.Hud.Large"
+        parent="Widget.Roomify.Student.Button.Hud">
+
+        <item name="android:minHeight">
+            @dimen/student_button_large_height
+        </item>
+
+        <item name="shapeAppearance">
+            @style/ShapeAppearance.Roomify.Student.Armor
+        </item>
+
+    </style>
+
+
+    <!-- 03. SECONDARY TITANIUM BUTTON -->
+
+    <!-- Nút hành động phụ -->
+
+    <style
+        name="Widget.Roomify.Student.Button.Hud.Secondary"
+        parent="Widget.Roomify.Student.Button.Secondary">
+
+        <item name="shapeAppearance">
+            @style/ShapeAppearance.Roomify.Student.Medium
+        </item>
+
+        <item name="android:insetTop">0dp</item>
+
+        <item name="android:insetBottom">0dp</item>
+
+        <item name="android:elevation">0dp</item>
+
+        <item name="android:minHeight">
+            @dimen/student_button_height
+        </item>
+
+        <!-- Hiệu ứng phản hồi cơ khí khi nhấn -->
+
+        <item name="android:stateListAnimator">
+            @animator/student_press_animator
+        </item>
+    </style>
+
+
+    <!-- 04. DANGER HUD BUTTON -->
+
+    <!-- Nút dành cho các hành động hủy và xóa -->
+
+    <style
+        name="Widget.Roomify.Student.Button.Hud.Danger"
+        parent="Widget.Roomify.Student.Button.Danger">
+
+        <item name="shapeAppearance">
+            @style/ShapeAppearance.Roomify.Student.Medium
+        </item>
+
+        <item name="android:insetTop">0dp</item>
+
+        <item name="android:insetBottom">0dp</item>
+
+        <item name="android:elevation">0dp</item>
+
+        <item name="android:minHeight">
+            @dimen/student_button_height
+        </item>
+        <!-- Hiệu ứng phản hồi cơ khí khi nhấn -->
+
+        <item name="android:stateListAnimator">
+            @animator/student_press_animator
+        </item>
+
+    </style>
+
+
+    <!-- 05. HUD INPUT CONTAINER -->
+
+    <!-- Khung nhập liệu góc cắt -->
+
+    <style
+        name="Widget.Roomify.Student.Input.Hud"
+        parent="Widget.Roomify.Student.Input">
+
+        <item name="boxBackgroundMode">outline</item>
+
+        <item name="shapeAppearance">
+            @style/ShapeAppearance.Roomify.Student.Medium
+        </item>
+
+        <item name="boxStrokeColor">
+            @color/student_input_stroke
+        </item>
+
+        <item name="boxStrokeErrorColor">
+            @color/student_error
+        </item>
+
+        <item name="boxStrokeWidth">
+            @dimen/student_stroke_thin
+        </item>
+
+        <item name="boxStrokeWidthFocused">
+            @dimen/student_stroke_bold
+        </item>
+
+        <item name="hintTextColor">
+            @color/student_input_hint
+        </item>
+
+        <item name="android:textColorHint">
+            @color/student_input_hint
+        </item>
+
+        <item name="hintTextAppearance">
+            @style/TextAppearance.Student.Caption
+        </item>
+
+        <item name="errorTextAppearance">
+            @style/TextAppearance.Student.StatusError
+        </item>
+
+        <item name="errorTextColor">
+            @color/student_error
+        </item>
+
+        <item name="boxBackgroundColor">
+            @color/student_background_secondary
+        </item>
+
+    </style>
+
+
+    <!-- 06. HUD INPUT TEXT -->
+
+    <!-- Văn bản bên trong ô nhập liệu -->
+
+    <style
+        name="Widget.Roomify.Student.InputText.Hud"
+        parent="Widget.Roomify.Student.InputText">
+
+        <item name="android:minHeight">
+            @dimen/student_input_min_height
+        </item>
+
+        <item name="android:fontFamily">
+            @font/student_be_vietnam_regular
+        </item>
+
+        <item name="android:textSize">
+            @dimen/student_text_body
+        </item>
+
+        <item name="android:textColor">
+            @color/student_text_primary
+        </item>
+
+        <item name="android:textColorHint">
+            @color/student_text_muted
+        </item>
+
+    </style>
+
+
+    <!-- 07. FILTER CHIP -->
+
+    <!-- Chip tiện nghi, khu vực và bộ lọc -->
+
+    <style
+        name="Widget.Roomify.Student.Chip.Filter"
+        parent="Widget.Material3.Chip.Filter">
+
+        <item name="shapeAppearance">
+            @style/ShapeAppearance.Roomify.Student.Small
+        </item>
+
+        <item name="chipBackgroundColor">
+            @color/student_chip_background
+        </item>
+
+        <item name="chipStrokeColor">
+            @color/student_chip_stroke
+        </item>
+
+        <item name="chipStrokeWidth">
+            @dimen/student_stroke_thin
+        </item>
+
+        <item name="android:textColor">
+            @color/student_chip_text
+        </item>
+
+        <item name="android:textAppearance">
+            @style/TextAppearance.Student.Caption
+        </item>
+
+        <item name="chipMinHeight">
+            @dimen/student_chip_min_height
+        </item>
+
+        <item name="ensureMinTouchTargetSize">true</item>
+
+        <item name="checkedIconVisible">true</item>
+
+        <item name="checkedIconTint">
+            @color/student_primary
+        </item>
+
+        <item name="rippleColor">
+            @color/student_ripple
+        </item>
+
+    </style>
+
+</resources>

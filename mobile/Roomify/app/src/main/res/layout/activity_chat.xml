@@ -2,61 +2,65 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/chatRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_bg"
-    android:orientation="vertical">
-
-    <!-- HEADER -->
+    android:background="@color/student_background"
+    android:orientation="vertical"
+    tools:theme="@style/Theme.Roomify.Student">
+    <!-- 01. THANH TIÊU ĐỀ -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:background="@color/surface_white"
+        android:layout_height="wrap_content"
+        android:background="@color/student_surface"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="8dp"
-        android:paddingEnd="16dp">
-
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        style="@style/Widget.Roomify.Student.Header.Content">
         <ImageButton
             android:id="@+id/btnBack"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/student_bg_header_action_ripple"
             android:contentDescription="Quay lại"
             android:padding="12dp"
-            android:src="@drawable/ic_arrow_back" />
-
+            android:src="@drawable/student_ic_back"
+            style="@style/Widget.Roomify.Student.Header.Action"
+            android:tint="@color/student_primary" />
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical"
             android:paddingStart="4dp">
-
             <TextView
                 android:id="@+id/tvLandlordName"
-                style="@style/TextAppearance.Roomify.CardTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:maxLines="1"
                 android:text="Chủ trọ"
-                android:textColor="@color/text_primary" />
-
+                android:textColor="@color/student_text_primary"
+                android:textAppearance="@style/TextAppearance.Student.Title"
+                android:ellipsize="end" />
             <TextView
                 android:id="@+id/tvRoomTitle"
-                style="@style/TextAppearance.Roomify.Caption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:maxLines="1"
-                android:text="Phòng Roomify" />
-
+                android:text="Phòng Roomify"
+                android:textAppearance="@style/TextAppearance.Student.Caption" />
         </LinearLayout>
-
     </LinearLayout>
-
-    <!-- MESSAGES -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="12dp"
+        android:src="@drawable/student_bg_header_edge"
+        android:scaleType="fitXY"
+        android:importantForAccessibility="no" />
+    <!-- 02. NỘI DUNG TIN NHẮN -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvMessages"
         android:layout_width="match_parent"
@@ -68,30 +72,24 @@
         android:paddingEnd="16dp"
         android:paddingBottom="12dp"
         android:scrollbars="none" />
-
-    <!-- INPUT -->
+    <!-- 03. KHUNG SOẠN TIN -->
     <LinearLayout
         android:id="@+id/messageInputContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/surface_white"
+        android:background="@color/student_surface"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="12dp"
         android:paddingTop="10dp"
         android:paddingEnd="12dp"
         android:paddingBottom="10dp">
-
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             app:boxBackgroundMode="outline"
-            app:boxCornerRadiusBottomEnd="16dp"
-            app:boxCornerRadiusBottomStart="16dp"
-            app:boxCornerRadiusTopEnd="16dp"
-            app:boxCornerRadiusTopStart="16dp">
-
+            style="@style/Widget.Roomify.Student.Input.Hud">
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/edtMessage"
                 android:layout_width="match_parent"
@@ -100,18 +98,17 @@
                 android:inputType="textCapSentences|textMultiLine"
                 android:maxLength="2000"
                 android:maxLines="4"
-                android:minHeight="52dp" />
-
+                android:minHeight="52dp"
+                style="@style/Widget.Roomify.Student.InputText.Hud" />
         </com.google.android.material.textfield.TextInputLayout>
-
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSend"
             android:layout_width="72dp"
             android:layout_height="52dp"
             android:layout_marginStart="8dp"
             android:text="Gửi"
-            android:textAllCaps="false" />
-
+            android:textAllCaps="false"
+            style="@style/Widget.Roomify.Student.Button.Hud"
+            android:minHeight="48dp" />
     </LinearLayout>
-
 </LinearLayout>

@@ -5,73 +5,68 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
-    app:cardBackgroundColor="@color/surface_white"
-    app:cardCornerRadius="16dp"
+    app:cardBackgroundColor="@color/student_surface"
     app:cardElevation="0dp"
-    app:strokeColor="@color/stroke_border"
-    app:strokeWidth="1dp">
-
+    app:strokeColor="@color/student_border"
+    app:strokeWidth="1dp"
+    style="@style/Widget.Roomify.Student.Card.Armor"
+    app:shapeAppearanceOverlay="@style/ShapeAppearance.Roomify.Student.Armor">
+    <!-- 01. NỘI DUNG THẺ THÔNG TIN -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="16dp">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical">
-
             <TextView
                 android:id="@+id/tvPaymentType"
-                style="@style/TextAppearance.Roomify.CardTitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Tiền thuê" />
-
+                android:text="Tiền thuê"
+                android:textAppearance="@style/TextAppearance.Student.CardTitle" />
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Chờ thanh toán"
                 android:textSize="11sp"
-                app:chipBackgroundColor="@color/chip_bg"
-                app:ensureMinTouchTargetSize="false" />
-
+                app:chipBackgroundColor="@color/student_background_secondary"
+                app:ensureMinTouchTargetSize="false"
+                android:fontFamily="@font/student_chakra_semibold"
+                android:textColor="@color/student_secondary"
+                app:chipStrokeColor="@color/student_border"
+                app:chipStrokeWidth="1dp" />
         </LinearLayout>
-
         <TextView
             android:id="@+id/tvRoomTitle"
-            style="@style/TextAppearance.Roomify.Secondary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp" />
-
+            android:layout_marginTop="4dp"
+            android:textAppearance="@style/TextAppearance.Student.Secondary" />
         <TextView
             android:id="@+id/tvAmount"
-            style="@style/TextAppearance.Roomify.Section"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            android:textColor="@color/primary_blue" />
-
+            android:textColor="@color/student_primary"
+            android:textAppearance="@style/TextAppearance.Student.Price" />
         <TextView
             android:id="@+id/tvDueDate"
-            style="@style/TextAppearance.Roomify.Caption"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp" />
-
+            android:layout_marginTop="6dp"
+            android:textAppearance="@style/TextAppearance.Student.Caption" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDetail"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
             android:layout_width="match_parent"
-            android:layout_height="46dp"
+            android:layout_height="48dp"
             android:layout_marginTop="16dp"
             android:text="Xem chi tiết"
             android:textAllCaps="false" />
-
     </LinearLayout>
-
 </com.google.android.material.card.MaterialCardView>

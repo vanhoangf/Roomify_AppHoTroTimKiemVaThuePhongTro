@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ======================================== -->
+    <!-- ROOMIFY - TITANIUM CORE                  -->
+    <!-- Hệ thống hình học Angular Armor          -->
+    <!-- ======================================== -->
+
+
+    <!-- 01. SMALL ARMOR -->
+
+    <!-- Dành cho chip, badge và component nhỏ -->
+
+    <style
+        name="ShapeAppearance.Roomify.Student.Small"
+        parent="">
+
+        <item name="cornerFamily">cut</item>
+
+        <item name="cornerSize">
+            @dimen/student_cut_small
+        </item>
+
+    </style>
+
+
+    <!-- 02. MEDIUM ARMOR -->
+
+    <!-- Dành cho button, input và module nhỏ -->
+
+    <style
+        name="ShapeAppearance.Roomify.Student.Medium"
+        parent="">
+
+        <item name="cornerFamily">cut</item>
+
+        <item name="cornerSize">
+            @dimen/student_cut_medium
+        </item>
+
+    </style>
+
+
+    <!-- 03. STANDARD ARMOR -->
+
+    <!-- Dành cho card phòng và card thông tin -->
+
+    <style
+        name="ShapeAppearance.Roomify.Student.Armor"
+        parent="">
+
+        <item name="cornerFamily">cut</item>
+
+        <item name="cornerSize">
+            @dimen/student_cut_large
+        </item>
+
+    </style>
+
+
+    <!-- 04. LARGE ARMOR -->
+
+    <!-- Dành cho panel lớn và khu vực nổi bật -->
+
+    <style
+        name="ShapeAppearance.Roomify.Student.Large"
+        parent="">
+
+        <item name="cornerFamily">cut</item>
+
+        <item name="cornerSize">
+            @dimen/student_cut_extra_large
+        </item>
+
+    </style>
+
+
+    <!-- 05. TACTICAL ARMOR -->
+
+    <!-- Hình dáng bất đối xứng kiểu bảng điều khiển -->
+
+    <style
+        name="ShapeAppearance.Roomify.Student.Tactical"
+        parent="">
+
+        <item name="cornerFamily">cut</item>
+
+        <item name="cornerSize">0dp</item>
+
+        <item name="cornerSizeTopLeft">
+            @dimen/student_cut_large
+        </item>
+
+        <item name="cornerSizeTopRight">
+            @dimen/student_cut_small
+        </item>
+
+        <item name="cornerSizeBottomLeft">
+            @dimen/student_cut_small
+        </item>
+
+        <item name="cornerSizeBottomRight">
+            @dimen/student_cut_large
+        </item>
+
+    </style>
+
+
+    <!-- 06. REACTOR SHAPE -->
+
+    <!-- Khung bát giác của nút tìm phòng trung tâm -->
+
+    <style
+        name="ShapeAppearance.Roomify.Student.Reactor"
+        parent="">
+
+        <item name="cornerFamily">cut</item>
+
+        <item name="cornerSize">25%</item>
+
+    </style>
+
+</resources>

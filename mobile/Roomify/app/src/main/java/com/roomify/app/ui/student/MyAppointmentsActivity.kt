@@ -2,55 +2,41 @@ package com.roomify.app.ui.student
 
 import android.os.Bundle
 import android.widget.Toast
-
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.roomify.app.R
 import com.roomify.app.data.remote.api.ViewingAppointmentApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.dto.appointments.ViewingAppointmentResponse
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.ViewingAppointmentRepository
 import com.roomify.app.databinding.ActivityMyAppointmentsBinding
-
 import kotlinx.coroutines.launch
 
-class MyAppointmentsActivity :
-    AppCompatActivity() {
+/**
+ * Hiển thị lịch xem, hủy lịch và chấp nhận giờ đề xuất.
+ */
+class MyAppointmentsActivity : AppCompatActivity() {
 
-    private lateinit var binding:
-            ActivityMyAppointmentsBinding
+    private lateinit var binding: ActivityMyAppointmentsBinding
+    private lateinit var repository: ViewingAppointmentRepository
+    private lateinit var adapter: MyAppointmentsAdapter
+    private var actionRunning = false
 
-    private lateinit var repository:
-            ViewingAppointmentRepository
-
-    private lateinit var adapter:
-            MyAppointmentsAdapter
-
-    private var actionRunning =
-        false
-
-    override fun onCreate(
-        savedInstanceState: Bundle?
-    ) {
-        super.onCreate(
-            savedInstanceState
-        )
+    override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_Roomify_Student)
+        super.onCreate(savedInstanceState)
 
         binding =
             ActivityMyAppointmentsBinding
-                .inflate(
-                    layoutInflater
-                )
+                .inflate(layoutInflater)
 
-        setContentView(
-            binding.root
-        )
+        setContentView(binding.root)
 
         setupInsets()
         setupRepository()
@@ -62,13 +48,10 @@ class MyAppointmentsActivity :
 
     private fun setupInsets() {
 
-        val root =
-            binding.myAppointmentsRoot
+        val root = binding.myAppointmentsRoot
 
         ViewCompat
-            .setOnApplyWindowInsetsListener(
-                root
-            ) { view, insets ->
+            .setOnApplyWindowInsetsListener(root) { view, insets ->
 
                 val bars =
                     insets.getInsets(
@@ -89,9 +72,7 @@ class MyAppointmentsActivity :
 
     private fun setupRepository() {
 
-        RetrofitClient.initialize(
-            applicationContext
-        )
+        RetrofitClient.initialize(applicationContext)
 
         val api =
             RetrofitClient.createService(
@@ -99,9 +80,7 @@ class MyAppointmentsActivity :
             )
 
         repository =
-            ViewingAppointmentRepository(
-                api
-            )
+            ViewingAppointmentRepository(api)
     }
 
     private fun setupRecyclerView() {
@@ -110,15 +89,11 @@ class MyAppointmentsActivity :
             MyAppointmentsAdapter(
 
                 onCancel = {
-                    confirmCancel(
-                        it
-                    )
+                    confirmCancel(it)
                 },
 
                 onAcceptProposal = {
-                    confirmAcceptProposal(
-                        it
-                    )
+                    confirmAcceptProposal(it)
                 }
             )
 
@@ -167,16 +142,13 @@ class MyAppointmentsActivity :
 
                 is ApiResult.Success -> {
 
-                    val data =
-                        result.data
+                    val data = result.data
 
                     val items =
                         data?.items
                             .orEmpty()
 
-                    adapter.submitList(
-                        items
-                    )
+                    adapter.submitList(items)
 
                     binding.progressAppointments
                         .isVisible =
@@ -205,9 +177,7 @@ class MyAppointmentsActivity :
 
                 is ApiResult.Error -> {
 
-                    showError(
-                        result.exception.message
-                    )
+                    showError(result.exception.message)
                 }
 
                 ApiResult.Loading ->
@@ -220,28 +190,18 @@ class MyAppointmentsActivity :
         item: ViewingAppointmentResponse
     ) {
 
-        MaterialAlertDialogBuilder(
-            this
-        )
-            .setTitle(
-                "Hủy lịch xem phòng?"
-            )
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Hủy lịch xem phòng?")
             .setMessage(
                 "Bạn có chắc muốn hủy lịch xem \"${item.roomTitle}\"?"
             )
-            .setNegativeButton(
-                "Không"
-            ) { dialog, _ ->
+            .setNegativeButton("Không") { dialog, _ ->
 
                 dialog.dismiss()
             }
-            .setPositiveButton(
-                "Hủy lịch"
-            ) { _, _ ->
+            .setPositiveButton("Hủy lịch") { _, _ ->
 
-                cancelAppointment(
-                    item.appointmentId
-                )
+                cancelAppointment(item.appointmentId)
             }
             .show()
     }
@@ -263,9 +223,7 @@ class MyAppointmentsActivity :
 
             when (
                 val result =
-                    repository.cancel(
-                        appointmentId
-                    )
+                    repository.cancel(appointmentId)
             ) {
 
                 is ApiResult.Success -> {
@@ -290,9 +248,7 @@ class MyAppointmentsActivity :
                     binding.progressAppointments
                         .isVisible = false
 
-                    showToast(
-                        result.exception.message
-                    )
+                    showToast(result.exception.message)
                 }
 
                 ApiResult.Loading ->
@@ -305,26 +261,16 @@ class MyAppointmentsActivity :
         item: ViewingAppointmentResponse
     ) {
 
-        MaterialAlertDialogBuilder(
-            this
-        )
-            .setTitle(
-                "Chấp nhận giờ mới?"
-            )
-            .setMessage(
-                "Xác nhận sử dụng thời gian mới do chủ trọ đề xuất?"
-            )
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Chấp nhận giờ mới?")
+            .setMessage("Xác nhận sử dụng thời gian mới do chủ trọ đề xuất?")
             .setNegativeButton(
                 "Để sau",
                 null
             )
-            .setPositiveButton(
-                "Chấp nhận"
-            ) { _, _ ->
+            .setPositiveButton("Chấp nhận") { _, _ ->
 
-                acceptProposal(
-                    item.appointmentId
-                )
+                acceptProposal(item.appointmentId)
             }
             .show()
     }
@@ -347,9 +293,7 @@ class MyAppointmentsActivity :
             when (
                 val result =
                     repository
-                        .acceptProposal(
-                            appointmentId
-                        )
+                        .acceptProposal(appointmentId)
             ) {
 
                 is ApiResult.Success -> {
@@ -374,9 +318,7 @@ class MyAppointmentsActivity :
                     binding.progressAppointments
                         .isVisible = false
 
-                    showToast(
-                        result.exception.message
-                    )
+                    showToast(result.exception.message)
                 }
 
                 ApiResult.Loading ->

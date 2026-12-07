@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.Roomify.Student.Header">
+    <!-- ======================================== -->
+    <!-- DETAIL TACTICAL HEADER                  -->
+    <!-- Dành cho các màn hình con của Student   -->
+    <!-- ======================================== -->
+    <LinearLayout
+        style="@style/Widget.Roomify.Student.Header.Content">
+        <!-- Nút quay lại -->
+        <ImageButton
+            android:id="@+id/btnStudentDetailBack"
+            style="@style/Widget.Roomify.Student.Header.Action"
+            android:src="@drawable/student_ic_back"
+            android:tint="@color/student_primary"
+            android:contentDescription="@string/student_action_back" />
+        <!-- Tiêu đề màn hình -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/student_space_12"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/txtStudentDetailTitle"
+                style="@style/Widget.Roomify.Student.Header.Title"
+                android:text="@string/student_header_room_detail" />
+            <TextView
+                android:id="@+id/txtStudentDetailLabel"
+                style="@style/Widget.Roomify.Student.Header.Label"
+                android:text="@string/student_hud_room_detail" />
+        </LinearLayout>
+        <!-- Nút chức năng phụ của màn hình -->
+        <ImageButton
+            android:id="@+id/btnStudentDetailAction"
+            style="@style/Widget.Roomify.Student.Header.Action"
+            android:layout_marginStart="@dimen/student_space_8"
+            android:src="@drawable/student_ic_heart_outline"
+            android:contentDescription="@string/student_action_favorite"
+            android:visibility="gone"
+            tools:visibility="visible" />
+    </LinearLayout>
+    <!-- Đường cắt cơ khí dưới thanh tiêu đề -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="12dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/student_bg_header_edge"
+        android:importantForAccessibility="no" />
+</LinearLayout>

@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/student_background"
+    android:theme="@style/Theme.Roomify.Student"
+    android:fillViewport="true"
+    tools:ignore="HardcodedText">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/student_screen_padding">
+        <!-- TIÊU ĐỀ KIỂM THỬ -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="HUD INTERACTION"
+            android:textAppearance="@style/TextAppearance.Student.Title" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_4"
+            android:text="ROOMIFY / CONTROL SYSTEM"
+            android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+        <!-- ================================= -->
+        <!-- 01. BUTTON SYSTEM                 -->
+        <!-- ================================= -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_24"
+            android:text="01 / BUTTON SYSTEM"
+            android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+        <!-- Nút chính -->
+        <com.google.android.material.button.MaterialButton
+            style="@style/Widget.Roomify.Student.Button.Hud"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_12"
+            android:text="Đặt lịch xem phòng" />
+        <!-- Nút phụ -->
+        <com.google.android.material.button.MaterialButton
+            style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_8"
+            android:text="Liên hệ chủ trọ" />
+        <!-- Nút hủy -->
+        <com.google.android.material.button.MaterialButton
+            style="@style/Widget.Roomify.Student.Button.Hud.Danger"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_8"
+            android:text="Hủy yêu cầu" />
+        <!-- Nút bị vô hiệu hóa -->
+        <com.google.android.material.button.MaterialButton
+            style="@style/Widget.Roomify.Student.Button.Hud"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_8"
+            android:enabled="false"
+            android:text="Xác nhận" />
+        <!-- ================================= -->
+        <!-- 02. INPUT SYSTEM                  -->
+        <!-- ================================= -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_24"
+            android:text="02 / INPUT SYSTEM"
+            android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+        <!-- Input thông thường -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Roomify.Student.Input.Hud"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_12"
+            android:hint="Họ và tên">
+            <com.google.android.material.textfield.TextInputEditText
+                style="@style/Widget.Roomify.Student.InputText.Hud"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPersonName"
+                android:singleLine="true"
+                android:text="Nguyễn Văn An" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <!-- Input địa chỉ email -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Roomify.Student.Input.Hud"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_input_spacing"
+            android:hint="Email">
+            <com.google.android.material.textfield.TextInputEditText
+                style="@style/Widget.Roomify.Student.InputText.Hud"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textEmailAddress"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <!-- Input dùng để kiểm tra lỗi -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/previewStudentPhoneInput"
+            style="@style/Widget.Roomify.Student.Input.Hud"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_input_spacing"
+            android:hint="Số điện thoại"
+            app:errorEnabled="true">
+            <com.google.android.material.textfield.TextInputEditText
+                style="@style/Widget.Roomify.Student.InputText.Hud"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="phone"
+                android:text="09123" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <!-- ================================= -->
+        <!-- 03. SEARCH SYSTEM                 -->
+        <!-- ================================= -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_24"
+            android:text="03 / ROOM SCANNER"
+            android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+        <!-- Thanh tìm kiếm và bộ lọc -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_12"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Roomify.Student.Input.Hud"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Tìm phòng, khu vực..."
+                app:startIconDrawable="@drawable/student_ic_search"
+                app:startIconTint="@color/student_primary"
+                app:endIconMode="clear_text"
+                app:hintEnabled="false">
+                <com.google.android.material.textfield.TextInputEditText
+                    style="@style/Widget.Roomify.Student.InputText.Hud"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Tìm phòng, khu vực..."
+                    android:inputType="text"
+                    android:imeOptions="actionSearch"
+                    android:singleLine="true" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <!-- Nút mở bộ lọc -->
+            <com.google.android.material.button.MaterialButton
+                style="@style/Widget.Roomify.Student.Button.Hud"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="@dimen/student_space_8"
+                android:padding="0dp"
+                android:contentDescription="Bộ lọc tìm kiếm"
+                app:icon="@drawable/student_ic_filter"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                app:iconSize="@dimen/student_icon_default" />
+        </LinearLayout>
+        <!-- ================================= -->
+        <!-- 04. FILTER CHIP SYSTEM            -->
+        <!-- ================================= -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_24"
+            android:text="04 / FILTER MODULE"
+            android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+        <com.google.android.material.chip.ChipGroup
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_8"
+            app:chipSpacingHorizontal="@dimen/student_space_8"
+            app:chipSpacingVertical="@dimen/student_space_4"
+            app:singleSelection="false">
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.Roomify.Student.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Gần trường"
+                android:checkable="true"
+                android:checked="true" />
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.Roomify.Student.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Có máy lạnh"
+                android:checkable="true" />
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.Roomify.Student.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Có Wi-Fi"
+                android:checkable="true" />
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.Roomify.Student.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Có gác lửng"
+                android:checkable="true"
+                android:checked="true" />
+        </com.google.android.material.chip.ChipGroup>
+        <!-- Khoảng trống cuối màn hình -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/student_space_24" />
+    </LinearLayout>
+</ScrollView>

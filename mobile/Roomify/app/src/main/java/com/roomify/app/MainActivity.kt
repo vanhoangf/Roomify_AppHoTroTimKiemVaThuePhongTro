@@ -1,20 +1,22 @@
 package com.roomify.app
 
-import android.util.Patterns
-import androidx.core.widget.doAfterTextChanged
-import android.content.Intent
-import com.roomify.app.ui.auth.RegisterActivity
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
+import android.util.Patterns
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import com.roomify.app.data.local.TokenManager
 import com.roomify.app.data.local.TokenManagerSessionStore
@@ -24,9 +26,12 @@ import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.AuthRepository
 import com.roomify.app.databinding.ActivityMainBinding
+import com.roomify.app.ui.auth.ForgotPasswordActivity
+import com.roomify.app.ui.auth.RegisterActivity
+import com.roomify.app.ui.common.RoleRouter
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
-import com.roomify.app.ui.common.RoleRouter
+
 class MainActivity : AppCompatActivity() {
 
     private val registerLauncher =
@@ -111,7 +116,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-
     private lateinit var binding: ActivityMainBinding
 
     private lateinit var tokenManager: TokenManager
@@ -127,7 +131,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     // ============================================================
-    // 1. LOCAL NETWORK PERMISSION - ANDROID 17
+    // 1. QUYỀN MẠNG CỤC BỘ - ANDROID 17
     // ============================================================
 
     private val permissionLauncher =
@@ -148,18 +152,28 @@ class MainActivity : AppCompatActivity() {
         }
 
     // ============================================================
-    // 2. ON CREATE
+    // 2. KHỞI TẠO MÀN HÌNH
     // ============================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Áp dụng Titanium Core riêng cho màn hình xác thực.
+        setTheme(R.style.Theme_Roomify_Student)
         super.onCreate(savedInstanceState)
 
-        enableEdgeToEdge()
+        // Giữ biểu tượng hệ thống màu sáng trên nền Titanium Core,
+        // kể cả khi thiết bị đang sử dụng chế độ sáng.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-
+        // Chỉ hiển thị trạng thái xác thực khi có nội dung cần thông báo.
+        binding.tvStatus.doAfterTextChanged { text ->
+            binding.tvStatus.isVisible = !text.isNullOrBlank()
+        }
 
         binding.edtEmail.doAfterTextChanged {
             binding.tilLoginEmail.error = null
@@ -171,8 +185,6 @@ class MainActivity : AppCompatActivity() {
             binding.tvStatus.text = ""
         }
 
-
-
         binding.tvRegister.setOnClickListener {
 
             val intent = Intent(
@@ -182,8 +194,6 @@ class MainActivity : AppCompatActivity() {
 
             registerLauncher.launch(intent)
         }
-
-
 
         ViewCompat.setOnApplyWindowInsetsListener(
             binding.root
@@ -197,7 +207,7 @@ class MainActivity : AppCompatActivity() {
                 bars.left,
                 bars.top,
                 bars.right,
-                bars.bottom
+                maxOf(bars.bottom, insets.getInsets(WindowInsetsCompat.Type.ime()).bottom)
             )
 
             insets
@@ -250,11 +260,24 @@ class MainActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-// GIỮ NGUYÊN logic gọi AuthRepository phía dưới.
+            // Gửi yêu cầu đăng nhập qua AuthRepository.
 
             withLocalNetworkPermission {
                 login()
             }
+        }
+
+        // Google Sign-In sẽ được tích hợp sau, chưa tạo phiên đăng nhập.
+        binding.btnGoogle.setOnClickListener {
+            binding.tvStatus.text = "Đăng nhập Google đang được phát triển."
+        }
+
+        // Mở màn hình khôi phục và chuyển email đã nhập (nếu có).
+        binding.tvForgotPassword.setOnClickListener {
+            val intent = Intent(this, ForgotPasswordActivity::class.java).apply {
+                putExtra(ForgotPasswordActivity.EXTRA_EMAIL, binding.edtEmail.text?.toString())
+            }
+            startActivity(intent)
         }
 
         // Nút xem session local
@@ -274,7 +297,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     // ============================================================
-    // 3. CHECK LOCAL NETWORK PERMISSION
+    // 3. KIỂM TRA QUYỀN MẠNG CỤC BỘ
     // ============================================================
 
     private fun withLocalNetworkPermission(
@@ -303,7 +326,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     // ============================================================
-    // 4. LOGIN
+    // 4. ĐĂNG NHẬP
     // ============================================================
 
     private fun login() {
@@ -336,7 +359,6 @@ class MainActivity : AppCompatActivity() {
 
                 when (result) {
 
-
                     is ApiResult.Success -> {
 
                         val session = tokenManager.getSession()
@@ -358,7 +380,6 @@ class MainActivity : AppCompatActivity() {
                         // Kiểm tra JWT trên backend và mở Home.
                         verifySessionAndRoute()
                     }
-
 
                     is ApiResult.Error -> {
 
@@ -397,7 +418,6 @@ class MainActivity : AppCompatActivity() {
     // 5. READ STORED SESSION
     // ============================================================
 
-
     private fun loadStoredSession() {
 
         lifecycleScope.launch {
@@ -410,8 +430,8 @@ class MainActivity : AppCompatActivity() {
 
                 if (!session.hasStoredSession) {
 
-                    binding.tvStatus.text =
-                        "Chưa có session đăng nhập."
+                    // Chưa đăng nhập là trạng thái bình thường, không cần thông báo.
+                    binding.tvStatus.text = ""
 
                     return@launch
                 }
@@ -458,7 +478,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
-
 
     private fun checkSession() {
 
@@ -611,7 +630,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     // ============================================================
-    // 8. BUTTON STATE
+    // 8. TRẠNG THÁI NÚT
     // ============================================================
 
     private fun setBusy(value: Boolean) {
@@ -622,6 +641,8 @@ class MainActivity : AppCompatActivity() {
     private fun updateButtons() {
 
         binding.btnLogin.isEnabled = !isBusy
+        binding.btnGoogle.isEnabled = !isBusy
+        binding.tvForgotPassword.isEnabled = !isBusy
 
         binding.btnSession.isEnabled = !isBusy
 

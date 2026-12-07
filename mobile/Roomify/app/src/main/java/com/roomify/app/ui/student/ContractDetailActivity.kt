@@ -7,16 +7,13 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.annotation.RequiresApi
-
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-
 import com.roomify.app.R
 import com.roomify.app.data.remote.api.RentalContractApi
 import com.roomify.app.data.remote.common.ApiResult
@@ -24,16 +21,13 @@ import com.roomify.app.data.remote.dto.contracts.RentalContractResponse
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.RentalContractRepository
 import com.roomify.app.databinding.ActivityContractDetailBinding
-
 import kotlinx.coroutines.launch
-
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-class ContractDetailActivity :
-    AppCompatActivity() {
+class ContractDetailActivity : AppCompatActivity() {
 
     companion object {
 
@@ -41,11 +35,9 @@ class ContractDetailActivity :
             "extra_contract_id"
     }
 
-    private lateinit var binding:
-            ActivityContractDetailBinding
+    private lateinit var binding: ActivityContractDetailBinding
 
-    private lateinit var repository:
-            RentalContractRepository
+    private lateinit var repository: RentalContractRepository
 
     private var contractId =
         -1L
@@ -60,22 +52,16 @@ class ContractDetailActivity :
         )
 
     @RequiresApi(Build.VERSION_CODES.O)
-    override fun onCreate(
-        savedInstanceState: Bundle?
-    ) {
-        super.onCreate(
-            savedInstanceState
-        )
+    override fun onCreate(savedInstanceState: Bundle?) {
+        // Áp dụng giao diện Titanium Core dành riêng cho Student.
+        setTheme(R.style.Theme_Roomify_Student)
 
-        binding =
-            ActivityContractDetailBinding
-                .inflate(
-                    layoutInflater
-                )
+        super.onCreate(savedInstanceState)
 
-        setContentView(
-            binding.root
-        )
+        binding = ActivityContractDetailBinding
+                .inflate(layoutInflater)
+
+        setContentView(binding.root)
 
         contractId =
             intent.getLongExtra(
@@ -90,16 +76,11 @@ class ContractDetailActivity :
         loadDetail()
     }
 
-    // =========================================================
     // SYSTEM BAR
-    // =========================================================
 
     private fun setupInsets() {
-
         ViewCompat
-            .setOnApplyWindowInsetsListener(
-                binding.contractDetailRoot
-            ) { view, insets ->
+            .setOnApplyWindowInsetsListener(binding.contractDetailRoot) { view, insets ->
 
                 val bars =
                     insets.getInsets(
@@ -119,36 +100,25 @@ class ContractDetailActivity :
             }
     }
 
-    // =========================================================
-    // REPOSITORY
-    // =========================================================
+    // KHỞI TẠO REPOSITORY
 
     private fun setupRepository() {
-
-        RetrofitClient.initialize(
-            applicationContext
-        )
+        RetrofitClient.initialize(applicationContext)
 
         repository =
             RentalContractRepository(
-                RetrofitClient.createService(
-                    RentalContractApi::class.java
-                )
+                RetrofitClient.createService(RentalContractApi::class.java)
             )
     }
 
-    // =========================================================
-    // LISTENERS
-    // =========================================================
+    // SỰ KIỆN GIAO DIỆN
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun setupListeners() {
-
         binding.btnReview
             .setOnClickListener {
 
-                val contract =
-                    currentContract
+                val contract = currentContract
                         ?: return@setOnClickListener
 
                 startActivity(
@@ -211,13 +181,10 @@ class ContractDetailActivity :
             }
     }
 
-    // =========================================================
-    // LOAD DETAIL
-    // =========================================================
+    // TẢI CHI TIẾT
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun loadDetail() {
-
         if (contractId <= 0L) {
 
             Toast.makeText(
@@ -241,16 +208,12 @@ class ContractDetailActivity :
         lifecycleScope.launch {
 
             when (
-                val result =
-                    repository.getDetail(
-                        contractId
-                    )
+                val result = repository.getDetail(contractId)
             ) {
 
                 is ApiResult.Success -> {
 
-                    val contract =
-                        result.data
+                    val contract = result.data
 
                     if (contract == null) {
 
@@ -264,9 +227,7 @@ class ContractDetailActivity :
                         return@launch
                     }
 
-                    showContract(
-                        contract
-                    )
+                    showContract(contract)
                 }
 
                 is ApiResult.Error -> {
@@ -291,17 +252,11 @@ class ContractDetailActivity :
         }
     }
 
-    // =========================================================
     // SHOW CONTRACT
-    // =========================================================
 
     @RequiresApi(Build.VERSION_CODES.O)
-    private fun showContract(
-        contract: RentalContractResponse
-    ) {
-
-        currentContract =
-            contract
+    private fun showContract(contract: RentalContractResponse) {
+        currentContract = contract
 
         binding.progressDetail
             .isVisible =
@@ -338,9 +293,7 @@ class ContractDetailActivity :
                     "Chủ trọ: "
                 )
 
-                append(
-                    contract.landlordName
-                )
+                append(contract.landlordName)
 
                 append("\n")
 
@@ -348,9 +301,7 @@ class ContractDetailActivity :
                     "Sinh viên: "
                 )
 
-                append(
-                    contract.studentName
-                )
+                append(contract.studentName)
 
                 append("\n\n")
 
@@ -359,9 +310,7 @@ class ContractDetailActivity :
                 )
 
                 append(
-                    formatDate(
-                        contract.startDate
-                    )
+                    formatDate(contract.startDate)
                 )
 
                 append("\n")
@@ -371,9 +320,7 @@ class ContractDetailActivity :
                 )
 
                 append(
-                    formatDate(
-                        contract.endDate
-                    )
+                    formatDate(contract.endDate)
                 )
 
                 append("\n\n")
@@ -383,9 +330,7 @@ class ContractDetailActivity :
                 )
 
                 append(
-                    money.format(
-                        contract.monthlyRent
-                    )
+                    money.format(contract.monthlyRent)
                 )
 
                 append(
@@ -399,25 +344,16 @@ class ContractDetailActivity :
                 )
 
                 append(
-                    money.format(
-                        contract.depositAmount
-                    )
+                    money.format(contract.depositAmount)
                 )
             }
 
-        showStatus(
-            contract
-        )
+        showStatus(contract)
 
-        showActions(
-            contract
-        )
+        showActions(contract)
 
-        showContractFileButton(
-            contract
-        )
-        val normalizedStatus =
-            contract.status
+        showContractFileButton(contract)
+        val normalizedStatus = contract.status
                 .trim()
                 .uppercase(Locale.ROOT)
 
@@ -432,19 +368,11 @@ class ContractDetailActivity :
             }
     }
 
-    // =========================================================
-    // STATUS
-    // =========================================================
+    // TRẠNG THÁI
 
-    private fun showStatus(
-        contract: RentalContractResponse
-    ) {
-
-        val status =
-            contract.status
-                .uppercase(
-                    Locale.ROOT
-                )
+    private fun showStatus(contract: RentalContractResponse) {
+        val status = contract.status
+                .uppercase(Locale.ROOT)
 
         binding.chipStatus.text =
             when (status) {
@@ -470,13 +398,13 @@ class ContractDetailActivity :
 
                 "ACTIVE",
                 "COMPLETED" ->
-                    R.color.status_success
+                    R.color.student_success
 
                 "CANCELLED" ->
-                    R.color.status_error
+                    R.color.student_error
 
                 else ->
-                    R.color.primary_blue
+                    R.color.student_warning
             }
 
         binding.chipStatus
@@ -488,16 +416,10 @@ class ContractDetailActivity :
             )
     }
 
-    // =========================================================
-    // ACTION VISIBILITY
-    // =========================================================
+    // HIỂN THỊ THAO TÁC
 
-    private fun showActions(
-        contract: RentalContractResponse
-    ) {
-
-        val status =
-            contract.status
+    private fun showActions(contract: RentalContractResponse) {
+        val status = contract.status
                 .trim()
                 .uppercase(Locale.ROOT)
 
@@ -547,14 +469,9 @@ class ContractDetailActivity :
             }
     }
 
-    // =========================================================
     // CONTRACT FILE
-    // =========================================================
 
-    private fun showContractFileButton(
-        contract: RentalContractResponse
-    ) {
-
+    private fun showContractFileButton(contract: RentalContractResponse) {
         binding.btnContractFile.visibility =
             if (
                 contract.contractFileUrl
@@ -570,9 +487,7 @@ class ContractDetailActivity :
     }
 
     private fun openContractFile() {
-
-        val url =
-            currentContract
+        val url = currentContract
                 ?.contractFileUrl
                 ?.trim()
                 ?.takeIf {
@@ -601,16 +516,11 @@ class ContractDetailActivity :
         }
     }
 
-    // =========================================================
     // ACTIVATE
-    // =========================================================
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun confirmActivate() {
-
-        MaterialAlertDialogBuilder(
-            this
-        )
+        MaterialAlertDialogBuilder(this)
             .setTitle(
                 "Kích hoạt hợp đồng?"
             )
@@ -632,20 +542,14 @@ class ContractDetailActivity :
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun activate() {
-
-        setActionLoading(
-            true
-        )
+        setActionLoading(true)
 
         lifecycleScope.launch {
 
             try {
 
                 when (
-                    val result =
-                        repository.activate(
-                            contractId
-                        )
+                    val result = repository.activate(contractId)
                 ) {
 
                     is ApiResult.Success -> {
@@ -659,9 +563,7 @@ class ContractDetailActivity :
                         result.data
                             ?.let {
 
-                                showContract(
-                                    it
-                                )
+                                showContract(it)
                             }
                     }
 
@@ -681,23 +583,16 @@ class ContractDetailActivity :
 
             } finally {
 
-                setActionLoading(
-                    false
-                )
+                setActionLoading(false)
             }
         }
     }
 
-    // =========================================================
     // CANCEL
-    // =========================================================
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun confirmCancel() {
-
-        MaterialAlertDialogBuilder(
-            this
-        )
+        MaterialAlertDialogBuilder(this)
             .setTitle(
                 "Hủy hợp đồng?"
             )
@@ -719,20 +614,14 @@ class ContractDetailActivity :
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun cancel() {
-
-        setActionLoading(
-            true
-        )
+        setActionLoading(true)
 
         lifecycleScope.launch {
 
             try {
 
                 when (
-                    val result =
-                        repository.cancel(
-                            contractId
-                        )
+                    val result = repository.cancel(contractId)
                 ) {
 
                     is ApiResult.Success -> {
@@ -746,9 +635,7 @@ class ContractDetailActivity :
                         result.data
                             ?.let {
 
-                                showContract(
-                                    it
-                                )
+                                showContract(it)
                             }
                     }
 
@@ -768,21 +655,14 @@ class ContractDetailActivity :
 
             } finally {
 
-                setActionLoading(
-                    false
-                )
+                setActionLoading(false)
             }
         }
     }
 
-    // =========================================================
     // ACTION LOADING
-    // =========================================================
 
-    private fun setActionLoading(
-        loading: Boolean
-    ) {
-
+    private fun setActionLoading(loading: Boolean) {
         binding.btnActivate
             .isEnabled =
             !loading
@@ -800,15 +680,10 @@ class ContractDetailActivity :
             !loading
     }
 
-    // =========================================================
     // DATE FORMAT
-    // =========================================================
 
     @RequiresApi(Build.VERSION_CODES.O)
-    private fun formatDate(
-        value: String?
-    ): String {
-
+    private fun formatDate(value: String?): String {
         if (
             value.isNullOrBlank()
         ) {
@@ -819,9 +694,7 @@ class ContractDetailActivity :
         return runCatching {
 
             LocalDate
-                .parse(
-                    value
-                )
+                .parse(value)
                 .format(
                     DateTimeFormatter
                         .ofPattern(

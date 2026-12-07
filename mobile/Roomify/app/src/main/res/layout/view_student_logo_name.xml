@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical">
+    <!-- Logo Angular Roof Mark -->
+    <ImageView
+        android:id="@+id/imgStudentBrandLogo"
+        android:layout_width="@dimen/student_header_logo_size"
+        android:layout_height="@dimen/student_header_logo_size"
+        android:contentDescription="@null"
+        android:scaleType="fitCenter"
+        android:src="@drawable/student_logo" />
+    <!-- Tên thương hiệu ROOMIFY -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/student_space_8"
+        android:orientation="vertical">
+        <TextView
+            android:id="@+id/txtStudentBrandName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:singleLine="true"
+            android:text="@string/student_brand_name"
+            android:textAppearance="@style/TextAppearance.Student.Brand" />
+        <!-- Đường nhấn kỹ thuật bên dưới tên -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/student_stroke_bold"
+            android:layout_marginTop="@dimen/student_space_2"
+            android:background="@drawable/student_bg_brand_accent" />
+    </LinearLayout>
+</LinearLayout>

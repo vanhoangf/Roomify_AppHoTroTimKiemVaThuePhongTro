@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ======================================== -->
+    <!-- ROOMIFY - TITANIUM CORE                  -->
+    <!-- Hệ thống Angular Armor Card              -->
+    <!-- ======================================== -->
+
+
+    <!-- 01. STANDARD ARMOR CARD -->
+
+    <!-- Card thông tin cơ bản của Student -->
+
+    <style
+        name="Widget.Roomify.Student.Card.Armor"
+        parent="Widget.Roomify.Student.Card">
+
+        <item name="shapeAppearance">
+            @style/ShapeAppearance.Roomify.Student.Armor
+        </item>
+
+        <item name="cardBackgroundColor">
+            @color/student_surface
+        </item>
+
+        <item name="strokeColor">
+            @color/student_border_highlight
+        </item>
+
+        <item name="strokeWidth">
+            @dimen/student_stroke_thin
+        </item>
+
+        <item name="cardElevation">0dp</item>
+
+        <item name="cardPreventCornerOverlap">
+            false
+        </item>
+
+        <item name="rippleColor">
+            @color/student_ripple
+        </item>
+
+    </style>
+
+
+    <!-- 02. ENERGY ARMOR CARD -->
+
+    <!-- Card nổi bật với đường viền năng lượng -->
+
+    <style
+        name="Widget.Roomify.Student.Card.Energy"
+        parent="Widget.Roomify.Student.Card.Armor">
+
+        <item name="shapeAppearance">
+            @style/ShapeAppearance.Roomify.Student.Large
+        </item>
+
+        <item name="cardBackgroundColor">
+            @color/student_surface_elevated
+        </item>
+
+        <item name="strokeColor">
+            @color/student_primary
+        </item>
+
+        <item name="strokeWidth">
+            @dimen/student_stroke_medium
+        </item>
+
+    </style>
+
+
+    <!-- 03. COMPACT ROOM ARMOR CARD -->
+
+    <!-- Card dành cho danh sách phòng trọ -->
+
+    <style
+        name="Widget.Roomify.Student.Card.Room"
+        parent="Widget.Roomify.Student.Card.Armor">
+
+        <item name="android:minHeight">
+            @dimen/student_room_card_min_height
+        </item>
+
+        <item name="cardBackgroundColor">
+            @color/student_surface
+        </item>
+
+        <item name="strokeColor">
+            @color/student_border
+        </item>
+
+        <item name="strokeWidth">
+            @dimen/student_stroke_thin
+        </item>
+
+        <item name="cardElevation">0dp</item>
+
+    </style>
+
+
+    <!-- 04. GLASS ARMOR CARD -->
+
+    <!-- Panel kính dành cho thông tin phụ -->
+
+    <style
+        name="Widget.Roomify.Student.Card.Glass"
+        parent="Widget.Roomify.Student.Card.Armor">
+
+        <item name="shapeAppearance">
+            @style/ShapeAppearance.Roomify.Student.Medium
+        </item>
+
+        <item name="cardBackgroundColor">
+            @color/student_glass_surface
+        </item>
+
+        <item name="strokeColor">
+            @color/student_glass_border
+        </item>
+
+        <item name="strokeWidth">
+            @dimen/student_stroke_thin
+        </item>
+
+    </style>
+
+
+    <!-- 05. TACTICAL MODULE CARD -->
+
+    <!-- Module truy cập nhanh, bố cục bất đối xứng -->
+
+    <style
+        name="Widget.Roomify.Student.Card.Tactical"
+        parent="Widget.Roomify.Student.Card.Armor">
+
+        <item name="shapeAppearance">
+            @style/ShapeAppearance.Roomify.Student.Tactical
+        </item>
+
+        <item name="cardBackgroundColor">
+            @color/student_surface_elevated
+        </item>
+
+        <item name="strokeColor">
+            @color/student_border
+        </item>
+
+    </style>
+
+
+    <!-- 06. SELECTED ARMOR CARD -->
+
+    <!-- Card đang được người dùng lựa chọn -->
+
+    <style
+        name="Widget.Roomify.Student.Card.Selected"
+        parent="Widget.Roomify.Student.Card.Armor">
+
+        <item name="cardBackgroundColor">
+            @color/student_selected
+        </item>
+
+        <item name="strokeColor">
+            @color/student_primary
+        </item>
+
+        <item name="strokeWidth">
+            @dimen/student_stroke_bold
+        </item>
+
+    </style>
+
+</resources>

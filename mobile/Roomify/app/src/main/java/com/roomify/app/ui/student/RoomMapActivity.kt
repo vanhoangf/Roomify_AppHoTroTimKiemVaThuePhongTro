@@ -2,69 +2,50 @@ package com.roomify.app.ui.student
 
 import android.content.Intent
 import android.os.Bundle
-
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-
+import com.roomify.app.R
 import com.roomify.app.data.remote.api.RoomApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.dto.rooms.RoomDetailResponse
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.RoomRepository
 import com.roomify.app.databinding.ActivityRoomMapBinding
-
+import java.text.NumberFormat
+import java.util.Locale
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.launch
-
 import org.maplibre.android.MapLibre
 import org.maplibre.android.annotations.MarkerOptions
 import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.geometry.LatLng
 import org.maplibre.android.maps.MapLibreMap
 
-import java.text.NumberFormat
-import java.util.Locale
-
-class RoomMapActivity :
-    AppCompatActivity() {
-
+class RoomMapActivity : AppCompatActivity() {
     companion object {
-
-        private const val MAP_STYLE =
-            "https://demotiles.maplibre.org/style.json"
+        private const val MAP_STYLE = "https://demotiles.maplibre.org/style.json"
     }
 
-    private lateinit var binding:
-            ActivityRoomMapBinding
-
-    private lateinit var repository:
-            RoomRepository
-
-    private var maplibreMap:
-            MapLibreMap? = null
-
-    private var isLoading =
-        false
+    private lateinit var binding: ActivityRoomMapBinding
+    private lateinit var repository: RoomRepository
+    private var maplibreMap: MapLibreMap? = null
+    private var isLoading = false
 
     /*
      * Marker của MapLibre không có tag như Google Marker,
      * nên map Marker.id -> RoomId.
      */
-    private val markerRoomIds =
-        mutableMapOf<Long, Long>()
+    private val markerRoomIds = mutableMapOf<Long, Long>()
+    private val money = NumberFormat.getCurrencyInstance(
+        Locale.forLanguageTag("vi-VN")
+    )
 
-    private val money =
-        NumberFormat.getCurrencyInstance(
-            Locale.forLanguageTag("vi-VN")
-        )
-
-    override fun onCreate(
-        savedInstanceState: Bundle?
-    ) {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_Roomify_Student)
         super.onCreate(savedInstanceState)
 
         /*
@@ -73,18 +54,11 @@ class RoomMapActivity :
          */
         MapLibre.getInstance(this)
 
-        binding =
-            ActivityRoomMapBinding.inflate(
-                layoutInflater
-            )
+        binding = ActivityRoomMapBinding.inflate(layoutInflater)
 
-        setContentView(
-            binding.root
-        )
+        setContentView(binding.root)
 
-        binding.mapView.onCreate(
-            savedInstanceState
-        )
+        binding.mapView.onCreate(savedInstanceState)
 
         setupInsets()
         setupRepository()
@@ -92,20 +66,13 @@ class RoomMapActivity :
         setupMap()
     }
 
-    // =========================================================
-    // INSETS
-    // =========================================================
+    // 01. VÙNG HIỂN THỊ AN TOÀN
 
     private fun setupInsets() {
-
-        ViewCompat.setOnApplyWindowInsetsListener(
-            binding.mapRoot
-        ) { view, insets ->
-
-            val bars =
-                insets.getInsets(
-                    WindowInsetsCompat.Type.systemBars()
-                )
+        ViewCompat.setOnApplyWindowInsetsListener(binding.mapRoot) { view, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars()
+            )
 
             view.setPadding(
                 bars.left,
@@ -118,30 +85,19 @@ class RoomMapActivity :
         }
     }
 
-    // =========================================================
-    // REPOSITORY
-    // =========================================================
+    // 02. KHỞI TẠO REPOSITORY
 
     private fun setupRepository() {
+        RetrofitClient.initialize(applicationContext)
 
-        RetrofitClient.initialize(
-            applicationContext
+        repository = RoomRepository(
+            RetrofitClient.createService(RoomApi::class.java)
         )
-
-        repository =
-            RoomRepository(
-                RetrofitClient.createService(
-                    RoomApi::class.java
-                )
-            )
     }
 
-    // =========================================================
-    // LISTENERS
-    // =========================================================
+    // 03. XỬ LÝ SỰ KIỆN
 
     private fun setupListeners() {
-
         binding.btnBack
             .setOnClickListener {
                 finish()
@@ -149,161 +105,112 @@ class RoomMapActivity :
 
         binding.btnRetry
             .setOnClickListener {
-
                 loadRooms()
             }
     }
 
-    // =========================================================
-    // MAP
-    // =========================================================
+    // 04. MAP
 
     private fun setupMap() {
-
         binding.mapView
             .getMapAsync { map ->
+                maplibreMap = map
 
-                maplibreMap =
-                    map
-
-                configureMap(
-                    map
-                )
+                configureMap(map)
 
                 /*
                  * Đợi style tải xong rồi mới add marker.
                  */
-                map.setStyle(
-                    MAP_STYLE
-                ) {
-
+                map.setStyle(MAP_STYLE) {
                     loadRooms()
                 }
             }
     }
 
-    private fun configureMap(
-        map: MapLibreMap
-    ) {
-
+    private fun configureMap(map: MapLibreMap) {
         map.uiSettings.apply {
+            isCompassEnabled = true
 
-            isCompassEnabled =
-                true
+            isZoomGesturesEnabled = true
 
-            isZoomGesturesEnabled =
-                true
+            isScrollGesturesEnabled = true
 
-            isScrollGesturesEnabled =
-                true
+            isRotateGesturesEnabled = true
 
-            isRotateGesturesEnabled =
-                true
+            isTiltGesturesEnabled = true
 
-            isTiltGesturesEnabled =
-                true
+            isLogoEnabled = true
 
-            isLogoEnabled =
-                true
-
-            isAttributionEnabled =
-                true
+            isAttributionEnabled = true
         }
 
         map.setOnInfoWindowClickListener { marker ->
-
-            val roomId =
-                markerRoomIds[
-                    marker.id
-                ]
+            val roomId = markerRoomIds[
+                marker.id
+            ]
 
             if (roomId != null) {
-
-                openRoomDetail(
-                    roomId
-                )
+                openRoomDetail(roomId)
 
                 true
 
             } else {
-
                 false
             }
         }
     }
 
-    // =========================================================
-    // LOAD ROOMS
-    // =========================================================
+    // 05. TẢI DANH SÁCH PHÒNG
 
     private fun loadRooms() {
-
         if (isLoading) {
             return
         }
 
-        val map =
-            maplibreMap
-                ?: return
+        val map = maplibreMap
+            ?: return
 
-        isLoading =
-            true
+        isLoading = true
 
-        binding.progressMap.isVisible =
-            true
+        binding.progressMap.isVisible = true
 
-        binding.stateCard.isVisible =
-            false
+        binding.stateCard.isVisible = false
 
-        binding.tvRoomCount.text =
-            "Đang tải phòng..."
+        binding.tvRoomCount.text = "Đang tải phòng..."
 
         lifecycleScope.launch {
-
             try {
-
                 when (
-                    val result =
-                        repository.getNewestRooms(
-                            page = 1,
-                            pageSize = 20
-                        )
+                    val result = repository.getNewestRooms(
+                        page = 1,
+                        pageSize = 20
+                    )
                 ) {
-
                     is ApiResult.Success -> {
-
-                        val cards =
-                            result.data
-                                ?.items
-                                .orEmpty()
+                        val cards = result.data
+                        ?.items
+                            .orEmpty()
 
                         /*
                          * RoomCard chưa có latitude/longitude.
                          * Lấy detail song song để lấy tọa độ.
                          */
-                        val details =
-                            cards.map { roomCard ->
+                        val details = cards.map { roomCard ->
+                            async {
+                                when (
+                                    val detailResult = repository
+                                        .getRoomDetail(roomCard.roomId)
+                                ) {
+                                    is ApiResult.Success ->
+                                        detailResult.data
 
-                                async {
-
-                                    when (
-                                        val detailResult =
-                                            repository
-                                                .getRoomDetail(
-                                                    roomCard.roomId
-                                                )
-                                    ) {
-
-                                        is ApiResult.Success ->
-                                            detailResult.data
-
-                                        else ->
-                                            null
-                                    }
+                                    else ->
+                                        null
                                 }
+                            }
 
-                            }.awaitAll()
-                                .filterNotNull()
+                        }.awaitAll()
+                            .filterNotNull()
 
                         showRooms(
                             map,
@@ -312,10 +219,7 @@ class RoomMapActivity :
                     }
 
                     is ApiResult.Error -> {
-
-                        showError(
-                            result.exception.message
-                        )
+                        showError(result.exception.message)
                     }
 
                     ApiResult.Loading ->
@@ -323,104 +227,73 @@ class RoomMapActivity :
                 }
 
             } finally {
+                isLoading = false
 
-                isLoading =
-                    false
-
-                binding.progressMap.isVisible =
-                    false
+                binding.progressMap.isVisible = false
             }
         }
     }
 
-    // =========================================================
-    // SHOW MARKERS
-    // =========================================================
+    // 06. HIỂN THỊ ĐIỂM ĐÁNH DẤU
 
     @Suppress("DEPRECATION")
     private fun showRooms(
         map: MapLibreMap,
         rooms: List<RoomDetailResponse>
     ) {
-
         map.clear()
 
         markerRoomIds.clear()
 
-        val validRooms =
-            rooms.filter {
+        val validRooms = rooms.filter {
+            it.latitude != null &&
+                it.longitude != null
+        }
 
-                it.latitude != null &&
-                        it.longitude != null
-            }
-
-        binding.tvRoomCount.text =
-            "${validRooms.size} phòng trên bản đồ"
+        binding.tvRoomCount.text = "${validRooms.size} phòng trên bản đồ"
 
         if (validRooms.isEmpty()) {
-
-            showEmptyMap(
-                map
-            )
+            showEmptyMap(map)
 
             return
         }
 
-        binding.stateCard.isVisible =
-            false
+        binding.stateCard.isVisible = false
 
         validRooms.forEach { room ->
+            val position = LatLng(
+                room.latitude!!.toDouble(),
+                room.longitude!!.toDouble()
+            )
 
-            val position =
-                LatLng(
-                    room.latitude!!.toDouble(),
-                    room.longitude!!.toDouble()
-                )
+            val marker = map.addMarker(
+                MarkerOptions()
+                    .position(position)
+                    .title(room.title)
+                    .snippet(
+                        buildString {
+                            append(
+                                money.format(room.rentPrice)
+                            )
 
-            val marker =
-                map.addMarker(
-                    MarkerOptions()
-                        .position(
-                            position
-                        )
-                        .title(
-                            room.title
-                        )
-                        .snippet(
-                            buildString {
+                            append("/tháng")
 
-                                append(
-                                    money.format(
-                                        room.rentPrice
-                                    )
-                                )
-
-                                append(
-                                    "/tháng"
-                                )
-
-                                if (
-                                    room.wardName
-                                        .isNotBlank()
-                                ) {
-
-                                    append(" • ")
-                                    append(
-                                        room.wardName
-                                    )
-                                }
-
-                                append(
-                                    "\nChạm để xem phòng"
-                                )
+                            if (
+                                room.wardName
+                                    .isNotBlank()
+                            ) {
+                                append(" • ")
+                                append(room.wardName)
                             }
-                        )
-                )
+
+                            append("\nChạm để xem phòng")
+                        }
+                    )
+            )
 
             markerRoomIds[
                 marker.id
-            ] =
-                room.roomId
+            ] = room.roomId
         }
 
         moveCameraToRooms(
@@ -429,15 +302,12 @@ class RoomMapActivity :
         )
     }
 
-    // =========================================================
-    // CAMERA
-    // =========================================================
+    // 07. ĐIỀU KHIỂN CAMERA
 
     private fun moveCameraToRooms(
         map: MapLibreMap,
         rooms: List<RoomDetailResponse>
     ) {
-
         if (rooms.isEmpty()) {
             return
         }
@@ -447,15 +317,13 @@ class RoomMapActivity :
          * Với dữ liệu Roomify chủ yếu cùng khu vực,
          * cách này ổn định và đơn giản hơn bounds.
          */
-        val averageLatitude =
-            rooms.mapNotNull {
-                it.latitude?.toDouble()
-            }.average()
+        val averageLatitude = rooms.mapNotNull {
+            it.latitude?.toDouble()
+        }.average()
 
-        val averageLongitude =
-            rooms.mapNotNull {
-                it.longitude?.toDouble()
-            }.average()
+        val averageLongitude = rooms.mapNotNull {
+            it.longitude?.toDouble()
+        }.average()
 
         map.animateCamera(
             CameraUpdateFactory
@@ -470,14 +338,9 @@ class RoomMapActivity :
         )
     }
 
-    // =========================================================
-    // EMPTY
-    // =========================================================
+    // 08. TRẠNG THÁI TRỐNG
 
-    private fun showEmptyMap(
-        map: MapLibreMap
-    ) {
-
+    private fun showEmptyMap(map: MapLibreMap) {
         /*
          * Camera mặc định về Đà Nẵng.
          * Đây chỉ là camera fallback,
@@ -494,51 +357,33 @@ class RoomMapActivity :
                 )
         )
 
-        binding.stateCard.isVisible =
-            true
+        binding.stateCard.isVisible = true
 
-        binding.btnRetry.isVisible =
-            false
+        binding.btnRetry.isVisible = false
 
-        binding.tvState.text =
-            "Hiện chưa có phòng nào có tọa độ bản đồ."
+        binding.tvState.text = "Hiện chưa có phòng nào có tọa độ bản đồ."
     }
 
-    // =========================================================
-    // ERROR
-    // =========================================================
+    // 09. XỬ LÝ LỖI
 
-    private fun showError(
-        message: String
-    ) {
+    private fun showError(message: String) {
+        binding.stateCard.isVisible = true
 
-        binding.stateCard.isVisible =
-            true
+        binding.btnRetry.isVisible = true
 
-        binding.btnRetry.isVisible =
-            true
+        binding.tvState.text = message
 
-        binding.tvState.text =
-            message
-
-        binding.tvRoomCount.text =
-            "Không thể tải dữ liệu phòng"
+        binding.tvRoomCount.text = "Không thể tải dữ liệu phòng"
     }
 
-    // =========================================================
-    // DETAIL
-    // =========================================================
+    // 10. MỞ CHI TIẾT
 
-    private fun openRoomDetail(
-        roomId: Long
-    ) {
-
+    private fun openRoomDetail(roomId: Long) {
         startActivity(
             Intent(
                 this,
                 RoomDetailActivity::class.java
             ).apply {
-
                 putExtra(
                     RoomDetailActivity.EXTRA_ROOM_ID,
                     roomId
@@ -547,9 +392,7 @@ class RoomMapActivity :
         )
     }
 
-    // =========================================================
-    // MAPVIEW LIFECYCLE
-    // =========================================================
+    // 11. VÒNG ĐỜI MAPVIEW
 
     override fun onStart() {
         super.onStart()
@@ -564,14 +407,12 @@ class RoomMapActivity :
     }
 
     override fun onPause() {
-
         binding.mapView.onPause()
 
         super.onPause()
     }
 
     override fun onStop() {
-
         binding.mapView.onStop()
 
         super.onStop()
@@ -584,22 +425,14 @@ class RoomMapActivity :
     }
 
     override fun onDestroy() {
-
         binding.mapView.onDestroy()
 
         super.onDestroy()
     }
 
-    override fun onSaveInstanceState(
-        outState: Bundle
-    ) {
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
 
-        super.onSaveInstanceState(
-            outState
-        )
-
-        binding.mapView.onSaveInstanceState(
-            outState
-        )
+        binding.mapView.onSaveInstanceState(outState)
     }
 }

@@ -2,17 +2,15 @@ package com.roomify.app.ui.student
 
 import android.os.Bundle
 import android.widget.Toast
-
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-
+import com.roomify.app.R
 import com.roomify.app.data.remote.api.MessagingApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.MessagingRepository
 import com.roomify.app.databinding.ActivityChatBinding
-
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -20,8 +18,7 @@ import kotlinx.coroutines.launch
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
-class ChatActivity :
-    AppCompatActivity() {
+class ChatActivity : AppCompatActivity() {
 
     companion object {
 
@@ -29,33 +26,24 @@ class ChatActivity :
             "extra_conversation_id"
     }
 
-    private lateinit var binding:
-            ActivityChatBinding
+    private lateinit var binding: ActivityChatBinding
 
-    private lateinit var repository:
-            MessagingRepository
+    private lateinit var repository: MessagingRepository
 
-    private lateinit var adapter:
-            ChatMessagesAdapter
+    private lateinit var adapter: ChatMessagesAdapter
 
-    private var conversationId =
-        -1L
+    private var conversationId = -1L
 
-    private var refreshJob:
-            Job? = null
+    private var refreshJob: Job? = null
 
-    private var isSending =
-        false
+    private var isSending = false
 
-    override fun onCreate(
-        savedInstanceState: Bundle?
-    ) {
+    // 01. Vòng đời và khởi tạo giao diện
+    override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_Roomify_Student)
         super.onCreate(savedInstanceState)
 
-        binding =
-            ActivityChatBinding.inflate(
-                layoutInflater
-            )
+        binding = ActivityChatBinding.inflate(layoutInflater)
 
         setContentView(binding.root)
         setupInsets()
@@ -71,19 +59,14 @@ class ChatActivity :
             return
         }
 
-        RetrofitClient.initialize(
-            applicationContext
-        )
+        RetrofitClient.initialize(applicationContext)
 
         repository =
             MessagingRepository(
-                RetrofitClient.createService(
-                    MessagingApi::class.java
-                )
+                RetrofitClient.createService(MessagingApi::class.java)
             )
 
-        adapter =
-            ChatMessagesAdapter()
+        adapter = ChatMessagesAdapter()
 
         binding.rvMessages.apply {
 
@@ -94,8 +77,7 @@ class ChatActivity :
                     stackFromEnd = true
                 }
 
-            adapter =
-                this@ChatActivity.adapter
+            adapter = this@ChatActivity.adapter
         }
 
         binding.btnBack
@@ -125,47 +107,28 @@ class ChatActivity :
         refreshJob = null
     }
 
+    // Xử lý vùng hệ thống và bàn phím trên root, chỉ cộng inset một lần.
     private fun setupInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.chatRoot) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
 
-        ViewCompat.setOnApplyWindowInsetsListener(
-            binding.chatRoot
-        ) { view, insets ->
-
-            val systemBars =
-                insets.getInsets(
-                    WindowInsetsCompat.Type.systemBars()
-                )
-
-            view.setPadding(
-                systemBars.left,
-                systemBars.top,
-                systemBars.right,
-                systemBars.bottom
-            )
+            view.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
 
             insets
         }
+
+        ViewCompat.requestApplyInsets(binding.root)
     }
+
+    // Tải thông tin cuộc trò chuyện và hiển thị trên Header.
     private fun loadConversation() {
-
         lifecycleScope.launch {
-
-            when (
-                val result =
-                    repository.getConversation(
-                        conversationId
-                    )
-            ) {
-
+            when (val result = repository.getConversation(conversationId)) {
                 is ApiResult.Success -> {
-
                     result.data?.let {
-
-                        binding.tvLandlordName.text =
-                            it.landlordName
-
-                        binding.tvRoomTitle.text =
-                            it.roomTitle
+                        binding.tvLandlordName.text = it.landlordName
+                        binding.tvRoomTitle.text = it.roomTitle
                     }
                 }
 
@@ -173,7 +136,6 @@ class ChatActivity :
             }
         }
     }
-
     private fun loadMessages(
         scrollToBottom: Boolean = true
     ) {
@@ -181,20 +143,14 @@ class ChatActivity :
         lifecycleScope.launch {
 
             when (
-                val result =
-                    repository.getMessages(
-                        conversationId
-                    )
+                val result = repository.getMessages(conversationId)
             ) {
 
                 is ApiResult.Success -> {
 
-                    val messages =
-                        result.data.orEmpty()
+                    val messages = result.data.orEmpty()
 
-                    adapter.submitList(
-                        messages
-                    ) {
+                    adapter.submitList(messages) {
 
                         if (
                             scrollToBottom &&
@@ -202,15 +158,11 @@ class ChatActivity :
                         ) {
 
                             binding.rvMessages
-                                .scrollToPosition(
-                                    messages.lastIndex
-                                )
+                                .scrollToPosition(messages.lastIndex)
                         }
                     }
 
-                    repository.markAsRead(
-                        conversationId
-                    )
+                    repository.markAsRead(conversationId)
                 }
 
                 is ApiResult.Error -> {
@@ -231,14 +183,13 @@ class ChatActivity :
         }
     }
 
+    // Gửi tin nhắn và giữ nguyên cơ chế chống gửi lặp.
     private fun sendMessage() {
-
         if (isSending) {
             return
         }
 
-        val content =
-            binding.edtMessage.text
+        val content = binding.edtMessage.text
                 ?.toString()
                 ?.trim()
                 .orEmpty()
@@ -247,11 +198,9 @@ class ChatActivity :
             return
         }
 
-        isSending =
-            true
+        isSending = true
 
-        binding.btnSend.isEnabled =
-            false
+        binding.btnSend.isEnabled = false
 
         lifecycleScope.launch {
 
@@ -288,17 +237,14 @@ class ChatActivity :
 
             } finally {
 
-                isSending =
-                    false
+                isSending = false
 
-                binding.btnSend.isEnabled =
-                    true
+                binding.btnSend.isEnabled = true
             }
         }
     }
 
     private fun startAutoRefresh() {
-
         refreshJob?.cancel()
 
         refreshJob =

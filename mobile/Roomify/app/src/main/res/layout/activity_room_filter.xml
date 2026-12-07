@@ -6,40 +6,51 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/surface_bg">
-
-    <!-- HEADER -->
+    android:background="@color/student_background">
+    <!-- THANH TIÊU ĐỀ -->
     <LinearLayout
+        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="12dp"
-        android:background="@color/surface_white">
-
-        <ImageButton
-            android:id="@+id/btnBackFilter"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:padding="12dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@drawable/ic_arrow_back"
-            android:contentDescription="Quay lại tìm kiếm" />
-
-        <TextView
-            style="@style/TextAppearance.Roomify.Section"
-            android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/student_background">
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="Bộ lọc tìm kiếm" />
-
-        <Space
-            android:layout_width="48dp"
-            android:layout_height="1dp" />
-
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp"
+            android:background="@color/student_surface"
+            android:minHeight="56dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
+            <ImageButton
+                android:id="@+id/btnBackFilter"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:padding="12dp"
+                android:background="@drawable/student_bg_header_action_ripple"
+                android:src="@drawable/student_ic_back"
+                android:contentDescription="Quay lại tìm kiếm"
+                style="@style/Widget.Roomify.Student.Header.Action"
+                android:tint="@color/student_primary" />
+            <TextView
+                style="@style/TextAppearance.Student.Title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Bộ lọc tìm kiếm" />
+            <Space
+                android:layout_width="48dp"
+                android:layout_height="1dp" />
+        </LinearLayout>
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:src="@drawable/student_bg_header_edge"
+            android:scaleType="fitXY"
+            android:importantForAccessibility="no" />
     </LinearLayout>
-
     <!-- SCROLLABLE FILTER CONTENT -->
     <ScrollView
         android:layout_width="match_parent"
@@ -47,202 +58,184 @@
         android:layout_weight="1"
         android:fillViewport="true"
         android:clipToPadding="false">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
-
+            android:padding="16dp">
             <!-- LOCATION -->
             <TextView
-                style="@style/TextAppearance.Roomify.CardTitle"
+                style="@style/TextAppearance.Student.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Khu vực" />
-
             <TextView
-                style="@style/TextAppearance.Roomify.Secondary"
+                style="@style/TextAppearance.Student.Secondary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Chọn khu vực bạn muốn tìm phòng." />
-
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilProvince"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                style="@style/Widget.Roomify.Student.Scanner.Dropdown"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:hint="Tỉnh / Thành phố">
-
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/actProvince"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="none" />
-
+                    android:inputType="none"
+                    android:textColor="@color/student_text_primary"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/student_be_vietnam_regular"
+                    android:minHeight="52dp" />
             </com.google.android.material.textfield.TextInputLayout>
-
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilWard"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                style="@style/Widget.Roomify.Student.Scanner.Dropdown"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:hint="Xã / Phường">
-
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/actWard"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:enabled="false"
-                    android:inputType="none" />
-
+                    android:inputType="none"
+                    android:textColor="@color/student_text_primary"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/student_be_vietnam_regular"
+                    android:minHeight="52dp" />
             </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- PRICE -->
+            <!-- GIÁ THUÊ -->
             <TextView
-                style="@style/TextAppearance.Roomify.CardTitle"
+                style="@style/TextAppearance.Student.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
+                android:layout_marginTop="20dp"
                 android:text="Khoảng giá thuê" />
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:layout_marginTop="12dp">
-
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilMinPrice"
-                    style="@style/Widget.Roomify.TextInput"
+                    style="@style/Widget.Roomify.Student.Input.Hud"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:hint="Từ (đ)">
-
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edtMinPrice"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="number"
-                        android:singleLine="true" />
-
+                        android:singleLine="true"
+                        style="@style/Widget.Roomify.Student.InputText.Hud" />
                 </com.google.android.material.textfield.TextInputLayout>
-
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilMaxPrice"
-                    style="@style/Widget.Roomify.TextInput"
+                    style="@style/Widget.Roomify.Student.Input.Hud"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginStart="12dp"
                     android:hint="Đến (đ)">
-
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edtMaxPrice"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="number"
-                        android:singleLine="true" />
-
+                        android:singleLine="true"
+                        style="@style/Widget.Roomify.Student.InputText.Hud" />
                 </com.google.android.material.textfield.TextInputLayout>
-
             </LinearLayout>
-
-            <!-- AREA -->
+            <!-- DIỆN TÍCH -->
             <TextView
-                style="@style/TextAppearance.Roomify.CardTitle"
+                style="@style/TextAppearance.Student.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
+                android:layout_marginTop="20dp"
                 android:text="Diện tích phòng" />
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:orientation="horizontal">
-
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilMinArea"
-                    style="@style/Widget.Roomify.TextInput"
+                    style="@style/Widget.Roomify.Student.Input.Hud"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:hint="Từ (m²)">
-
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edtMinArea"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="numberDecimal"
-                        android:singleLine="true" />
-
+                        android:singleLine="true"
+                        style="@style/Widget.Roomify.Student.InputText.Hud" />
                 </com.google.android.material.textfield.TextInputLayout>
-
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilMaxArea"
-                    style="@style/Widget.Roomify.TextInput"
+                    style="@style/Widget.Roomify.Student.Input.Hud"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginStart="12dp"
                     android:hint="Đến (m²)">
-
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edtMaxArea"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="numberDecimal"
-                        android:singleLine="true" />
-
+                        android:singleLine="true"
+                        style="@style/Widget.Roomify.Student.InputText.Hud" />
                 </com.google.android.material.textfield.TextInputLayout>
-
             </LinearLayout>
-
-            <!-- PROPERTY TYPE -->
+            <!-- LOẠI KHU TRỌ -->
             <TextView
-                style="@style/TextAppearance.Roomify.CardTitle"
+                style="@style/TextAppearance.Student.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
+                android:layout_marginTop="20dp"
                 android:text="Loại khu trọ" />
-
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilPropertyType"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                style="@style/Widget.Roomify.Student.Scanner.Dropdown"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:hint="Chọn loại khu trọ">
-
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/actPropertyType"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="none" />
-
+                    android:inputType="none"
+                    android:textColor="@color/student_text_primary"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/student_be_vietnam_regular"
+                    android:minHeight="52dp" />
             </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- AMENITIES -->
+            <!-- TIỆN ÍCH -->
             <TextView
-                style="@style/TextAppearance.Roomify.CardTitle"
+                style="@style/TextAppearance.Student.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
+                android:layout_marginTop="20dp"
                 android:text="Tiện ích" />
-
             <TextView
                 android:id="@+id/tvAmenitiesHint"
-                style="@style/TextAppearance.Roomify.Secondary"
+                style="@style/TextAppearance.Student.Secondary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Chọn những tiện ích bạn mong muốn." />
-
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/chipGroupAmenities"
                 android:layout_width="match_parent"
@@ -251,42 +244,36 @@
                 app:chipSpacingHorizontal="8dp"
                 app:chipSpacingVertical="8dp"
                 app:singleSelection="false" />
-
             <Space
                 android:layout_width="match_parent"
                 android:layout_height="16dp" />
-
         </LinearLayout>
-
     </ScrollView>
-
     <!-- FIXED ACTION BUTTONS -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:padding="16dp"
-        android:background="@color/surface_white">
-
+        android:background="@color/student_surface">
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnResetFilter"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
             android:layout_width="0dp"
-            android:layout_height="52dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Đặt lại"
-            android:textAllCaps="false" />
-
+            android:textAllCaps="false"
+            android:minHeight="52dp" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnApplyFilter"
-            style="@style/Widget.Roomify.Button.Primary"
+            style="@style/Widget.Roomify.Student.Button.Hud"
             android:layout_width="0dp"
-            android:layout_height="52dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginStart="12dp"
             android:text="Áp dụng"
-            android:textAllCaps="false" />
-
+            android:textAllCaps="false"
+            android:minHeight="52dp" />
     </LinearLayout>
-
 </LinearLayout>

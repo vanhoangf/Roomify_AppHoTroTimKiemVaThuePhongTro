@@ -2,167 +2,172 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/rentalRequestRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_bg"
-    android:orientation="vertical">
-
-    <!-- HEADER -->
+    android:background="@color/student_background"
+    android:orientation="vertical"
+    tools:theme="@style/Theme.Roomify.Student">
+    <!-- 01. THANH TIÊU ĐỀ -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:background="@color/surface_white"
+        android:layout_height="wrap_content"
+        android:background="@color/student_surface"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="12dp">
-
+        style="@style/Widget.Roomify.Student.Header.Content"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp">
         <ImageButton
             android:id="@+id/btnBack"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/student_bg_header_action_ripple"
             android:contentDescription="Quay lại"
             android:padding="12dp"
-            android:src="@drawable/ic_arrow_back" />
-
-        <TextView
-            style="@style/TextAppearance.Roomify.Section"
+            android:src="@drawable/student_ic_back"
+            style="@style/Widget.Roomify.Student.Header.Action"
+            android:tint="@color/student_primary" />
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:gravity="center"
-            android:text="Yêu cầu thuê phòng" />
-
-        <Space
-            android:layout_width="48dp"
-            android:layout_height="1dp" />
-
+            android:orientation="vertical"
+            android:layout_marginStart="12dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start"
+                android:text="Yêu cầu thuê phòng"
+                android:textAppearance="@style/TextAppearance.Student.Title"
+                android:maxLines="2" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="RENTAL REQUEST"
+                android:textAppearance="@style/TextAppearance.Student.HudLabel"
+                android:textColor="@color/student_secondary"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
     </LinearLayout>
-
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="12dp"
+        android:src="@drawable/student_bg_header_edge"
+        android:scaleType="fitXY"
+        android:importantForAccessibility="no" />
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:fillViewport="true">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
-
+            android:padding="16dp">
             <!-- ROOM INFO -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/surface_white"
-                app:cardCornerRadius="16dp"
+                app:cardBackgroundColor="@color/student_surface"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/stroke_border"
-                app:strokeWidth="1dp">
-
+                app:strokeColor="@color/student_border"
+                app:strokeWidth="1dp"
+                style="@style/Widget.Roomify.Student.Card.Armor"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Roomify.Student.Armor">
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="16dp">
-
                     <TextView
-                        style="@style/TextAppearance.Roomify.Caption"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="PHÒNG MUỐN THUÊ" />
-
+                        android:text="PHÒNG MUỐN THUÊ"
+                        android:textAppearance="@style/TextAppearance.Student.Caption" />
                     <TextView
                         android:id="@+id/tvRoomTitle"
-                        style="@style/TextAppearance.Roomify.CardTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:text="Tên phòng" />
-
+                        android:text="Tên phòng"
+                        android:textAppearance="@style/TextAppearance.Student.CardTitle" />
                     <TextView
                         android:id="@+id/tvPropertyName"
-                        style="@style/TextAppearance.Roomify.Secondary"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Tên khu trọ" />
-
+                        android:text="Tên khu trọ"
+                        android:textAppearance="@style/TextAppearance.Student.Secondary" />
                 </LinearLayout>
-
             </com.google.android.material.card.MaterialCardView>
-
             <!-- MOVE IN DATE -->
             <TextView
-                style="@style/TextAppearance.Roomify.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
-                android:text="Ngày dự kiến chuyển vào" />
-
+                android:layout_marginTop="20dp"
+                android:text="Ngày dự kiến chuyển vào"
+                android:textAppearance="@style/TextAppearance.Student.Section" />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSelectMoveInDate"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="12dp"
                 android:gravity="start|center_vertical"
                 android:text="Chọn ngày chuyển vào"
-                android:textAllCaps="false" />
-
-            <!-- DURATION -->
+                android:textAllCaps="false"
+                app:icon="@drawable/student_ic_calendar"
+                app:iconGravity="textStart" />
+            <!-- THỜI HẠN THUÊ -->
             <TextView
-                style="@style/TextAppearance.Roomify.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
-                android:text="Thời hạn thuê" />
-
+                android:layout_marginTop="20dp"
+                android:text="Thời hạn thuê"
+                android:textAppearance="@style/TextAppearance.Student.Section" />
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilDuration"
-                style="@style/Widget.Roomify.TextInput"
+                style="@style/Widget.Roomify.Student.Input.Hud"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:hint="Số tháng, ví dụ 6">
-
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtDuration"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="number"
                     android:maxLength="3"
-                    android:singleLine="true" />
-
+                    android:singleLine="true"
+                    style="@style/Widget.Roomify.Student.InputText.Hud" />
             </com.google.android.material.textfield.TextInputLayout>
-
             <TextView
-                style="@style/TextAppearance.Roomify.Caption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Có thể để trống. Nếu nhập, thời hạn từ 1 đến 120 tháng." />
-
-            <!-- NOTE -->
+                android:text="Có thể để trống. Nếu nhập, thời hạn từ 1 đến 120 tháng."
+                android:textAppearance="@style/TextAppearance.Student.Caption" />
+            <!-- GHI CHÚ -->
             <TextView
-                style="@style/TextAppearance.Roomify.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
-                android:text="Lời nhắn cho chủ trọ" />
-
+                android:layout_marginTop="20dp"
+                android:text="Lời nhắn cho chủ trọ"
+                android:textAppearance="@style/TextAppearance.Student.Section" />
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilNote"
-                style="@style/Widget.Roomify.TextInput"
+                style="@style/Widget.Roomify.Student.Input.Hud"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:hint="Ví dụ: Em muốn thuê dài hạn và có thể chuyển vào đầu tháng tới"
                 app:counterEnabled="true"
                 app:counterMaxLength="1500">
-
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtNote"
                     android:layout_width="match_parent"
@@ -170,67 +175,58 @@
                     android:gravity="top|start"
                     android:inputType="textCapSentences|textMultiLine"
                     android:maxLength="1500"
-                    android:paddingTop="16dp" />
-
+                    android:paddingTop="16dp"
+                    style="@style/Widget.Roomify.Student.InputText.Hud" />
             </com.google.android.material.textfield.TextInputLayout>
-
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                app:cardBackgroundColor="@color/surface_light"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="0dp">
-
+                app:cardBackgroundColor="@color/student_surface_elevated"
+                app:cardElevation="0dp"
+                style="@style/Widget.Roomify.Student.Card.Armor"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Roomify.Student.Armor">
                 <TextView
-                    style="@style/TextAppearance.Roomify.Secondary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:padding="14dp"
-                    android:text="Sau khi gửi, yêu cầu sẽ ở trạng thái chờ xử lý. Chủ trọ có thể chấp nhận hoặc từ chối. Đây không phải là hợp đồng thuê." />
-
+                    android:text="Sau khi gửi, yêu cầu sẽ ở trạng thái chờ xử lý. Chủ trọ có thể chấp nhận hoặc từ chối. Đây không phải là hợp đồng thuê."
+                    android:textAppearance="@style/TextAppearance.Student.Secondary" />
             </com.google.android.material.card.MaterialCardView>
-
             <Space
                 android:layout_width="match_parent"
                 android:layout_height="16dp" />
-
         </LinearLayout>
-
     </androidx.core.widget.NestedScrollView>
-
-    <!-- ACTIONS -->
+    <!-- THANH HÀNH ĐỘNG -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="@color/surface_white"
+        android:background="@color/student_surface"
         android:elevation="10dp"
         android:paddingStart="16dp"
         android:paddingTop="12dp"
         android:paddingEnd="16dp"
         android:paddingBottom="12dp">
-
         <!-- PRIMARY ACTION -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSubmit"
-            style="@style/Widget.Roomify.Button.Primary"
+            style="@style/Widget.Roomify.Student.Button.Hud"
             android:layout_width="match_parent"
             android:layout_height="54dp"
             android:text="Gửi yêu cầu thuê"
             android:textAllCaps="false" />
-
         <!-- SECONDARY ACTION -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnMyRentalRequests"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
             android:layout_width="match_parent"
-            android:layout_height="44dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="Yêu cầu thuê của tôi"
             android:textAllCaps="false"
-            android:textColor="@color/primary_blue" />
-
+            android:textColor="@color/student_primary"
+            android:minHeight="48dp" />
     </LinearLayout>
-
 </LinearLayout>

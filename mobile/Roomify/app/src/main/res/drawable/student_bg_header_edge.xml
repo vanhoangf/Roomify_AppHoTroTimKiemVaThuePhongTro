@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="12dp"
+    android:viewportWidth="360"
+    android:viewportHeight="12">
+
+    <!-- Bề mặt kim loại nối với thanh tiêu đề -->
+
+    <path
+        android:fillColor="@color/student_surface"
+        android:pathData="
+            M0,0
+            L360,0
+            L360,1
+            L252,1
+            L240,11
+            L0,11
+            Z" />
+
+
+    <!-- Đường nhấn năng lượng góc cắt -->
+
+    <path
+        android:fillColor="@color/student_transparent"
+        android:strokeColor="@color/student_primary"
+        android:strokeWidth="1.5"
+        android:pathData="
+            M0,11
+            L240,11
+            L252,1
+            L360,1" />
+
+
+    <!-- Chi tiết kỹ thuật bổ sung -->
+
+    <path
+        android:fillColor="@color/student_transparent"
+        android:strokeColor="@color/student_secondary"
+        android:strokeAlpha="0.4"
+        android:strokeWidth="1"
+        android:pathData="
+            M258,6 L280,6
+            M285,6 L292,6
+            M297,6 L304,6" />
+
+</vector>

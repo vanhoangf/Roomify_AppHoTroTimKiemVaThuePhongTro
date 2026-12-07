@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Lớp glow ngoài -->
+    <item>
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:centerX="0.5"
+                android:centerY="0.5"
+                android:gradientRadius="52dp"
+                android:startColor="@color/student_glow_strong"
+                android:centerColor="@color/student_glow_medium"
+                android:endColor="@color/student_transparent" />
+        </shape>
+    </item>
+
+    <!-- Lớp glow trong -->
+    <item
+        android:left="12dp"
+        android:top="12dp"
+        android:right="12dp"
+        android:bottom="12dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:centerX="0.5"
+                android:centerY="0.5"
+                android:gradientRadius="26dp"
+                android:startColor="@color/student_primary_light"
+                android:centerColor="@color/student_glow_soft"
+                android:endColor="@color/student_transparent" />
+        </shape>
+    </item>
+
+</layer-list>

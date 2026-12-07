@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ======================================== -->
+    <!-- ROOMIFY - TITANIUM CORE                  -->
+    <!-- Hệ thống Tactical Header                -->
+    <!-- ======================================== -->
+
+
+    <!-- 01. HEADER CONTAINER -->
+
+    <style
+        name="Widget.Roomify.Student.Header"
+        parent="">
+
+        <item name="android:layout_width">
+            match_parent
+        </item>
+
+        <item name="android:layout_height">
+            wrap_content
+        </item>
+
+        <item name="android:orientation">
+            vertical
+        </item>
+
+        <item name="android:background">
+            @color/student_background
+        </item>
+
+    </style>
+
+
+    <!-- 02. HEADER CONTENT -->
+
+    <style
+        name="Widget.Roomify.Student.Header.Content"
+        parent="">
+
+        <item name="android:layout_width">
+            match_parent
+        </item>
+
+        <item name="android:layout_height">
+            wrap_content
+        </item>
+
+        <item name="android:minHeight">
+            @dimen/student_header_height
+        </item>
+
+        <item name="android:orientation">
+            horizontal
+        </item>
+
+        <item name="android:gravity">
+            center_vertical
+        </item>
+
+        <item name="android:paddingStart">
+            @dimen/student_header_padding
+        </item>
+
+        <item name="android:paddingEnd">
+            @dimen/student_header_padding
+        </item>
+
+        <item name="android:paddingTop">
+            @dimen/student_space_4
+        </item>
+
+        <item name="android:paddingBottom">
+            @dimen/student_space_4
+        </item>
+
+        <item name="android:background">
+            @color/student_surface
+        </item>
+
+    </style>
+
+
+    <!-- 03. HEADER ACTION BUTTON -->
+
+    <style
+        name="Widget.Roomify.Student.Header.Action"
+        parent="Widget.Roomify.Student.IconButton">
+
+        <item name="android:layout_width">
+            @dimen/student_touch_target
+        </item>
+
+        <item name="android:layout_height">
+            @dimen/student_touch_target
+        </item>
+
+        <item name="android:padding">
+            @dimen/student_space_12
+        </item>
+
+        <item name="android:background">
+            @drawable/student_bg_header_action_ripple
+        </item>
+
+        <item name="android:tint">
+            @color/student_icon_tint
+        </item>
+
+        <item name="android:clickable">
+            true
+        </item>
+
+        <item name="android:focusable">
+            true
+        </item>
+        <item name="android:stateListAnimator">
+            @animator/student_press_animator
+        </item>
+
+    </style>
+
+
+    <!-- 04. HEADER TITLE -->
+
+    <style
+        name="Widget.Roomify.Student.Header.Title"
+        parent="">
+
+        <item name="android:layout_width">
+            match_parent
+        </item>
+
+        <item name="android:layout_height">
+            wrap_content
+        </item>
+
+        <item name="android:textAppearance">
+            @style/TextAppearance.Student.Title
+        </item>
+
+        <item name="android:maxLines">2</item>
+
+        <item name="android:ellipsize">end</item>
+
+        <item name="android:includeFontPadding">
+            false
+        </item>
+
+    </style>
+
+
+    <!-- 05. HEADER TECHNICAL LABEL -->
+
+    <style
+        name="Widget.Roomify.Student.Header.Label"
+        parent="">
+
+        <item name="android:layout_width">
+            match_parent
+        </item>
+
+        <item name="android:layout_height">
+            wrap_content
+        </item>
+
+        <item name="android:layout_marginTop">
+            @dimen/student_space_4
+        </item>
+
+        <item name="android:textAppearance">
+            @style/TextAppearance.Student.HudLabel
+        </item>
+
+        <item name="android:textColor">
+            @color/student_secondary
+        </item>
+
+        <item name="android:maxLines">1</item>
+
+        <item name="android:ellipsize">end</item>
+
+        <item name="android:includeFontPadding">
+            false
+        </item>
+
+    </style>
+
+
+    <!-- 06. NOTIFICATION BADGE -->
+
+    <style
+        name="Widget.Roomify.Student.Header.Badge"
+        parent="">
+
+        <item name="android:layout_width">
+            wrap_content
+        </item>
+
+        <item name="android:layout_height">
+            wrap_content
+        </item>
+
+        <item name="android:minWidth">16dp</item>
+
+        <item name="android:minHeight">16dp</item>
+
+        <item name="android:gravity">center</item>
+
+        <item name="android:background">
+            @drawable/student_bg_notification_badge
+        </item>
+
+        <item name="android:fontFamily">
+            @font/student_jetbrains_bold
+        </item>
+
+        <item name="android:textSize">
+            @dimen/student_text_micro
+        </item>
+
+        <item name="android:textColor">
+            @color/student_text_on_primary
+        </item>
+
+        <item name="android:includeFontPadding">
+            false
+        </item>
+
+    </style>
+
+</resources>

@@ -3,46 +3,36 @@ package com.roomify.app.ui.student
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
-
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-
+import com.roomify.app.R
 import com.roomify.app.data.remote.api.NotificationApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.dto.notifications.NotificationResponse
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.NotificationRepository
 import com.roomify.app.databinding.ActivityNotificationsBinding
-
 import kotlinx.coroutines.launch
-
 import java.util.Locale
 
-class NotificationsActivity :
-    AppCompatActivity() {
+class NotificationsActivity : AppCompatActivity() {
 
-    private lateinit var binding:
-            ActivityNotificationsBinding
+    private lateinit var binding: ActivityNotificationsBinding
 
-    private lateinit var repository:
-            NotificationRepository
+    private lateinit var repository: NotificationRepository
 
-    private lateinit var adapter:
-            NotificationsAdapter
+    private lateinit var adapter: NotificationsAdapter
 
-    override fun onCreate(
-        savedInstanceState: Bundle?
-    ) {
+    // 01. Vòng đời và khởi tạo giao diện
+    override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_Roomify_Student)
         super.onCreate(savedInstanceState)
 
-        binding =
-            ActivityNotificationsBinding.inflate(
-                layoutInflater
-            )
+        binding = ActivityNotificationsBinding.inflate(layoutInflater)
 
         setContentView(binding.root)
 
@@ -54,46 +44,30 @@ class NotificationsActivity :
         loadNotifications()
     }
 
+    // Xử lý vùng hệ thống và bàn phím trên root, chỉ cộng inset một lần.
     private fun setupInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.notificationsRoot) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
 
-        ViewCompat
-            .setOnApplyWindowInsetsListener(
-                binding.notificationsRoot
-            ) { view, insets ->
+            view.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
 
-                val bars =
-                    insets.getInsets(
-                        WindowInsetsCompat
-                            .Type.systemBars()
-                    )
+            insets
+        }
 
-                view.setPadding(
-                    bars.left,
-                    bars.top,
-                    bars.right,
-                    bars.bottom
-                )
-
-                insets
-            }
+        ViewCompat.requestApplyInsets(binding.root)
     }
 
     private fun setupRepository() {
-
-        RetrofitClient.initialize(
-            applicationContext
-        )
+        RetrofitClient.initialize(applicationContext)
 
         repository =
             NotificationRepository(
-                RetrofitClient.createService(
-                    NotificationApi::class.java
-                )
+                RetrofitClient.createService(NotificationApi::class.java)
             )
     }
 
     private fun setupRecyclerView() {
-
         adapter =
             NotificationsAdapter {
 
@@ -107,13 +81,11 @@ class NotificationsActivity :
                     this@NotificationsActivity
                 )
 
-            adapter =
-                this@NotificationsActivity.adapter
+            adapter = this@NotificationsActivity.adapter
         }
     }
 
     private fun setupListeners() {
-
         binding.btnBack
             .setOnClickListener {
                 finish()
@@ -130,39 +102,31 @@ class NotificationsActivity :
             }
     }
 
+    // Tải dữ liệu từ Repository bằng luồng nghiệp vụ hiện có.
     private fun loadNotifications() {
+        binding.progress.isVisible = true
 
-        binding.progress.isVisible =
-            true
+        binding.rvNotifications.isVisible = false
 
-        binding.rvNotifications.isVisible =
-            false
-
-        binding.stateContainer.isVisible =
-            false
+        binding.stateContainer.isVisible = false
 
         lifecycleScope.launch {
 
             when (
-                val result =
-                    repository.getNotifications()
+                val result = repository.getNotifications()
             ) {
 
                 is ApiResult.Success -> {
 
-                    val data =
-                        result.data
+                    val data = result.data
 
-                    val items =
-                        data?.items.orEmpty()
+                    val items = data?.items.orEmpty()
 
-                    binding.progress.isVisible =
-                        false
+                    binding.progress.isVisible = false
 
                     adapter.submitList(items)
 
-                    val unread =
-                        data?.unreadCount ?: 0
+                    val unread = data?.unreadCount ?: 0
 
                     binding.tvUnreadCount.text =
                         if (unread == 0) {
@@ -171,40 +135,31 @@ class NotificationsActivity :
                             "$unread thông báo chưa đọc"
                         }
 
-                    binding.btnReadAll.isEnabled =
-                        unread > 0
+                    binding.btnReadAll.isEnabled = unread > 0
 
                     if (items.isEmpty()) {
 
-                        binding.stateContainer.isVisible =
-                            true
+                        binding.stateContainer.isVisible = true
 
-                        binding.tvState.text =
-                            "Bạn chưa có thông báo nào."
+                        binding.tvState.text = "Bạn chưa có thông báo nào."
 
-                        binding.btnRetry.isVisible =
-                            false
+                        binding.btnRetry.isVisible = false
 
                     } else {
 
-                        binding.rvNotifications.isVisible =
-                            true
+                        binding.rvNotifications.isVisible = true
                     }
                 }
 
                 is ApiResult.Error -> {
 
-                    binding.progress.isVisible =
-                        false
+                    binding.progress.isVisible = false
 
-                    binding.stateContainer.isVisible =
-                        true
+                    binding.stateContainer.isVisible = true
 
-                    binding.btnRetry.isVisible =
-                        true
+                    binding.btnRetry.isVisible = true
 
-                    binding.tvState.text =
-                        result.exception.message
+                    binding.tvState.text = result.exception.message
                 }
 
                 ApiResult.Loading ->
@@ -213,15 +168,10 @@ class NotificationsActivity :
         }
     }
 
-    private fun handleNotification(
-        notification: NotificationResponse
-    ) {
-
+    private fun handleNotification(notification: NotificationResponse) {
         if (notification.isRead) {
 
-            openRelatedScreen(
-                notification
-            )
+            openRelatedScreen(notification)
 
             return
         }
@@ -229,23 +179,17 @@ class NotificationsActivity :
         lifecycleScope.launch {
 
             when (
-                val result =
-                    repository.markAsRead(
-                        notification.notificationId
-                    )
+                val result = repository.markAsRead(notification.notificationId)
             ) {
 
                 is ApiResult.Success -> {
 
-                    val updated =
-                        result.data
+                    val updated = result.data
                             ?: notification
 
                     loadNotifications()
 
-                    openRelatedScreen(
-                        updated
-                    )
+                    openRelatedScreen(updated)
                 }
 
                 is ApiResult.Error -> {
@@ -263,16 +207,11 @@ class NotificationsActivity :
         }
     }
 
-    private fun openRelatedScreen(
-        notification: NotificationResponse
-    ) {
-
-        val type =
-            notification.relatedEntityType
+    private fun openRelatedScreen(notification: NotificationResponse) {
+        val type = notification.relatedEntityType
                 ?.uppercase(Locale.ROOT)
 
-        val id =
-            notification.relatedEntityId
+        val id = notification.relatedEntityId
 
         when {
 
@@ -306,15 +245,12 @@ class NotificationsActivity :
     }
 
     private fun markAllRead() {
-
-        binding.btnReadAll.isEnabled =
-            false
+        binding.btnReadAll.isEnabled = false
 
         lifecycleScope.launch {
 
             when (
-                val result =
-                    repository.markAllAsRead()
+                val result = repository.markAllAsRead()
             ) {
 
                 is ApiResult.Success -> {
@@ -330,8 +266,7 @@ class NotificationsActivity :
 
                 is ApiResult.Error -> {
 
-                    binding.btnReadAll.isEnabled =
-                        true
+                    binding.btnReadAll.isEnabled = true
 
                     Toast.makeText(
                         this@NotificationsActivity,

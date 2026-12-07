@@ -5,40 +5,54 @@
     android:id="@+id/savedRoomsRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_bg">
-
+    android:background="@color/student_background">
     <!-- ===================================================== -->
-    <!-- HEADER -->
+    <!-- 01. THANH TIÊU ĐỀ -->
     <!-- ===================================================== -->
-
     <LinearLayout
-        android:id="@+id/savedHeader"
         android:layout_width="0dp"
-        android:layout_height="64dp"
-        android:background="@color/surface_white"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:paddingHorizontal="20dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/student_background"
+        android:id="@+id/savedHeader"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
-
-        <TextView
-            style="@style/TextAppearance.Roomify.Section"
+        <LinearLayout
+            style="@style/Widget.Roomify.Student.Header.Content">
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/student_ic_heart"
+                android:padding="12dp"
+                android:tint="@color/student_primary"
+                android:background="@drawable/student_bg_header_action"
+                android:contentDescription="Phòng yêu thích"
+                android:importantForAccessibility="no" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+                <TextView
+                    android:text="Phòng yêu thích"
+                    style="@style/Widget.Roomify.Student.Header.Title" />
+                <TextView
+                    android:text="SAVED ROOMS / 03"
+                    style="@style/Widget.Roomify.Student.Header.Label" />
+            </LinearLayout>
+        </LinearLayout>
+        <ImageView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="Phòng đã lưu"
-            android:textColor="@color/text_primary"
-            android:textSize="20sp" />
-
+            android:layout_height="12dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/student_bg_header_edge"
+            android:importantForAccessibility="no" />
     </LinearLayout>
-
-
     <!-- ===================================================== -->
-    <!-- SUMMARY -->
+    <!-- 02. THÔNG TIN TÓM TẮT -->
     <!-- ===================================================== -->
-
     <LinearLayout
         android:id="@+id/savedSummary"
         android:layout_width="0dp"
@@ -51,31 +65,25 @@
         app:layout_constraintTop_toBottomOf="@id/savedHeader"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
-
         <TextView
-            style="@style/TextAppearance.Roomify.CardTitle"
+            style="@style/TextAppearance.Student.CardTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Phòng bạn quan tâm"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/student_text_primary"
             android:textSize="18sp" />
-
         <TextView
             android:id="@+id/tvCount"
-            style="@style/TextAppearance.Roomify.Secondary"
+            style="@style/TextAppearance.Student.Secondary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="Đang tải danh sách phòng đã lưu..."
-            android:textColor="@color/text_muted" />
-
+            android:textColor="@color/student_text_muted" />
     </LinearLayout>
-
-
     <!-- ===================================================== -->
-    <!-- CONTENT -->
+    <!-- 03. NỘI DUNG -->
     <!-- ===================================================== -->
-
     <FrameLayout
         android:id="@+id/savedContent"
         android:layout_width="0dp"
@@ -84,7 +92,6 @@
         app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
-
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvSavedRooms"
             android:layout_width="match_parent"
@@ -96,16 +103,13 @@
             android:paddingBottom="24dp"
             android:scrollbars="none"
             android:visibility="gone" />
-
-
         <ProgressBar
             android:id="@+id/progressSavedRooms"
             android:layout_width="44dp"
             android:layout_height="44dp"
-            android:layout_gravity="center" />
-
-
-        <!-- EMPTY / ERROR -->
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/student_primary" />
+        <!-- TRỐNG / LỖI -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/stateContainer"
             android:layout_width="match_parent"
@@ -114,93 +118,63 @@
             android:layout_marginStart="20dp"
             android:layout_marginEnd="20dp"
             android:visibility="gone"
-            app:cardBackgroundColor="@color/surface_white"
-            app:cardCornerRadius="18dp"
+            app:cardBackgroundColor="@color/student_surface"
             app:cardElevation="0dp"
-            app:strokeColor="@color/stroke_border"
-            app:strokeWidth="1dp">
-
+            app:strokeColor="@color/student_border"
+            app:strokeWidth="1dp"
+            style="@style/Widget.Roomify.Student.Card.Armor"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Roomify.Student.Armor">
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:padding="28dp">
-
-                <TextView
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:gravity="center"
-                    android:text="♡"
-                    android:textColor="@color/primary_blue"
-                    android:textSize="38sp" />
-
+                <ImageView
+                    android:layout_width="88dp"
+                    android:layout_height="88dp"
+                    android:padding="22dp"
+                    android:background="@drawable/student_bg_state_frame"
+                    android:src="@drawable/student_ic_heart_outline"
+                    android:importantForAccessibility="no" />
                 <TextView
                     android:id="@+id/tvStateMessage"
-                    style="@style/TextAppearance.Roomify.CardTitle"
+                    style="@style/TextAppearance.Student.CardTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:gravity="center"
                     android:text="Bạn chưa lưu phòng nào"
-                    android:textColor="@color/text_primary" />
-
+                    android:textColor="@color/student_text_primary" />
                 <TextView
-                    style="@style/TextAppearance.Roomify.Secondary"
+                    style="@style/TextAppearance.Student.Secondary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:gravity="center"
                     android:text="Nhấn biểu tượng yêu thích ở phòng bạn quan tâm để lưu lại."
-                    android:textColor="@color/text_muted" />
-
+                    android:textColor="@color/student_text_muted" />
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnRetry"
-                    style="@style/Widget.Roomify.Button.Primary"
+                    style="@style/Widget.Roomify.Student.Button.Hud"
                     android:layout_width="wrap_content"
                     android:layout_height="48dp"
                     android:layout_marginTop="18dp"
                     android:text="Thử lại"
                     android:textAllCaps="false"
-                    android:visibility="gone"
-                    app:cornerRadius="14dp" />
-
+                    android:visibility="gone" />
             </LinearLayout>
-
         </com.google.android.material.card.MaterialCardView>
-
     </FrameLayout>
-
-
     <!-- ===================================================== -->
-    <!-- BOTTOM NAV -->
+    <!-- 04. THANH ĐIỀU HƯỚNG -->
     <!-- ===================================================== -->
-
-    <com.google.android.material.bottomnavigation.BottomNavigationView
+    <include
         android:id="@+id/bottomNavigation"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:minHeight="68dp"
-        android:background="@color/surface_white"
-        android:elevation="8dp"
-
-        app:menu="@menu/menu_student_bottom"
-        app:labelVisibilityMode="labeled"
-
-        app:itemIconSize="22dp"
-        app:itemIconTint="@color/student_nav_tint"
-        app:itemTextColor="@color/student_nav_tint"
-
-        app:itemTextAppearanceActive="@style/TextAppearance.Roomify.NavActive"
-        app:itemTextAppearanceInactive="@style/TextAppearance.Roomify.NavInactive"
-
-        app:itemActiveIndicatorStyle="@style/Widget.Roomify.StudentNav.ActiveIndicator"
-
-        app:itemPaddingTop="2dp"
-        app:itemPaddingBottom="2dp"
-
+        android:layout_height="96dp"
+        layout="@layout/view_student_reactor_navigation"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
-
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ======================================== -->
+    <!-- ROOMIFY - TITANIUM CORE                  -->
+    <!-- System Diagnostics Styles                -->
+    <!-- ======================================== -->
+
+
+    <!-- 01. STATE CONTAINER -->
+
+    <style
+        name="Widget.Roomify.Student.State.Container"
+        parent="">
+
+        <item name="android:layout_width">match_parent</item>
+
+        <item name="android:layout_height">wrap_content</item>
+
+        <item name="android:orientation">vertical</item>
+
+        <item name="android:gravity">center</item>
+
+        <item name="android:padding">
+            @dimen/student_state_padding
+        </item>
+
+    </style>
+
+
+    <!-- 02. STATE ICON -->
+
+    <style
+        name="Widget.Roomify.Student.State.Icon"
+        parent="">
+
+        <item name="android:layout_width">40dp</item>
+
+        <item name="android:layout_height">40dp</item>
+
+        <item name="android:layout_gravity">center</item>
+
+        <item name="android:scaleType">fitCenter</item>
+
+        <item name="android:importantForAccessibility">
+            no
+        </item>
+
+    </style>
+
+
+    <!-- 03. TECHNICAL LABEL -->
+
+    <style
+        name="Widget.Roomify.Student.State.Label"
+        parent="">
+
+        <item name="android:layout_width">wrap_content</item>
+
+        <item name="android:layout_height">wrap_content</item>
+
+        <item name="android:layout_marginTop">
+            @dimen/student_space_16
+        </item>
+
+        <item name="android:textAppearance">
+            @style/TextAppearance.Student.HudLabel
+        </item>
+
+        <item name="android:gravity">center</item>
+
+    </style>
+
+
+    <!-- 04. STATE TITLE -->
+
+    <style
+        name="Widget.Roomify.Student.State.Title"
+        parent="">
+
+        <item name="android:layout_width">match_parent</item>
+
+        <item name="android:layout_height">wrap_content</item>
+
+        <item name="android:layout_marginTop">
+            @dimen/student_space_8
+        </item>
+
+        <item name="android:textAppearance">
+            @style/TextAppearance.Student.Section
+        </item>
+
+        <item name="android:gravity">center</item>
+
+    </style>
+
+
+    <!-- 05. STATE DESCRIPTION -->
+
+    <style
+        name="Widget.Roomify.Student.State.Description"
+        parent="">
+
+        <item name="android:layout_width">match_parent</item>
+
+        <item name="android:layout_height">wrap_content</item>
+
+        <item name="android:layout_marginTop">
+            @dimen/student_space_8
+        </item>
+
+        <item name="android:textAppearance">
+            @style/TextAppearance.Student.Secondary
+        </item>
+
+        <item name="android:gravity">center</item>
+
+    </style>
+
+
+    <!-- 06. STATE ACTION -->
+
+    <style
+        name="Widget.Roomify.Student.State.Action"
+        parent="Widget.Roomify.Student.Button.Hud">
+
+        <item name="android:layout_width">wrap_content</item>
+
+        <item name="android:layout_height">wrap_content</item>
+
+        <item name="android:minWidth">144dp</item>
+
+        <item name="android:layout_marginTop">
+            @dimen/student_space_20
+        </item>
+
+    </style>
+
+</resources>

@@ -20,6 +20,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:theme="@style/Theme.Roomify.Starting"
             android:windowSoftInputMode="adjustResize">
 
             <intent-filter>
@@ -31,6 +32,11 @@
             </intent-filter>
 
         </activity>
+
+        <activity
+            android:name=".ui.auth.ForgotPasswordActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- LANDLORD -->
         <activity
@@ -235,6 +241,7 @@
         <activity
             android:name=".ui.student.RoomMapActivity"
             android:exported="false" />
+
 
     </application>
 

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="96dp"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+    <!-- ======================================== -->
+    <!-- ROOMIFY - CENTRAL REACTOR NAVIGATION     -->
+    <!-- Thanh điều hướng dành riêng Student      -->
+    <!-- ======================================== -->
+    <!-- 01. BỀ MẶT THANH ĐIỀU HƯỚNG -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/student_navigation_height"
+        android:layout_gravity="bottom"
+        android:background="@drawable/student_bg_navigation" />
+    <!-- 02. ĐƯỜNG GIÁP CƠ KHÍ -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/student_reactor_offset"
+        android:layout_gravity="bottom"
+        android:layout_marginBottom="@dimen/student_navigation_height"
+        android:src="@drawable/student_bg_navigation_edge"
+        android:scaleType="fitXY"
+        android:importantForAccessibility="no" />
+    <!-- 03. DANH SÁCH TAB ĐIỀU HƯỚNG -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/student_navigation_height"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <!-- TAB 01 - TRANG CHỦ -->
+        <LinearLayout
+            android:id="@+id/tabStudentHome"
+            style="@style/Widget.Roomify.Student.Nav.Tab">
+            <ImageView
+                android:id="@+id/imgStudentNavHome"
+                style="@style/Widget.Roomify.Student.Nav.Icon"
+                android:src="@drawable/student_ic_home"
+                tools:tint="@color/student_primary" />
+            <TextView
+                android:id="@+id/txtStudentNavHome"
+                style="@style/Widget.Roomify.Student.Nav.Label"
+                android:text="@string/student_nav_home"
+                tools:textColor="@color/student_primary" />
+            <View
+                android:id="@+id/indicatorStudentHome"
+                style="@style/Widget.Roomify.Student.Nav.Indicator"
+                tools:visibility="visible" />
+        </LinearLayout>
+        <!-- TAB 02 - YÊU THÍCH -->
+        <LinearLayout
+            android:id="@+id/tabStudentSaved"
+            style="@style/Widget.Roomify.Student.Nav.Tab">
+            <ImageView
+                android:id="@+id/imgStudentNavSaved"
+                style="@style/Widget.Roomify.Student.Nav.Icon"
+                android:src="@drawable/student_ic_heart" />
+            <TextView
+                android:id="@+id/txtStudentNavSaved"
+                style="@style/Widget.Roomify.Student.Nav.Label"
+                android:text="@string/student_nav_saved" />
+            <View
+                android:id="@+id/indicatorStudentSaved"
+                style="@style/Widget.Roomify.Student.Nav.Indicator" />
+        </LinearLayout>
+        <!-- VỊ TRÍ DÀNH RIÊNG CENTRAL REACTOR -->
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.15" />
+        <!-- TAB 04 - TIN NHẮN -->
+        <LinearLayout
+            android:id="@+id/tabStudentMessages"
+            style="@style/Widget.Roomify.Student.Nav.Tab">
+            <ImageView
+                android:id="@+id/imgStudentNavMessages"
+                style="@style/Widget.Roomify.Student.Nav.Icon"
+                android:src="@drawable/student_ic_message" />
+            <TextView
+                android:id="@+id/txtStudentNavMessages"
+                style="@style/Widget.Roomify.Student.Nav.Label"
+                android:text="@string/student_nav_messages" />
+            <View
+                android:id="@+id/indicatorStudentMessages"
+                style="@style/Widget.Roomify.Student.Nav.Indicator" />
+        </LinearLayout>
+        <!-- TAB 05 - TÀI KHOẢN -->
+        <LinearLayout
+            android:id="@+id/tabStudentAccount"
+            style="@style/Widget.Roomify.Student.Nav.Tab">
+            <ImageView
+                android:id="@+id/imgStudentNavAccount"
+                style="@style/Widget.Roomify.Student.Nav.Icon"
+                android:src="@drawable/student_ic_account" />
+            <TextView
+                android:id="@+id/txtStudentNavAccount"
+                style="@style/Widget.Roomify.Student.Nav.Label"
+                android:text="@string/student_nav_account" />
+            <View
+                android:id="@+id/indicatorStudentAccount"
+                style="@style/Widget.Roomify.Student.Nav.Indicator" />
+        </LinearLayout>
+    </LinearLayout>
+    <!-- 04. HIỆU ỨNG ÁNH SÁNG REACTOR -->
+    <View
+        android:id="@+id/studentReactorGlow"
+        android:layout_width="104dp"
+        android:layout_height="104dp"
+        android:layout_gravity="top|center_horizontal"
+        android:alpha="0.95"
+        android:background="@drawable/student_bg_reactor_glow"
+        android:importantForAccessibility="no" />
+    <!-- 05. CENTRAL REACTOR - TÌM PHÒNG -->
+    <LinearLayout
+        android:id="@+id/tabStudentSearch"
+        android:layout_width="72dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/student_nav_search">
+        <!-- Nút tìm phòng hình bát giác -->
+        <ImageButton
+            android:id="@+id/btnStudentReactor"
+            style="@style/Widget.Roomify.Student.Nav.Reactor"
+            android:src="@drawable/student_ic_search"
+            android:contentDescription="@string/student_nav_search"
+            android:importantForAccessibility="no" />
+        <!-- Nhãn chức năng trung tâm -->
+        <TextView
+            android:id="@+id/txtStudentNavSearch"
+            style="@style/Widget.Roomify.Student.Nav.Label"
+            android:layout_marginTop="@dimen/student_space_16"
+            android:text="@string/student_nav_search"
+            android:textColor="@color/student_primary"
+            android:importantForAccessibility="no" />
+        <!-- Chỉ báo khi đang ở màn hình tìm phòng -->
+        <View
+            android:id="@+id/indicatorStudentSearch"
+            style="@style/Widget.Roomify.Student.Nav.Indicator"
+            android:importantForAccessibility="no" />
+    </LinearLayout>
+</FrameLayout>

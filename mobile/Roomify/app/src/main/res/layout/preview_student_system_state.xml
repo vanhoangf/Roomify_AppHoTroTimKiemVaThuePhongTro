@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/student_background"
+    android:theme="@style/Theme.Roomify.Student"
+    android:fillViewport="true"
+    tools:ignore="HardcodedText">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/student_screen_padding">
+        <!-- TIÊU ĐỀ KIỂM THỬ -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SYSTEM DIAGNOSTICS"
+            android:textAppearance="@style/TextAppearance.Student.Title" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_4"
+            android:text="ROOMIFY / STATE SYSTEM"
+            android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+        <!-- 01. SYSTEM STATE -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_24"
+            android:text="01 / SYSTEM STATE"
+            android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+        <include
+            android:id="@+id/previewStudentState"
+            layout="@layout/view_student_system_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="visible" />
+        <!-- Đường phân chia -->
+        <View
+            style="@style/Widget.Roomify.Student.Divider"
+            android:layout_marginTop="@dimen/student_space_16" />
+        <!-- 02. SKELETON LOADING -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_24"
+            android:layout_marginBottom="@dimen/student_space_12"
+            android:text="02 / ROOM SKELETON"
+            android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+        <include
+            android:id="@+id/previewSkeletonOne"
+            layout="@layout/view_student_room_skeleton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+        <include
+            android:id="@+id/previewSkeletonTwo"
+            layout="@layout/view_student_room_skeleton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_8" />
+        <include
+            android:id="@+id/previewSkeletonThree"
+            layout="@layout/view_student_room_skeleton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_8" />
+        <!-- Khoảng trống cuối màn hình -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/student_space_24" />
+    </LinearLayout>
+</ScrollView>

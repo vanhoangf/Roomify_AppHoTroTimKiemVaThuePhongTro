@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ======================================== -->
+    <!-- ROOMIFY - TITANIUM CORE                  -->
+    <!-- Central Reactor Navigation               -->
+    <!-- ======================================== -->
+
+
+    <!-- 01. TAB CONTAINER -->
+
+    <style
+        name="Widget.Roomify.Student.Nav.Tab"
+        parent="">
+
+        <item name="android:layout_width">0dp</item>
+
+        <item name="android:layout_height">
+            @dimen/student_navigation_height
+        </item>
+
+        <item name="android:layout_weight">1</item>
+
+        <item name="android:orientation">vertical</item>
+
+        <item name="android:gravity">center</item>
+
+        <item name="android:clickable">true</item>
+
+        <item name="android:focusable">true</item>
+
+        <item name="android:background">
+            ?attr/selectableItemBackground
+        </item>
+        <item name="android:stateListAnimator">
+            @animator/student_press_animator
+        </item>
+
+    </style>
+
+
+    <!-- 02. NAVIGATION ICON -->
+
+    <style
+        name="Widget.Roomify.Student.Nav.Icon"
+        parent="">
+
+        <item name="android:layout_width">
+            @dimen/student_navigation_icon_size
+        </item>
+
+        <item name="android:layout_height">
+            @dimen/student_navigation_icon_size
+        </item>
+
+        <item name="android:tint">
+            @color/student_secondary
+        </item>
+
+        <item name="android:scaleType">fitCenter</item>
+
+        <item name="android:importantForAccessibility">no</item>
+
+    </style>
+
+
+    <!-- 03. NAVIGATION LABEL -->
+
+    <style
+        name="Widget.Roomify.Student.Nav.Label"
+        parent="">
+
+        <item name="android:layout_width">match_parent</item>
+
+        <item name="android:layout_height">wrap_content</item>
+
+        <item name="android:layout_marginTop">
+            @dimen/student_space_4
+        </item>
+
+        <item name="android:gravity">center</item>
+
+        <item name="android:textAppearance">
+            @style/TextAppearance.Student.Navigation
+        </item>
+
+        <item name="android:maxLines">1</item>
+
+        <item name="android:ellipsize">end</item>
+
+        <item name="android:includeFontPadding">false</item>
+
+    </style>
+
+
+    <!-- 04. ACTIVE INDICATOR -->
+
+    <style
+        name="Widget.Roomify.Student.Nav.Indicator"
+        parent="">
+
+        <item name="android:layout_width">
+            @dimen/student_navigation_indicator_width
+        </item>
+
+        <item name="android:layout_height">
+            @dimen/student_navigation_indicator_height
+        </item>
+
+        <item name="android:layout_marginTop">
+            @dimen/student_space_4
+        </item>
+
+        <item name="android:background">
+            @drawable/student_bg_nav_indicator
+        </item>
+
+        <item name="android:visibility">invisible</item>
+
+    </style>
+
+
+    <!-- 05. CENTRAL REACTOR BUTTON -->
+
+    <style
+        name="Widget.Roomify.Student.Nav.Reactor"
+        parent="">
+
+        <item name="android:layout_width">
+            @dimen/student_reactor_size
+        </item>
+
+        <item name="android:layout_height">
+            @dimen/student_reactor_size
+        </item>
+
+        <item name="android:background">
+            @drawable/student_bg_reactor_ripple
+        </item>
+
+        <item name="android:padding">
+            14dp
+        </item>
+
+        <item name="android:scaleType">fitCenter</item>
+
+        <item name="android:tint">
+            @color/student_reactor_icon
+        </item>
+
+        <item name="android:clickable">true</item>
+
+        <item name="android:focusable">true</item>
+        <!-- Hiệu ứng cơ khí riêng của Central Reactor -->
+
+        <item name="android:stateListAnimator">
+            @animator/student_reactor_press_animator
+        </item>
+
+    </style>
+
+</resources>

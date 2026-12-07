@@ -2,11 +2,9 @@ package com.roomify.app.ui.student
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-
 import com.roomify.app.data.remote.dto.reviews.ReviewResponse
 import com.roomify.app.databinding.ItemRoomReviewBinding
 

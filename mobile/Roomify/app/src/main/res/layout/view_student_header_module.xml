@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.Roomify.Student.Header">
+    <!-- ======================================== -->
+    <!-- MODULE HEADER                           -->
+    <!-- Dành cho các tab chức năng chính        -->
+    <!-- ======================================== -->
+    <LinearLayout
+        style="@style/Widget.Roomify.Student.Header.Content">
+        <!-- Biểu tượng nhận diện module -->
+        <ImageView
+            android:id="@+id/imgStudentModuleIcon"
+            android:layout_width="@dimen/student_touch_target"
+            android:layout_height="@dimen/student_touch_target"
+            android:padding="@dimen/student_space_12"
+            android:background="@drawable/student_bg_header_action"
+            android:src="@drawable/student_ic_search"
+            android:tint="@color/student_primary"
+            android:scaleType="centerInside"
+            android:importantForAccessibility="no" />
+        <!-- Tiêu đề và nhãn kỹ thuật -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/student_space_12"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/txtStudentModuleTitle"
+                style="@style/Widget.Roomify.Student.Header.Title"
+                android:text="@string/student_header_search" />
+            <TextView
+                android:id="@+id/txtStudentModuleLabel"
+                style="@style/Widget.Roomify.Student.Header.Label"
+                android:text="@string/student_hud_room_scanner" />
+        </LinearLayout>
+        <!-- Nút chức năng tùy theo màn hình -->
+        <ImageButton
+            android:id="@+id/btnStudentModuleAction"
+            style="@style/Widget.Roomify.Student.Header.Action"
+            android:layout_marginStart="@dimen/student_space_8"
+            android:src="@drawable/student_ic_filter"
+            android:contentDescription="@string/student_action_filter"
+            android:visibility="gone"
+            tools:visibility="visible" />
+    </LinearLayout>
+    <!-- Đường nhấn Tactical -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="12dp"
+        android:src="@drawable/student_bg_header_edge"
+        android:scaleType="fitXY"
+        android:importantForAccessibility="no" />
+</LinearLayout>

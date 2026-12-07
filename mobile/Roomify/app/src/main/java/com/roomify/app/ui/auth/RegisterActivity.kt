@@ -1,21 +1,19 @@
 package com.roomify.app.ui.auth
 
-import android.content.Intent
-import androidx.core.widget.doAfterTextChanged
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.util.Patterns
 import android.view.View
-
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
-
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.roomify.app.BuildConfig
 import com.roomify.app.R
@@ -23,12 +21,11 @@ import com.roomify.app.data.local.TokenManager
 import com.roomify.app.data.local.TokenManagerSessionStore
 import com.roomify.app.data.remote.api.AuthApi
 import com.roomify.app.data.remote.common.ApiResult
-import com.roomify.app.data.remote.dto.auth.RegisterStudentRequest
 import com.roomify.app.data.remote.dto.auth.RegisterLandlordRequest
+import com.roomify.app.data.remote.dto.auth.RegisterStudentRequest
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.AuthRepository
 import com.roomify.app.databinding.ActivityRegisterBinding
-
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
@@ -75,6 +72,8 @@ class RegisterActivity : AppCompatActivity() {
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Áp dụng Titanium Core riêng cho màn hình xác thực.
+        setTheme(R.style.Theme_Roomify_Student)
         super.onCreate(savedInstanceState)
 
         binding = ActivityRegisterBinding.inflate(layoutInflater)
@@ -99,7 +98,6 @@ class RegisterActivity : AppCompatActivity() {
         binding.edtConfirmPassword.doAfterTextChanged {
             binding.tilConfirmPassword.error = null
         }
-
 
         applyWindowInsets()
 
@@ -136,6 +134,14 @@ class RegisterActivity : AppCompatActivity() {
             checkNetworkPermissionThenRegister(form)
         }
 
+        // Giữ lựa chọn vai trò; chưa gửi token hoặc tạo tài khoản Google.
+        binding.btnGoogleRegister.setOnClickListener {
+            if (isSubmitting || registered) return@setOnClickListener
+
+            val roleName = if (binding.rbLandlord.isChecked) "Chủ trọ" else "Sinh viên"
+            showStatus("Đăng ký Google ($roleName) đang được phát triển.")
+        }
+
         binding.btnBackToLogin.setOnClickListener {
             finish()
         }
@@ -162,16 +168,14 @@ class RegisterActivity : AppCompatActivity() {
                 left + bars.left,
                 top + bars.top,
                 right + bars.right,
-                bottom + bars.bottom
+                bottom + maxOf(bars.bottom, insets.getInsets(WindowInsetsCompat.Type.ime()).bottom)
             )
 
             insets
         }
     }
 
-    // ========================================================
-    // VALIDATE
-    // ========================================================
+    // KIỂM TRA DỮ LIỆU
 
     private fun validateForm(): RegisterForm? {
 
@@ -259,9 +263,7 @@ class RegisterActivity : AppCompatActivity() {
         binding.tvStatus.text = ""
     }
 
-    // ========================================================
-    // LOCAL NETWORK PERMISSION
-    // ========================================================
+    // QUYỀN MẠNG CỤC BỘ
 
     private fun checkNetworkPermissionThenRegister(
         form: RegisterForm
@@ -288,9 +290,7 @@ class RegisterActivity : AppCompatActivity() {
         }
     }
 
-    // ========================================================
-    // CALL BACKEND
-    // ========================================================
+    // GỬI YÊU CẦU ĐẾN BACKEND
 
     private fun submitRegistration(form: RegisterForm) {
 
@@ -420,6 +420,7 @@ class RegisterActivity : AppCompatActivity() {
             !busy && !registered
 
         binding.btnBackToLogin.isEnabled = !busy
+        binding.btnGoogleRegister.isEnabled = !busy && !registered
 
         binding.btnRegister.text =
             if (busy) "Đang đăng ký..." else "Tạo tài khoản"

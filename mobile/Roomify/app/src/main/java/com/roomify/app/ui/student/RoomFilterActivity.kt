@@ -4,15 +4,13 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
-
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-
 import com.google.android.material.chip.Chip
 import com.google.android.material.snackbar.Snackbar
-
+import com.roomify.app.R
 import com.roomify.app.data.remote.api.CatalogApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.dto.catalog.AmenityResponse
@@ -22,91 +20,53 @@ import com.roomify.app.data.remote.dto.catalog.WardResponse
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.CatalogRepository
 import com.roomify.app.databinding.ActivityRoomFilterBinding
-
+import java.math.BigDecimal
 import kotlinx.coroutines.launch
 
-import java.math.BigDecimal
-
 class RoomFilterActivity : AppCompatActivity() {
-
     companion object {
+        const val EXTRA_PROVINCE_ID = "filter_province_id"
 
-        const val EXTRA_PROVINCE_ID =
-            "filter_province_id"
+        const val EXTRA_WARD_ID = "filter_ward_id"
 
-        const val EXTRA_WARD_ID =
-            "filter_ward_id"
+        const val EXTRA_PROPERTY_TYPE_ID = "filter_property_type_id"
 
-        const val EXTRA_PROPERTY_TYPE_ID =
-            "filter_property_type_id"
+        const val EXTRA_MIN_PRICE = "filter_min_price"
 
-        const val EXTRA_MIN_PRICE =
-            "filter_min_price"
+        const val EXTRA_MAX_PRICE = "filter_max_price"
 
-        const val EXTRA_MAX_PRICE =
-            "filter_max_price"
+        const val EXTRA_MIN_AREA = "filter_min_area"
 
-        const val EXTRA_MIN_AREA =
-            "filter_min_area"
+        const val EXTRA_MAX_AREA = "filter_max_area"
 
-        const val EXTRA_MAX_AREA =
-            "filter_max_area"
-
-        const val EXTRA_AMENITY_IDS =
-            "filter_amenity_ids"
+        const val EXTRA_AMENITY_IDS = "filter_amenity_ids"
     }
 
-    private lateinit var binding:
-            ActivityRoomFilterBinding
+    private lateinit var binding: ActivityRoomFilterBinding
+    private lateinit var catalogRepository: CatalogRepository
 
-    private lateinit var catalogRepository:
-            CatalogRepository
+    // 01. DỮ LIỆU DANH MỤC
 
-    // ========================================================
-    // CATALOG DATA
-    // ========================================================
+    private var provinces: List<ProvinceResponse> = emptyList()
 
-    private var provinces:
-            List<ProvinceResponse> =
-        emptyList()
+    private var wards: List<WardResponse> = emptyList()
 
-    private var wards:
-            List<WardResponse> =
-        emptyList()
+    private var propertyTypes: List<PropertyTypeResponse> = emptyList()
 
-    private var propertyTypes:
-            List<PropertyTypeResponse> =
-        emptyList()
+    private var amenities: List<AmenityResponse> = emptyList()
 
-    private var amenities:
-            List<AmenityResponse> =
-        emptyList()
+    // 02. TRẠNG THÁI BỘ LỌC
 
-    // ========================================================
-    // FILTER STATE
-    // ========================================================
+    private var selectedProvinceId: Int? = null
+    private var selectedWardId: Int? = null
+    private var selectedPropertyTypeId: Int? = null
+    private val selectedAmenityIds = mutableSetOf<Int>()
 
-    private var selectedProvinceId:
-            Int? = null
-
-    private var selectedWardId:
-            Int? = null
-
-    private var selectedPropertyTypeId:
-            Int? = null
-
-    private val selectedAmenityIds =
-        mutableSetOf<Int>()
-
-    override fun onCreate(
-        savedInstanceState: Bundle?
-    ) {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_Roomify_Student)
         super.onCreate(savedInstanceState)
 
-        binding =
-            ActivityRoomFilterBinding.inflate(
-                layoutInflater
-            )
+        binding = ActivityRoomFilterBinding.inflate(layoutInflater)
 
         setContentView(binding.root)
 
@@ -121,37 +81,25 @@ class RoomFilterActivity : AppCompatActivity() {
         loadInitialCatalogs()
     }
 
-    // ========================================================
-    // WINDOW INSETS
-    // ========================================================
+    // 03. VÙNG HIỂN THỊ AN TOÀN
 
     private fun setupWindowInsets() {
+        val root = binding.roomFilterRoot
 
-        val root =
-            binding.roomFilterRoot
+        val left = root.paddingLeft
 
-        val left =
-            root.paddingLeft
+        val top = root.paddingTop
 
-        val top =
-            root.paddingTop
+        val right = root.paddingRight
 
-        val right =
-            root.paddingRight
-
-        val bottom =
-            root.paddingBottom
+        val bottom = root.paddingBottom
 
         ViewCompat
-            .setOnApplyWindowInsetsListener(
-                root
-            ) { view, insets ->
-
-                val bars =
-                    insets.getInsets(
-                        WindowInsetsCompat
-                            .Type.systemBars()
-                    )
+            .setOnApplyWindowInsetsListener(root) { view, insets ->
+                val bars = insets.getInsets(
+                    WindowInsetsCompat
+                        .Type.systemBars()
+                )
 
                 view.setPadding(
                     left + bars.left,
@@ -164,50 +112,26 @@ class RoomFilterActivity : AppCompatActivity() {
             }
     }
 
-    // ========================================================
-    // REPOSITORY
-    // ========================================================
+    // 04. KHỞI TẠO REPOSITORY
 
     private fun setupRepository() {
+        RetrofitClient.initialize(applicationContext)
 
-        RetrofitClient.initialize(
-            applicationContext
-        )
+        val api = RetrofitClient.createService(CatalogApi::class.java)
 
-        val api =
-            RetrofitClient.createService(
-                CatalogApi::class.java
-            )
-
-        catalogRepository =
-            CatalogRepository(api)
+        catalogRepository = CatalogRepository(api)
     }
 
-    // ========================================================
-    // READ CURRENT FILTER
-    // ========================================================
+    // 05. ĐỌC BỘ LỌC HIỆN TẠI
 
     private fun readInitialFilters() {
+        selectedProvinceId = intent.getIntExtraOrNull(EXTRA_PROVINCE_ID)
 
-        selectedProvinceId =
-            intent.getIntExtraOrNull(
-                EXTRA_PROVINCE_ID
-            )
+        selectedWardId = intent.getIntExtraOrNull(EXTRA_WARD_ID)
 
-        selectedWardId =
-            intent.getIntExtraOrNull(
-                EXTRA_WARD_ID
-            )
+        selectedPropertyTypeId = intent.getIntExtraOrNull(EXTRA_PROPERTY_TYPE_ID)
 
-        selectedPropertyTypeId =
-            intent.getIntExtraOrNull(
-                EXTRA_PROPERTY_TYPE_ID
-            )
-
-        val amenityIds =
-            intent.getIntArrayExtra(
-                EXTRA_AMENITY_IDS
-            ) ?: intArrayOf()
+        val amenityIds = intent.getIntArrayExtra(EXTRA_AMENITY_IDS) ?: intArrayOf()
 
         selectedAmenityIds.clear()
         selectedAmenityIds.addAll(
@@ -215,11 +139,8 @@ class RoomFilterActivity : AppCompatActivity() {
         )
 
         if (
-            intent.hasExtra(
-                EXTRA_MIN_PRICE
-            )
+            intent.hasExtra(EXTRA_MIN_PRICE)
         ) {
-
             binding.edtMinPrice.setText(
                 intent.getLongExtra(
                     EXTRA_MIN_PRICE,
@@ -229,11 +150,8 @@ class RoomFilterActivity : AppCompatActivity() {
         }
 
         if (
-            intent.hasExtra(
-                EXTRA_MAX_PRICE
-            )
+            intent.hasExtra(EXTRA_MAX_PRICE)
         ) {
-
             binding.edtMaxPrice.setText(
                 intent.getLongExtra(
                     EXTRA_MAX_PRICE,
@@ -243,81 +161,60 @@ class RoomFilterActivity : AppCompatActivity() {
         }
 
         binding.edtMinArea.setText(
-            intent.getStringExtra(
-                EXTRA_MIN_AREA
-            ).orEmpty()
+            intent.getStringExtra(EXTRA_MIN_AREA).orEmpty()
         )
 
         binding.edtMaxArea.setText(
-            intent.getStringExtra(
-                EXTRA_MAX_AREA
-            ).orEmpty()
+            intent.getStringExtra(EXTRA_MAX_AREA).orEmpty()
         )
     }
 
-    // ========================================================
-    // INITIAL STATE
-    // ========================================================
+    // 06. TRẠNG THÁI BAN ĐẦU
 
     private fun setupInitialState() {
+        binding.actProvince.isEnabled = false
 
-        binding.actProvince.isEnabled =
-            false
+        binding.actWard.isEnabled = false
 
-        binding.actWard.isEnabled =
-            false
-
-        binding.actPropertyType.isEnabled =
-            false
+        binding.actPropertyType.isEnabled = false
     }
 
-    // ========================================================
-    // LISTENERS
-    // ========================================================
+    // 07. XỬ LÝ SỰ KIỆN
 
     private fun setupListeners() {
-
         binding.btnBackFilter
             .setOnClickListener {
-
                 onBackPressedDispatcher
                     .onBackPressed()
             }
 
         binding.btnResetFilter
             .setOnClickListener {
-
                 resetFilters()
             }
 
         binding.btnApplyFilter
             .setOnClickListener {
-
                 if (validateFilters()) {
                     returnFilterResult()
                 }
             }
 
-        // -----------------------------
-        // PROVINCE
-        // -----------------------------
+        // TỈNH / THÀNH PHỐ
 
         binding.actProvince
             .setOnItemClickListener {
-                    _, _, position, _ ->
+                _, _, position, _ ->
+                    if (
+                        position !in
+                        provinces.indices
+                    ) {
+                        return@setOnItemClickListener
+                    }
 
-                if (
-                    position !in
-                    provinces.indices
-                ) {
-                    return@setOnItemClickListener
-                }
+                val province = provinces[position]
 
-                val province =
-                    provinces[position]
-
-                selectedProvinceId =
-                    province.provinceId
+                selectedProvinceId = province.provinceId
 
                 selectedWardId = null
 
@@ -326,63 +223,43 @@ class RoomFilterActivity : AppCompatActivity() {
                     false
                 )
 
-                binding.actWard.isEnabled =
-                    false
+                binding.actWard.isEnabled = false
 
                 lifecycleScope.launch {
-
-                    loadWards(
-                        province.provinceId
-                    )
+                    loadWards(province.provinceId)
                 }
             }
 
-        // -----------------------------
-        // WARD
-        // -----------------------------
+        // XÃ / PHƯỜNG
 
         binding.actWard
             .setOnItemClickListener {
-                    _, _, position, _ ->
-
-                if (
-                    position in wards.indices
-                ) {
-
-                    selectedWardId =
-                        wards[position].wardId
-                }
+                _, _, position, _ ->
+                    if (position in wards.indices) {
+                        selectedWardId = wards[position].wardId
+                    }
             }
 
-        // -----------------------------
-        // PROPERTY TYPE
-        // -----------------------------
+        // LOẠI KHU TRỌ
 
         binding.actPropertyType
             .setOnItemClickListener {
-                    _, _, position, _ ->
-
-                if (
-                    position in
-                    propertyTypes.indices
-                ) {
-
-                    selectedPropertyTypeId =
-                        propertyTypes[
+                _, _, position, _ ->
+                    if (
+                        position in
+                        propertyTypes.indices
+                    ) {
+                        selectedPropertyTypeId = propertyTypes[
                             position
                         ].propertyTypeId
-                }
+                    }
             }
     }
 
-    // ========================================================
-    // LOAD CATALOGS
-    // ========================================================
+    // 08. TẢI DANH MỤC
 
     private fun loadInitialCatalogs() {
-
         lifecycleScope.launch {
-
             loadProvinces()
 
             loadPropertyTypes()
@@ -391,51 +268,39 @@ class RoomFilterActivity : AppCompatActivity() {
         }
     }
 
-    // ========================================================
-    // PROVINCES
-    // ========================================================
+    // 09. DANH SÁCH TỈNH
 
     private suspend fun loadProvinces() {
-
         when (
-            val result =
-                catalogRepository
-                    .getProvinces()
+            val result = catalogRepository
+                .getProvinces()
         ) {
-
             is ApiResult.Success -> {
+                provinces = result.data.orEmpty()
 
-                provinces =
-                    result.data.orEmpty()
-
-                val adapter =
-                    ArrayAdapter(
-                        this,
-                        android.R.layout
-                            .simple_dropdown_item_1line,
-                        provinces.map {
-                            it.provinceName
-                        }
-                    )
+                val adapter = ArrayAdapter(
+                    this,
+                    android.R.layout
+                        .simple_dropdown_item_1line,
+                    provinces.map {
+                        it.provinceName
+                    }
+                )
 
                 binding.actProvince
                     .setAdapter(adapter)
 
                 binding.actProvince
-                    .isEnabled =
-                    provinces.isNotEmpty()
+                    .isEnabled = provinces.isNotEmpty()
 
                 restoreProvince()
             }
 
             is ApiResult.Error -> {
-
                 binding.actProvince
                     .isEnabled = false
 
-                showCatalogError(
-                    "Không thể tải tỉnh/thành phố."
-                )
+                showCatalogError("Không thể tải tỉnh/thành phố.")
             }
 
             ApiResult.Loading -> Unit
@@ -443,17 +308,13 @@ class RoomFilterActivity : AppCompatActivity() {
     }
 
     private suspend fun restoreProvince() {
+        val provinceId = selectedProvinceId
+            ?: return
 
-        val provinceId =
-            selectedProvinceId
-                ?: return
-
-        val province =
-            provinces.firstOrNull {
-
-                it.provinceId ==
-                        provinceId
-            } ?: return
+        val province = provinces.firstOrNull {
+            it.provinceId ==
+                provinceId
+        } ?: return
 
         binding.actProvince.setText(
             province.provinceName,
@@ -462,62 +323,44 @@ class RoomFilterActivity : AppCompatActivity() {
 
         loadWards(
             provinceId = provinceId,
-            restoreWardId =
-                selectedWardId
+            restoreWardId = selectedWardId
         )
     }
 
-    // ========================================================
-    // WARDS
-    // ========================================================
+    // 10. DANH SÁCH PHƯỜNG
 
     private suspend fun loadWards(
         provinceId: Int,
         restoreWardId: Int? = null
     ) {
-
         when (
-            val result =
-                catalogRepository
-                    .getWards(
-                        provinceId
-                    )
+            val result = catalogRepository
+                .getWards(provinceId)
         ) {
-
             is ApiResult.Success -> {
+                wards = result.data.orEmpty()
 
-                wards =
-                    result.data.orEmpty()
-
-                val adapter =
-                    ArrayAdapter(
-                        this,
-                        android.R.layout
-                            .simple_dropdown_item_1line,
-                        wards.map {
-                            it.wardName
-                        }
-                    )
+                val adapter = ArrayAdapter(
+                    this,
+                    android.R.layout
+                        .simple_dropdown_item_1line,
+                    wards.map {
+                        it.wardName
+                    }
+                )
 
                 binding.actWard
                     .setAdapter(adapter)
 
-                binding.actWard.isEnabled =
-                    wards.isNotEmpty()
+                binding.actWard.isEnabled = wards.isNotEmpty()
 
-                if (
-                    restoreWardId != null
-                ) {
-
-                    val ward =
-                        wards.firstOrNull {
-
-                            it.wardId ==
-                                    restoreWardId
-                        }
+                if (restoreWardId != null) {
+                    val ward = wards.firstOrNull {
+                        it.wardId ==
+                            restoreWardId
+                    }
 
                     if (ward != null) {
-
                         binding.actWard
                             .setText(
                                 ward.wardName,
@@ -528,117 +371,88 @@ class RoomFilterActivity : AppCompatActivity() {
             }
 
             is ApiResult.Error -> {
-
                 wards = emptyList()
 
                 binding.actWard
                     .isEnabled = false
 
-                showCatalogError(
-                    "Không thể tải xã/phường."
-                )
+                showCatalogError("Không thể tải xã/phường.")
             }
 
             ApiResult.Loading -> Unit
         }
     }
 
-    // ========================================================
-    // PROPERTY TYPES
-    // ========================================================
+    // 11. CÁC LOẠI KHU TRỌ
 
     private suspend fun loadPropertyTypes() {
-
         when (
-            val result =
-                catalogRepository
-                    .getPropertyTypes()
+            val result = catalogRepository
+                .getPropertyTypes()
         ) {
-
             is ApiResult.Success -> {
+                propertyTypes = result.data.orEmpty()
 
-                propertyTypes =
-                    result.data.orEmpty()
-
-                val adapter =
-                    ArrayAdapter(
-                        this,
-                        android.R.layout
-                            .simple_dropdown_item_1line,
-                        propertyTypes.map {
-                            it.typeName
-                        }
-                    )
+                val adapter = ArrayAdapter(
+                    this,
+                    android.R.layout
+                        .simple_dropdown_item_1line,
+                    propertyTypes.map {
+                        it.typeName
+                    }
+                )
 
                 binding.actPropertyType
                     .setAdapter(adapter)
 
                 binding.actPropertyType
-                    .isEnabled =
-                    propertyTypes.isNotEmpty()
+                    .isEnabled = propertyTypes.isNotEmpty()
 
-                val current =
-                    selectedPropertyTypeId
+                val current = selectedPropertyTypeId
 
                 if (current != null) {
-
                     propertyTypes
                         .firstOrNull {
-
                             it.propertyTypeId ==
-                                    current
+                                current
                         }
-                        ?.let {
-
-                            binding
-                                .actPropertyType
-                                .setText(
-                                    it.typeName,
-                                    false
-                                )
-                        }
+                    ?.let {
+                        binding
+                            .actPropertyType
+                            .setText(
+                                it.typeName,
+                                false
+                            )
+                    }
                 }
             }
 
             is ApiResult.Error -> {
-
                 binding.actPropertyType
                     .isEnabled = false
 
-                showCatalogError(
-                    "Không thể tải loại khu trọ."
-                )
+                showCatalogError("Không thể tải loại khu trọ.")
             }
 
             ApiResult.Loading -> Unit
         }
     }
 
-    // ========================================================
-    // AMENITIES
-    // ========================================================
+    // 12. TIỆN ÍCH
 
     private suspend fun loadAmenities() {
-
         when (
-            val result =
-                catalogRepository
-                    .getAmenities()
+            val result = catalogRepository
+                .getAmenities()
         ) {
-
             is ApiResult.Success -> {
-
-                amenities =
-                    result.data.orEmpty()
+                amenities = result.data.orEmpty()
 
                 showAmenityChips()
             }
 
             is ApiResult.Error -> {
-
-                showCatalogError(
-                    "Không thể tải tiện ích."
-                )
+                showCatalogError("Không thể tải tiện ích.")
             }
 
             ApiResult.Loading -> Unit
@@ -646,32 +460,27 @@ class RoomFilterActivity : AppCompatActivity() {
     }
 
     private fun showAmenityChips() {
-
         binding.chipGroupAmenities
             .removeAllViews()
 
         amenities.forEach { amenity ->
+            val chip = (layoutInflater.inflate(
+                R.layout.item_student_filter_chip,
+                binding.chipGroupAmenities,
+                false
+            ) as Chip).apply {
+                id = View.generateViewId()
 
-            val chip =
-                Chip(this).apply {
+                text = amenity.amenityName
 
-                    id =
-                        View.generateViewId()
+                isCheckable = true
 
-                    text =
-                        amenity.amenityName
+                isChecked = amenity.amenityId in
+                selectedAmenityIds
 
-                    isCheckable = true
-
-                    isChecked =
-                        amenity.amenityId in
-                                selectedAmenityIds
-
-                    setOnCheckedChangeListener {
-                            _, checked ->
-
+                setOnCheckedChangeListener {
+                    _, checked ->
                         if (checked) {
-
                             selectedAmenityIds
                                 .add(
                                     amenity
@@ -679,27 +488,23 @@ class RoomFilterActivity : AppCompatActivity() {
                                 )
 
                         } else {
-
                             selectedAmenityIds
                                 .remove(
                                     amenity
                                         .amenityId
                                 )
                         }
-                    }
                 }
+            }
 
             binding.chipGroupAmenities
                 .addView(chip)
         }
     }
 
-    // ========================================================
-    // RESET
-    // ========================================================
+    // 13. ĐẶT LẠI
 
     private fun resetFilters() {
-
         selectedProvinceId = null
         selectedWardId = null
         selectedPropertyTypeId = null
@@ -736,48 +541,39 @@ class RoomFilterActivity : AppCompatActivity() {
         binding.chipGroupAmenities
             .clearCheck()
 
-        binding.actWard.isEnabled =
-            false
+        binding.actWard.isEnabled = false
 
         clearErrors()
     }
 
-    // ========================================================
-    // RETURN RESULT TO ST-03
-    // ========================================================
+    // 14. RETURN RESULT TO ST-03
 
     private fun returnFilterResult() {
+        val minPrice = binding.edtMinPrice.text
+        ?.toString()
+        ?.trim()
+        ?.toLongOrNull()
 
-        val minPrice =
-            binding.edtMinPrice.text
-                ?.toString()
-                ?.trim()
-                ?.toLongOrNull()
+        val maxPrice = binding.edtMaxPrice.text
+        ?.toString()
+        ?.trim()
+        ?.toLongOrNull()
 
-        val maxPrice =
-            binding.edtMaxPrice.text
-                ?.toString()
-                ?.trim()
-                ?.toLongOrNull()
+        val minArea = parseDecimal(
+            binding.edtMinArea.text
+            ?.toString()
+            ?.trim()
+                .orEmpty()
+        )
 
-        val minArea =
-            parseDecimal(
-                binding.edtMinArea.text
-                    ?.toString()
-                    ?.trim()
-                    .orEmpty()
-            )
+        val maxArea = parseDecimal(
+            binding.edtMaxArea.text
+            ?.toString()
+            ?.trim()
+                .orEmpty()
+        )
 
-        val maxArea =
-            parseDecimal(
-                binding.edtMaxArea.text
-                    ?.toString()
-                    ?.trim()
-                    .orEmpty()
-            )
-
-        val result =
-            Intent()
+        val result = Intent()
 
         selectedProvinceId?.let {
             result.putExtra(
@@ -843,143 +639,111 @@ class RoomFilterActivity : AppCompatActivity() {
         finish()
     }
 
-    // ========================================================
-    // VALIDATION
-    // ========================================================
+    // 15. KIỂM TRA DỮ LIỆU
 
-    private fun validateFilters():
-            Boolean {
-
+    private fun validateFilters(): Boolean {
         clearErrors()
 
         var valid = true
 
-        val minPriceText =
-            binding.edtMinPrice.text
-                ?.toString()
-                ?.trim()
-                .orEmpty()
+        val minPriceText = binding.edtMinPrice.text
+        ?.toString()
+        ?.trim()
+            .orEmpty()
 
-        val maxPriceText =
-            binding.edtMaxPrice.text
-                ?.toString()
-                ?.trim()
-                .orEmpty()
+        val maxPriceText = binding.edtMaxPrice.text
+        ?.toString()
+        ?.trim()
+            .orEmpty()
 
-        val minPrice =
-            minPriceText.toLongOrNull()
+        val minPrice = minPriceText.toLongOrNull()
 
-        val maxPrice =
-            maxPriceText.toLongOrNull()
+        val maxPrice = maxPriceText.toLongOrNull()
 
         if (
             minPriceText.isNotBlank() &&
-            minPrice == null
+                minPrice == null
         ) {
-
-            binding.tilMinPrice.error =
-                "Giá không hợp lệ."
+            binding.tilMinPrice.error = "Giá không hợp lệ."
 
             valid = false
         }
 
         if (
             maxPriceText.isNotBlank() &&
-            maxPrice == null
+                maxPrice == null
         ) {
-
-            binding.tilMaxPrice.error =
-                "Giá không hợp lệ."
+            binding.tilMaxPrice.error = "Giá không hợp lệ."
 
             valid = false
         }
 
         if (
             minPrice != null &&
-            maxPrice != null &&
-            minPrice > maxPrice
+                maxPrice != null &&
+                    minPrice > maxPrice
         ) {
-
-            binding.tilMaxPrice.error =
-                "Giá tối đa phải ≥ giá tối thiểu."
+            binding.tilMaxPrice.error = "Giá tối đa phải ≥ giá tối thiểu."
 
             valid = false
         }
 
-        val minAreaText =
-            binding.edtMinArea.text
-                ?.toString()
-                ?.trim()
-                .orEmpty()
+        val minAreaText = binding.edtMinArea.text
+        ?.toString()
+        ?.trim()
+            .orEmpty()
 
-        val maxAreaText =
-            binding.edtMaxArea.text
-                ?.toString()
-                ?.trim()
-                .orEmpty()
+        val maxAreaText = binding.edtMaxArea.text
+        ?.toString()
+        ?.trim()
+            .orEmpty()
 
-        val minArea =
-            parseDecimal(
-                minAreaText
-            )
+        val minArea = parseDecimal(minAreaText)
 
-        val maxArea =
-            parseDecimal(
-                maxAreaText
-            )
+        val maxArea = parseDecimal(maxAreaText)
 
         if (
             minAreaText.isNotBlank() &&
-            minArea == null
+                minArea == null
         ) {
-
-            binding.tilMinArea.error =
-                "Diện tích không hợp lệ."
+            binding.tilMinArea.error = "Diện tích không hợp lệ."
 
             valid = false
         }
 
         if (
             maxAreaText.isNotBlank() &&
-            maxArea == null
+                maxArea == null
         ) {
-
-            binding.tilMaxArea.error =
-                "Diện tích không hợp lệ."
+            binding.tilMaxArea.error = "Diện tích không hợp lệ."
 
             valid = false
         }
 
         if (
             minArea != null &&
-            minArea <= BigDecimal.ZERO
+                minArea <= BigDecimal.ZERO
         ) {
-
-            binding.tilMinArea.error =
-                "Diện tích phải lớn hơn 0."
+            binding.tilMinArea.error = "Diện tích phải lớn hơn 0."
 
             valid = false
         }
 
         if (
             maxArea != null &&
-            maxArea <= BigDecimal.ZERO
+                maxArea <= BigDecimal.ZERO
         ) {
-
-            binding.tilMaxArea.error =
-                "Diện tích phải lớn hơn 0."
+            binding.tilMaxArea.error = "Diện tích phải lớn hơn 0."
 
             valid = false
         }
 
         if (
             minArea != null &&
-            maxArea != null &&
-            minArea > maxArea
+                maxArea != null &&
+                    minArea > maxArea
         ) {
-
-            binding.tilMaxArea.error =
-                "Diện tích tối đa phải ≥ tối thiểu."
+            binding.tilMaxArea.error = "Diện tích tối đa phải ≥ tối thiểu."
 
             valid = false
         }
@@ -987,49 +751,34 @@ class RoomFilterActivity : AppCompatActivity() {
         return valid
     }
 
-    private fun parseDecimal(
-        text: String
-    ): BigDecimal? {
-
+    private fun parseDecimal(text: String): BigDecimal? {
         if (text.isBlank()) {
             return null
         }
 
         return try {
-
             BigDecimal(
                 text.replace(",", ".")
             )
 
         } catch (_: NumberFormatException) {
-
             null
         }
     }
 
     private fun clearErrors() {
+        binding.tilMinPrice.error = null
 
-        binding.tilMinPrice.error =
-            null
+        binding.tilMaxPrice.error = null
 
-        binding.tilMaxPrice.error =
-            null
+        binding.tilMinArea.error = null
 
-        binding.tilMinArea.error =
-            null
-
-        binding.tilMaxArea.error =
-            null
+        binding.tilMaxArea.error = null
     }
 
-    // ========================================================
-    // ERROR
-    // ========================================================
+    // 16. XỬ LÝ LỖI
 
-    private fun showCatalogError(
-        message: String
-    ) {
-
+    private fun showCatalogError(message: String) {
         Snackbar.make(
             binding.root,
             message,
@@ -1037,23 +786,16 @@ class RoomFilterActivity : AppCompatActivity() {
         ).show()
     }
 
-    // ========================================================
-    // INTENT HELPERS
-    // ========================================================
+    // 17. HÀM HỖ TRỢ INTENT
 
-    private fun Intent.getIntExtraOrNull(
-        key: String
-    ): Int? {
-
+    private fun Intent.getIntExtraOrNull(key: String): Int? {
         return if (hasExtra(key)) {
-
             getIntExtra(
                 key,
                 0
             )
 
         } else {
-
             null
         }
     }

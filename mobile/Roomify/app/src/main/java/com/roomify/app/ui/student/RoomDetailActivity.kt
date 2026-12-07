@@ -1,95 +1,76 @@
 package com.roomify.app.ui.student
 
+import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
-
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-
 import com.bumptech.glide.Glide
 import com.google.android.material.chip.Chip
-
 import com.roomify.app.R
+import com.roomify.app.data.remote.api.MessagingApi
 import com.roomify.app.data.remote.api.RoomApi
+import com.roomify.app.data.remote.api.SavedRoomApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.dto.rooms.RoomDetailResponse
 import com.roomify.app.data.remote.network.RetrofitClient
+import com.roomify.app.data.repository.MessagingRepository
 import com.roomify.app.data.repository.RoomRepository
+import com.roomify.app.data.repository.SavedRoomRepository
 import com.roomify.app.databinding.ActivityRoomDetailBinding
-
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.launch
-
 import java.math.BigDecimal
 import java.text.NumberFormat
 import java.util.Locale
-import android.content.Intent
-import android.widget.Toast
-import com.roomify.app.data.remote.api.SavedRoomApi
-import com.roomify.app.data.repository.SavedRoomRepository
-import com.roomify.app.data.remote.api.MessagingApi
-import com.roomify.app.data.repository.MessagingRepository
-import android.content.res.ColorStateList
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
-class RoomDetailActivity :
-    AppCompatActivity() {
-
+class RoomDetailActivity : AppCompatActivity() {
     companion object {
-
-        const val EXTRA_ROOM_ID =
-            "extra_room_id"
+        const val EXTRA_ROOM_ID = "extra_room_id"
     }
 
-    private fun showSavedState(
-        isSaved: Boolean
-    ) {
-
+    private fun showSavedState(isSaved: Boolean) {
         binding.btnSaveRoom.apply {
-
             text = ""
 
-            contentDescription =
-                if (isSaved) {
-                    "Bỏ lưu phòng"
-                } else {
-                    "Lưu phòng"
-                }
+            contentDescription = if (isSaved) {
+                "Bỏ lưu phòng"
+            } else {
+                "Lưu phòng"
+            }
 
             setIconResource(
                 if (isSaved) {
-                    R.drawable.ic_favorite_filled
+                    R.drawable.student_ic_heart
                 } else {
-                    R.drawable.ic_favorite_border
+                    R.drawable.student_ic_heart_outline
                 }
             )
 
-            iconTint =
-                ColorStateList.valueOf(
-                    ContextCompat.getColor(
-                        this@RoomDetailActivity,
-                        if (isSaved) {
-                            R.color.status_error
-                        } else {
-                            R.color.primary_blue
-                        }
-                    )
+            iconTint = ColorStateList.valueOf(
+                ContextCompat.getColor(
+                    this@RoomDetailActivity,
+                    if (isSaved) {
+                        R.color.student_primary
+                    } else {
+                        R.color.student_primary
+                    }
                 )
+            )
         }
     }
 
-    // ========================================================
-// OPEN IMAGE GALLERY
-// ========================================================
+    // 01. MỞ THƯ VIỆN ẢNH
     private fun openGallery() {
-
         if (
             currentImageUrls.isEmpty()
         ) {
-
             Toast.makeText(
                 this,
                 "Phòng này chưa có ảnh.",
@@ -99,18 +80,15 @@ class RoomDetailActivity :
             return
         }
 
-        val intent =
-            Intent(
-                this,
-                RoomGalleryActivity::class.java
-            )
+        val intent = Intent(
+            this,
+            RoomGalleryActivity::class.java
+        )
 
         intent.putStringArrayListExtra(
             RoomGalleryActivity
                 .EXTRA_IMAGE_URLS,
-            ArrayList(
-                currentImageUrls
-            )
+            ArrayList(currentImageUrls)
         )
 
         intent.putExtra(
@@ -119,76 +97,41 @@ class RoomDetailActivity :
             0
         )
 
-        startActivity(
-            intent
-        )
+        startActivity(intent)
     }
 
-    private lateinit var binding:
-            ActivityRoomDetailBinding
+    private lateinit var binding: ActivityRoomDetailBinding
+    private lateinit var roomRepository: RoomRepository
+    private lateinit var savedRoomRepository: SavedRoomRepository
+    private var isRoomSaved = false
+    private var isSavingRoom = false
+    private var roomId = -1L
+    private var currentRoom: RoomDetailResponse? = null
+    private var currentImageUrls: List<String> = emptyList()
 
-    private lateinit var roomRepository:
-            RoomRepository
+    private val moneyFormatter = NumberFormat.getCurrencyInstance(
+        Locale.forLanguageTag("vi-VN")
+    )
 
-    private lateinit var savedRoomRepository:
-            SavedRoomRepository
-
-    private var isRoomSaved =
-        false
-
-    private var isSavingRoom =
-        false
-
-    private var roomId =
-        -1L
-
-    private var currentRoom:
-            RoomDetailResponse? = null
-
-    private var currentImageUrls:
-            List<String> =
-        emptyList()
-
-    private val moneyFormatter =
-        NumberFormat.getCurrencyInstance(
-            Locale.forLanguageTag(
-                "vi-VN"
-            )
-        )
-
-
-
-    // ========================================================
-    // WINDOW INSETS
-    // ========================================================
+    // 02. VÙNG HIỂN THỊ AN TOÀN
 
     private fun setupWindowInsets() {
+        val root = binding.roomDetailRoot
 
-        val root =
-            binding.roomDetailRoot
+        val left = root.paddingLeft
 
-        val left =
-            root.paddingLeft
+        val top = root.paddingTop
 
-        val top =
-            root.paddingTop
+        val right = root.paddingRight
 
-        val right =
-            root.paddingRight
-
-        val bottom =
-            root.paddingBottom
+        val bottom = root.paddingBottom
 
         ViewCompat
-            .setOnApplyWindowInsetsListener(
-                root
-            ) { view, insets ->
-
-                val bars =
-                    insets.getInsets(
-                        WindowInsetsCompat
-                            .Type.systemBars()
-                    )
+            .setOnApplyWindowInsetsListener(root) { view, insets ->
+                val bars = insets.getInsets(
+                    WindowInsetsCompat
+                        .Type.systemBars()
+                )
 
                 view.setPadding(
                     left + bars.left,
@@ -201,51 +144,30 @@ class RoomDetailActivity :
             }
     }
 
-    // ========================================================
-    // REPOSITORY
-    // ========================================================
+    // 03. KHỞI TẠO REPOSITORY
 
-    private lateinit var messagingRepository:
-            MessagingRepository
+    private lateinit var messagingRepository: MessagingRepository
     private fun setupRepository() {
-        messagingRepository =
-            MessagingRepository(
-                RetrofitClient.createService(
-                    MessagingApi::class.java
-                )
-            )
-
-        RetrofitClient.initialize(
-            applicationContext
+        messagingRepository = MessagingRepository(
+            RetrofitClient.createService(MessagingApi::class.java)
         )
 
-        val api =
-            RetrofitClient.createService(
-                RoomApi::class.java
-            )
+        RetrofitClient.initialize(applicationContext)
 
-        roomRepository =
-            RoomRepository(
-                api
-            )
+        val api = RetrofitClient.createService(RoomApi::class.java)
 
-        savedRoomRepository =
-            SavedRoomRepository(
-                RetrofitClient.createService(
-                    SavedRoomApi::class.java
-                )
-            )
+        roomRepository = RoomRepository(api)
+
+        savedRoomRepository = SavedRoomRepository(
+            RetrofitClient.createService(SavedRoomApi::class.java)
+        )
     }
 
-    // ========================================================
-    // LISTENERS
-    // ========================================================
+    // 04. XỬ LÝ SỰ KIỆN
 
     private fun openViewingAppointment() {
-
-        val room =
-            currentRoom
-                ?: return
+        val room = currentRoom
+            ?: return
 
         if (
             !room.availabilityStatus.equals(
@@ -256,11 +178,10 @@ class RoomDetailActivity :
             return
         }
 
-        val intent =
-            Intent(
-                this,
-                ViewingAppointmentActivity::class.java
-            )
+        val intent = Intent(
+            this,
+            ViewingAppointmentActivity::class.java
+        )
 
         intent.putExtra(
             ViewingAppointmentActivity
@@ -280,15 +201,12 @@ class RoomDetailActivity :
             room.propertyName
         )
 
-        startActivity(
-            intent
-        )
+        startActivity(intent)
     }
-    private fun openRentalRequest() {
 
-        val room =
-            currentRoom
-                ?: return
+    private fun openRentalRequest() {
+        val room = currentRoom
+            ?: return
 
         if (
             !room.availabilityStatus.equals(
@@ -299,11 +217,10 @@ class RoomDetailActivity :
             return
         }
 
-        val intent =
-            android.content.Intent(
-                this,
-                RentalRequestActivity::class.java
-            )
+        val intent = android.content.Intent(
+            this,
+            RentalRequestActivity::class.java
+        )
 
         intent.putExtra(
             RentalRequestActivity.EXTRA_ROOM_ID,
@@ -320,43 +237,30 @@ class RoomDetailActivity :
             room.propertyName
         )
 
-        startActivity(
-            intent
-        )
+        startActivity(intent)
     }
+
     private fun openConversation() {
+        val room = currentRoom
+            ?: return
 
-        val room =
-            currentRoom
-                ?: return
-
-        binding.btnMessage.isEnabled =
-            false
+        binding.btnMessage.isEnabled = false
 
         lifecycleScope.launch {
-
             try {
-
                 when (
-                    val result =
-                        messagingRepository
-                            .getOrCreateConversation(
-                                room.roomId
-                            )
+                    val result = messagingRepository
+                        .getOrCreateConversation(room.roomId)
                 ) {
-
                     is ApiResult.Success -> {
-
-                        val conversation =
-                            result.data
-                                ?: return@launch
+                        val conversation = result.data
+                            ?: return@launch
 
                         startActivity(
                             Intent(
                                 this@RoomDetailActivity,
                                 ChatActivity::class.java
                             ).apply {
-
                                 putExtra(
                                     ChatActivity.EXTRA_CONVERSATION_ID,
                                     conversation.conversationId
@@ -366,7 +270,6 @@ class RoomDetailActivity :
                     }
 
                     is ApiResult.Error -> {
-
                         Toast.makeText(
                             this@RoomDetailActivity,
                             result.exception.message,
@@ -379,159 +282,114 @@ class RoomDetailActivity :
                 }
 
             } finally {
-
-                binding.btnMessage.isEnabled =
-                    true
+                binding.btnMessage.isEnabled = true
             }
         }
     }
+
     private fun setupListeners() {
         binding.btnMessage
             .setOnClickListener {
-
                 openConversation()
             }
 
         binding.btnSaveRoom
             .setOnClickListener {
-
                 toggleSavedRoom()
             }
 
-
         binding.btnRentalRequest
             .setOnClickListener {
-
                 openRentalRequest()
             }
         binding.btnViewingAppointment
             .setOnClickListener {
-
                 openViewingAppointment()
             }
 
         binding.btnBack
             .setOnClickListener {
-
                 finish()
             }
 
         binding.btnRetry
             .setOnClickListener {
-
                 loadRoomDetail()
             }
 
         binding.ivRoomImage
             .setOnClickListener {
-
                 openGallery()
             }
 
         binding.tvImageCount
             .setOnClickListener {
-
                 openGallery()
             }
     }
 
-    // ========================================================
-    // LOAD DETAIL
-    // ========================================================
+    // 05. TẢI CHI TIẾT PHÒNG
 
     private fun loadRoomDetail() {
-
         showLoading()
 
         lifecycleScope.launch {
-
             try {
-
                 when (
-                    val result =
-                        roomRepository
-                            .getRoomDetail(
-                                roomId
-                            )
+                    val result = roomRepository
+                        .getRoomDetail(roomId)
                 ) {
-
                     is ApiResult.Success -> {
-
-                        val room =
-                            result.data
+                        val room = result.data
 
                         if (room == null) {
-
-                            showError(
-                                "Không tìm thấy thông tin phòng."
-                            )
+                            showError("Không tìm thấy thông tin phòng.")
 
                         } else {
-
-                            showRoom(
-                                room
-                            )
+                            showRoom(room)
                         }
                     }
 
                     is ApiResult.Error -> {
-
                         showError(
                             "Không thể tải chi tiết phòng.\n" +
-                                    "Vui lòng thử lại."
+                            "Vui lòng thử lại."
                         )
                     }
 
                     ApiResult.Loading -> Unit
                 }
 
-            } catch (
-                e: CancellationException
-            ) {
-
+            } catch (e: CancellationException) {
                 throw e
 
             } catch (_: Exception) {
-
-                showError(
-                    "Đã xảy ra lỗi khi tải chi tiết phòng."
-                )
+                showError("Đã xảy ra lỗi khi tải chi tiết phòng.")
             }
         }
     }
 
-    // ========================================================
-    // SHOW ROOM
-    // ========================================================
+    // 06. HIỂN THỊ THÔNG TIN PHÒNG
 
     private fun checkSavedState() {
-
         lifecycleScope.launch {
-
             when (
-                val result =
-                    savedRoomRepository
-                        .getSavedRooms()
+                val result = savedRoomRepository
+                    .getSavedRooms()
             ) {
-
                 is ApiResult.Success -> {
-
-                    isRoomSaved =
-                        result.data
-                            .orEmpty()
-                            .any {
-
-                                it.roomId ==
-                                        roomId
-                            }
+                    isRoomSaved = result.data
+                        .orEmpty()
+                        .any {
+                            it.roomId ==
+                                roomId
+                        }
 
                     updateSaveButton()
                 }
 
                 is ApiResult.Error -> {
-
-                    isRoomSaved =
-                        false
+                    isRoomSaved = false
 
                     updateSaveButton()
                 }
@@ -543,40 +401,27 @@ class RoomDetailActivity :
     }
 
     private fun toggleSavedRoom() {
-
         if (isSavingRoom) {
             return
         }
 
-        val room =
-            currentRoom
-                ?: return
+        val room = currentRoom
+            ?: return
 
-        isSavingRoom =
-            true
+        isSavingRoom = true
 
         binding.btnSaveRoom
-            .isEnabled =
-            false
+            .isEnabled = false
 
         lifecycleScope.launch {
-
             try {
-
                 if (isRoomSaved) {
-
                     when (
-                        val result =
-                            savedRoomRepository
-                                .deleteSavedRoom(
-                                    room.roomId
-                                )
+                        val result = savedRoomRepository
+                            .deleteSavedRoom(room.roomId)
                     ) {
-
                         is ApiResult.Success -> {
-
-                            isRoomSaved =
-                                false
+                            isRoomSaved = false
 
                             Toast.makeText(
                                 this@RoomDetailActivity,
@@ -586,7 +431,6 @@ class RoomDetailActivity :
                         }
 
                         is ApiResult.Error -> {
-
                             Toast.makeText(
                                 this@RoomDetailActivity,
                                 result.exception.message,
@@ -599,19 +443,12 @@ class RoomDetailActivity :
                     }
 
                 } else {
-
                     when (
-                        val result =
-                            savedRoomRepository
-                                .saveRoom(
-                                    room.roomId
-                                )
+                        val result = savedRoomRepository
+                            .saveRoom(room.roomId)
                     ) {
-
                         is ApiResult.Success -> {
-
-                            isRoomSaved =
-                                true
+                            isRoomSaved = true
 
                             Toast.makeText(
                                 this@RoomDetailActivity,
@@ -621,7 +458,6 @@ class RoomDetailActivity :
                         }
 
                         is ApiResult.Error -> {
-
                             Toast.makeText(
                                 this@RoomDetailActivity,
                                 result.exception.message,
@@ -635,9 +471,7 @@ class RoomDetailActivity :
                 }
 
             } finally {
-
-                isSavingRoom =
-                    false
+                isSavingRoom = false
 
                 updateSaveButton()
             }
@@ -645,21 +479,14 @@ class RoomDetailActivity :
     }
 
     private fun updateSaveButton() {
-
         binding.btnSaveRoom
-            .isEnabled =
-            !isSavingRoom
+            .isEnabled = !isSavingRoom
 
-        showSavedState(
-            isRoomSaved
-        )
+        showSavedState(isRoomSaved)
     }
-    private fun showRoom(
-        room: RoomDetailResponse
-    ) {
-        currentRoom =
-            room
 
+    private fun showRoom(room: RoomDetailResponse) {
+        currentRoom = room
 
         binding.progressDetail
             .isVisible = false
@@ -670,280 +497,187 @@ class RoomDetailActivity :
         binding.scrollContent
             .isVisible = true
 
-        // ----------------------------------------------------
-        // IMAGE
-        // ----------------------------------------------------
+        // HÌNH ẢNH
 
-        currentImageUrls =
-            room.images
-                .mapNotNull { image ->
+        currentImageUrls = room.images
+            .mapNotNull { image ->
+                val url = image.imageUrl
+                    .trim()
 
-                    val url =
-                        image.imageUrl
-                            .trim()
-
-                    url.takeIf {
-
+                url.takeIf {
+                    it.startsWith(
+                        "https://"
+                    ) ||
                         it.startsWith(
-                            "https://"
-                        ) ||
-                                it.startsWith(
-                                    "http://"
-                                )
-                    }
+                            "http://"
+                        )
                 }
-
-        val primaryImage =
-            currentImageUrls
-                .firstOrNull()
-
-        Glide.with(
-            binding.ivRoomImage
-        )
-            .load(
-                primaryImage
-            )
-            .placeholder(
-                R.drawable
-                    .room_image_placeholder
-            )
-            .error(
-                R.drawable
-                    .room_image_placeholder
-            )
-            .centerCrop()
-            .into(
-                binding.ivRoomImage
-            )
-
-        binding.tvImageCount.text =
-            when (
-                currentImageUrls.size
-            ) {
-
-                0 ->
-                    "Chưa có ảnh"
-
-                1 ->
-                    "1 ảnh"
-
-                else ->
-                    "${currentImageUrls.size} ảnh"
             }
 
-        // ----------------------------------------------------
-        // MAIN
-        // ----------------------------------------------------
+        val primaryImage = currentImageUrls
+            .firstOrNull()
 
-        binding.tvRoomTitle.text =
-            room.title
+        Glide.with(binding.ivRoomImage)
+            .load(primaryImage)
+            .placeholder(R.drawable.student_room_placeholder)
+            .error(R.drawable.student_room_placeholder)
+            .centerCrop()
+            .into(binding.ivRoomImage)
 
-        binding.tvRoomPrice.text =
-            "${formatMoney(
-                room.rentPrice
-            )}/tháng"
+        binding.tvImageCount.text = when (currentImageUrls.size) {
+            0 ->
+                "Chưa có ảnh"
 
-        binding.tvAddress.text =
-            listOf(
-                room.addressLine,
-                room.wardName,
-                room.provinceName
-            )
-                .filter {
-                    it.isNotBlank()
-                }
+            1 ->
+                "1 ảnh"
+
+            else ->
+                "${currentImageUrls.size} ảnh"
+        }
+
+        // NỘI DUNG CHÍNH
+
+        binding.tvRoomTitle.text = room.title
+
+        binding.tvRoomPrice.text = "${formatMoney(room.rentPrice)}/tháng"
+
+        binding.tvAddress.text = listOf(
+            room.addressLine,
+            room.wardName,
+            room.provinceName
+        )
+            .filter {
+                it.isNotBlank()
+            }
                 .joinToString(
                     ", "
                 )
 
-        showStatus(
-            room.availabilityStatus
-        )
+        showStatus(room.availabilityStatus)
 
-        // ----------------------------------------------------
-        // QUICK INFO
-        // ----------------------------------------------------
+        // THÔNG TIN TÓM TẮT
 
-        binding.tvArea.text =
-            "${room.areaM2
-                .stripTrailingZeros()
-                .toPlainString()} m²"
+        binding.tvArea.text = "${room.areaM2
+            .stripTrailingZeros()
+            .toPlainString()} m²"
 
-        binding.tvOccupants.text =
-            "${room.maxOccupants} người"
+        binding.tvOccupants.text = "${room.maxOccupants} người"
 
-        binding.tvPropertyType.text =
-            room.propertyTypeName
+        binding.tvPropertyType.text = room.propertyTypeName
 
-        // ----------------------------------------------------
-        // DESCRIPTION
-        // ----------------------------------------------------
+        // MÔ TẢ
 
-        binding.tvDescription.text =
-            room.description
-                ?.trim()
-                ?.takeIf {
-                    it.isNotBlank()
-                }
-                ?: "Chủ trọ chưa thêm mô tả cho phòng này."
+        binding.tvDescription.text = room.description
+        ?.trim()
+        ?.takeIf {
+            it.isNotBlank()
+        }
+            ?: "Chủ trọ chưa thêm mô tả cho phòng này."
 
-        // ----------------------------------------------------
-        // COSTS
-        // ----------------------------------------------------
+        // CHI PHÍ
 
-        binding.tvDeposit.text =
-            formatMoneyOrUpdating(
-                room.depositAmount
-            )
+        binding.tvDeposit.text = formatMoneyOrUpdating(room.depositAmount)
 
-        binding.tvElectricity.text =
-            formatMoneyOrUpdating(
-                room.electricityPrice
-            )
+        binding.tvElectricity.text = formatMoneyOrUpdating(room.electricityPrice)
 
-        binding.tvWater.text =
-            formatMoneyOrUpdating(
-                room.waterPrice
-            )
+        binding.tvWater.text = formatMoneyOrUpdating(room.waterPrice)
 
-        binding.tvInternet.text =
-            formatMoneyOrUpdating(
-                room.internetPrice
-            )
+        binding.tvInternet.text = formatMoneyOrUpdating(room.internetPrice)
 
-        binding.tvServiceFee.text =
-            formatMoneyOrUpdating(
-                room.serviceFee
-            )
+        binding.tvServiceFee.text = formatMoneyOrUpdating(room.serviceFee)
 
-        binding.tvParkingFee.text =
-            formatMoneyOrUpdating(
-                room.parkingFee
-            )
+        binding.tvParkingFee.text = formatMoneyOrUpdating(room.parkingFee)
 
-        // ----------------------------------------------------
-        // AMENITIES
-        // ----------------------------------------------------
+        // TIỆN ÍCH
 
-        showAmenities(
-            room
-        )
+        showAmenities(room)
 
-        // ----------------------------------------------------
-        // PROPERTY
-        // ----------------------------------------------------
+        // KHU TRỌ
 
-        binding.tvPropertyName.text =
-            room.propertyName
+        binding.tvPropertyName.text = room.propertyName
 
-        binding.tvPropertyDescription.text =
-            room.propertyDescription
-                ?.trim()
-                ?.takeIf {
-                    it.isNotBlank()
-                }
-                ?: "Chưa có mô tả khu trọ."
+        binding.tvPropertyDescription.text = room.propertyDescription
+        ?.trim()
+        ?.takeIf {
+            it.isNotBlank()
+        }
+            ?: "Chưa có mô tả khu trọ."
 
-        binding.tvVerified.text =
-            if (
-                room.landlordIsVerified
-            ) {
+        binding.tvVerified.text = if (room.landlordIsVerified) {
+            "✓ Chủ trọ đã được xác minh"
 
-                "✓ Chủ trọ đã được xác minh"
-
-            } else {
-
-                "Chủ trọ chưa được xác minh"
-            }
+        } else {
+            "Chủ trọ chưa được xác minh"
+        }
 
         binding.tvVerified
             .setTextColor(
                 ContextCompat.getColor(
                     this,
-                    if (
-                        room.landlordIsVerified
-                    ) {
-                        R.color.status_success
+                    if (room.landlordIsVerified) {
+                        R.color.student_success
                     } else {
-                        R.color.text_muted
+                        R.color.student_text_muted
                     }
                 )
             )
 
-        binding.tvViewCount.text =
-            "${room.viewCount} lượt xem"
+        binding.tvViewCount.text = "${room.viewCount} lượt xem"
 
         /*
          * CTA nghiệp vụ sẽ nối ở bước riêng.
          * Không bật button giả khi chưa có workflow.
          */
 
-        binding.btnCall.isEnabled =
-            false
+        binding.btnCall.isEnabled = false
 
-        binding.btnMessage.isEnabled =
-            true
+        binding.btnMessage.isEnabled = true
 
         binding.btnViewingAppointment
-            .isEnabled =
-            room.availabilityStatus.equals(
+            .isEnabled = room.availabilityStatus.equals(
                 "AVAILABLE",
                 ignoreCase = true
             )
 
         binding.btnRentalRequest
-            .isEnabled =
-            room.availabilityStatus.equals(
+            .isEnabled = room.availabilityStatus.equals(
                 "AVAILABLE",
                 ignoreCase = true
             )
         checkSavedState()
     }
 
-    // ========================================================
-    // STATUS
-    // ========================================================
+    // 07. TRẠNG THÁI
 
-    private fun showStatus(
-        status: String
-    ) {
+    private fun showStatus(status: String) {
+        val normalized = status.uppercase(Locale.ROOT)
 
-        val normalized =
-            status.uppercase(
-                Locale.ROOT
-            )
+        val text = when (normalized) {
+            "AVAILABLE" ->
+                "Còn trống"
 
-        val text =
-            when (normalized) {
+            "RESERVED" ->
+                "Đã giữ chỗ"
 
-                "AVAILABLE" ->
-                    "Còn trống"
+            "RENTED" ->
+                "Đã cho thuê"
 
-                "RESERVED" ->
-                    "Đã giữ chỗ"
+            else ->
+                "Đang cập nhật"
+        }
 
-                "RENTED" ->
-                    "Đã cho thuê"
+        val color = when (normalized) {
+            "AVAILABLE" ->
+                R.color.student_success
 
-                else ->
-                    "Đang cập nhật"
-            }
+            "RENTED" ->
+                R.color.student_error
 
-        val color =
-            when (normalized) {
+            else ->
+                R.color.student_text_muted
+        }
 
-                "AVAILABLE" ->
-                    R.color.status_success
-
-                "RENTED" ->
-                    R.color.status_error
-
-                else ->
-                    R.color.text_muted
-            }
-
-        binding.chipRoomStatus.text =
-            text
+        binding.chipRoomStatus.text = text
 
         binding.chipRoomStatus
             .setTextColor(
@@ -954,109 +688,74 @@ class RoomDetailActivity :
             )
     }
 
-    // ========================================================
-    // AMENITIES
-    // ========================================================
+    // 08. TIỆN ÍCH
 
-    private fun showAmenities(
-        room: RoomDetailResponse
-    ) {
-
+    private fun showAmenities(room: RoomDetailResponse) {
         binding.chipGroupAmenities
             .removeAllViews()
 
         if (
             room.amenities.isEmpty()
         ) {
+            val chip = Chip(this).apply {
+                setTextColor(ContextCompat.getColor(this@RoomDetailActivity, R.color.student_text_primary))
+                setChipBackgroundColorResource(R.color.student_surface_elevated)
 
-            val chip =
-                Chip(this).apply {
+                id = View.generateViewId()
 
-                    id =
-                        View.generateViewId()
+                text = "Chưa cập nhật tiện ích"
 
-                    text =
-                        "Chưa cập nhật tiện ích"
+                isCheckable = false
 
-                    isCheckable =
-                        false
-
-                    isClickable =
-                        false
-                }
+                isClickable = false
+            }
 
             binding.chipGroupAmenities
-                .addView(
-                    chip
-                )
+                .addView(chip)
 
             return
         }
 
         room.amenities
             .forEach { amenity ->
+                val chip = Chip(this).apply {
+                    setTextColor(ContextCompat.getColor(this@RoomDetailActivity, R.color.student_text_primary))
+                    setChipBackgroundColorResource(R.color.student_surface_elevated)
 
-                val chip =
-                    Chip(this).apply {
+                    id = View.generateViewId()
 
-                        id =
-                            View.generateViewId()
+                    text = amenity.amenityName
 
-                        text =
-                            amenity.amenityName
+                    isCheckable = false
 
-                        isCheckable =
-                            false
+                    isClickable = false
 
-                        isClickable =
-                            false
-
-                        setChipBackgroundColorResource(
-                            R.color.chip_bg
-                        )
-                    }
+                    setChipBackgroundColorResource(R.color.student_surface_elevated)
+                }
 
                 binding.chipGroupAmenities
-                    .addView(
-                        chip
-                    )
+                    .addView(chip)
             }
     }
 
-    // ========================================================
-    // MONEY
-    // ========================================================
+    // 09. ĐỊNH DẠNG TIỀN
 
-    private fun formatMoney(
-        value: BigDecimal
-    ): String {
-
+    private fun formatMoney(value: BigDecimal): String {
         return moneyFormatter
-            .format(
-                value
-            )
+            .format(value)
     }
 
-    private fun formatMoneyOrUpdating(
-        value: BigDecimal?
-    ): String {
-
+    private fun formatMoneyOrUpdating(value: BigDecimal?): String {
         return value?.let {
-
             moneyFormatter
-                .format(
-                    it
-                )
+                .format(it)
 
         } ?: "Chưa cập nhật"
     }
 
-    // ========================================================
-    // UI STATE
-    // ========================================================
+    // 10. TRẠNG THÁI GIAO DIỆN
 
     private fun showLoading() {
-
         binding.progressDetail
             .isVisible = true
 
@@ -1067,10 +766,7 @@ class RoomDetailActivity :
             .isVisible = false
     }
 
-    private fun showError(
-        message: String
-    ) {
-
+    private fun showError(message: String) {
         binding.progressDetail
             .isVisible = false
 
@@ -1080,42 +776,29 @@ class RoomDetailActivity :
         binding.errorContainer
             .isVisible = true
 
-        binding.tvError.text =
-            message
+        binding.tvError.text = message
     }
 
-    override fun onCreate(
-        savedInstanceState: Bundle?
-    ) {
-        super.onCreate(
-            savedInstanceState
-        )
+    override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_Roomify_Student)
+        super.onCreate(savedInstanceState)
 
-        binding =
-            ActivityRoomDetailBinding
-                .inflate(
-                    layoutInflater
-                )
+        binding = ActivityRoomDetailBinding
+            .inflate(layoutInflater)
 
-        setContentView(
-            binding.root
-        )
+        setContentView(binding.root)
 
         setupWindowInsets()
         setupRepository()
         setupListeners()
 
-        roomId =
-            intent.getLongExtra(
-                EXTRA_ROOM_ID,
-                -1L
-            )
+        roomId = intent.getLongExtra(
+            EXTRA_ROOM_ID,
+            -1L
+        )
 
         if (roomId <= 0) {
-
-            showError(
-                "Không tìm thấy phòng."
-            )
+            showError("Không tìm thấy phòng.")
 
             return
         }

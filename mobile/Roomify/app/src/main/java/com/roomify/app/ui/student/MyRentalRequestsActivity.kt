@@ -3,52 +3,39 @@ package com.roomify.app.ui.student
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
-
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.roomify.app.R
 import com.roomify.app.data.remote.api.RentalRequestApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.dto.rentals.RentalRequestResponse
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.RentalRequestRepository
 import com.roomify.app.databinding.ActivityMyRentalRequestsBinding
-
 import kotlinx.coroutines.launch
 
-class MyRentalRequestsActivity :
-    AppCompatActivity() {
+/**
+ * Theo dõi yêu cầu thuê và hủy yêu cầu theo trạng thái hiện có.
+ */
+class MyRentalRequestsActivity : AppCompatActivity() {
 
-    private lateinit var binding:
-            ActivityMyRentalRequestsBinding
-
-    private lateinit var repository:
-            RentalRequestRepository
-
-    private lateinit var adapter:
-            MyRentalRequestsAdapter
-
-    override fun onCreate(
-        savedInstanceState: Bundle?
-    ) {
-        super.onCreate(
-            savedInstanceState
-        )
+    private lateinit var binding: ActivityMyRentalRequestsBinding
+    private lateinit var repository: RentalRequestRepository
+    private lateinit var adapter: MyRentalRequestsAdapter
+    override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_Roomify_Student)
+        super.onCreate(savedInstanceState)
 
         binding =
             ActivityMyRentalRequestsBinding
-                .inflate(
-                    layoutInflater
-                )
+                .inflate(layoutInflater)
 
-        setContentView(
-            binding.root
-        )
+        setContentView(binding.root)
 
         setupInsets()
         setupRepository()
@@ -61,9 +48,7 @@ class MyRentalRequestsActivity :
     private fun setupInsets() {
 
         ViewCompat
-            .setOnApplyWindowInsetsListener(
-                binding.myRentalRequestsRoot
-            ) { view, insets ->
+            .setOnApplyWindowInsetsListener(binding.myRentalRequestsRoot) { view, insets ->
 
                 val bars =
                     insets.getInsets(
@@ -84,9 +69,7 @@ class MyRentalRequestsActivity :
 
     private fun setupRepository() {
 
-        RetrofitClient.initialize(
-            applicationContext
-        )
+        RetrofitClient.initialize(applicationContext)
 
         repository =
             RentalRequestRepository(
@@ -101,9 +84,7 @@ class MyRentalRequestsActivity :
         adapter =
             MyRentalRequestsAdapter {
 
-                confirmCancel(
-                    it
-                )
+                confirmCancel(it)
             }
 
         binding.rvRentalRequests.apply {
@@ -159,15 +140,12 @@ class MyRentalRequestsActivity :
 
                 is ApiResult.Success -> {
 
-                    val data =
-                        result.data
+                    val data = result.data
 
                     val items =
                         data?.items.orEmpty()
 
-                    adapter.submitList(
-                        items
-                    )
+                    adapter.submitList(items)
 
                     binding.progressRequests
                         .isVisible =
@@ -196,9 +174,7 @@ class MyRentalRequestsActivity :
 
                 is ApiResult.Error -> {
 
-                    showError(
-                        result.exception.message
-                    )
+                    showError(result.exception.message)
                 }
 
                 ApiResult.Loading ->
@@ -211,12 +187,8 @@ class MyRentalRequestsActivity :
         item: RentalRequestResponse
     ) {
 
-        MaterialAlertDialogBuilder(
-            this
-        )
-            .setTitle(
-                "Hủy yêu cầu thuê?"
-            )
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Hủy yêu cầu thuê?")
             .setMessage(
                 "Bạn có chắc muốn hủy yêu cầu thuê \"${item.roomTitle}\"?"
             )
@@ -224,13 +196,9 @@ class MyRentalRequestsActivity :
                 "Không",
                 null
             )
-            .setPositiveButton(
-                "Hủy yêu cầu"
-            ) { _, _ ->
+            .setPositiveButton("Hủy yêu cầu") { _, _ ->
 
-                cancelRequest(
-                    item.rentalRequestId
-                )
+                cancelRequest(item.rentalRequestId)
             }
             .show()
     }
@@ -243,9 +211,7 @@ class MyRentalRequestsActivity :
 
             when (
                 val result =
-                    repository.cancel(
-                        requestId
-                    )
+                    repository.cancel(requestId)
             ) {
 
                 is ApiResult.Success -> {

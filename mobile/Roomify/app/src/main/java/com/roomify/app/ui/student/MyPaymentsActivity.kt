@@ -2,47 +2,35 @@ package com.roomify.app.ui.student
 
 import android.content.Intent
 import android.os.Bundle
-
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-
+import com.roomify.app.R
 import com.roomify.app.data.remote.api.PaymentApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.PaymentRepository
 import com.roomify.app.databinding.ActivityMyPaymentsBinding
-
 import kotlinx.coroutines.launch
 
-class MyPaymentsActivity :
-    AppCompatActivity() {
+class MyPaymentsActivity : AppCompatActivity() {
 
-    private lateinit var binding:
-            ActivityMyPaymentsBinding
+    private lateinit var binding: ActivityMyPaymentsBinding
 
-    private lateinit var repository:
-            PaymentRepository
+    private lateinit var repository: PaymentRepository
 
-    private lateinit var adapter:
-            MyPaymentsAdapter
+    private lateinit var adapter: MyPaymentsAdapter
 
-    override fun onCreate(
-        savedInstanceState: Bundle?
-    ) {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_Roomify_Student)
         super.onCreate(savedInstanceState)
 
-        binding =
-            ActivityMyPaymentsBinding.inflate(
-                layoutInflater
-            )
+        binding = ActivityMyPaymentsBinding.inflate(layoutInflater)
 
-        setContentView(
-            binding.root
-        )
+        setContentView(binding.root)
 
         setupInsets()
         setupRepository()
@@ -64,11 +52,8 @@ class MyPaymentsActivity :
     }
 
     private fun setupInsets() {
-
         ViewCompat
-            .setOnApplyWindowInsetsListener(
-                binding.myPaymentsRoot
-            ) { view, insets ->
+            .setOnApplyWindowInsetsListener(binding.myPaymentsRoot) { view, insets ->
 
                 val bars =
                     insets.getInsets(
@@ -88,21 +73,15 @@ class MyPaymentsActivity :
     }
 
     private fun setupRepository() {
-
-        RetrofitClient.initialize(
-            applicationContext
-        )
+        RetrofitClient.initialize(applicationContext)
 
         repository =
             PaymentRepository(
-                RetrofitClient.createService(
-                    PaymentApi::class.java
-                )
+                RetrofitClient.createService(PaymentApi::class.java)
             )
     }
 
     private fun setupRecyclerView() {
-
         adapter =
             MyPaymentsAdapter {
 
@@ -128,13 +107,11 @@ class MyPaymentsActivity :
                     this@MyPaymentsActivity
                 )
 
-            adapter =
-                this@MyPaymentsActivity.adapter
+            adapter = this@MyPaymentsActivity.adapter
         }
     }
 
     private fun setupListeners() {
-
         binding.btnBack
             .setOnClickListener {
                 finish()
@@ -147,7 +124,6 @@ class MyPaymentsActivity :
     }
 
     private fun loadPayments() {
-
         binding.progressPayments
             .isVisible = true
 
@@ -160,25 +136,20 @@ class MyPaymentsActivity :
         lifecycleScope.launch {
 
             when (
-                val result =
-                    repository
+                val result = repository
                         .getMyPayments()
             ) {
 
                 is ApiResult.Success -> {
 
-                    val data =
-                        result.data
+                    val data = result.data
 
-                    val items =
-                        data?.items.orEmpty()
+                    val items = data?.items.orEmpty()
 
                     binding.progressPayments
                         .isVisible = false
 
-                    adapter.submitList(
-                        items
-                    )
+                    adapter.submitList(items)
 
                     binding.tvPaymentCount.text =
                         "Bạn có ${data?.totalCount ?: items.size} khoản thanh toán"

@@ -4,16 +4,13 @@ import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.Toast
-
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-
 import com.roomify.app.R
 import com.roomify.app.data.remote.api.PaymentApi
 import com.roomify.app.data.remote.common.ApiResult
@@ -22,16 +19,13 @@ import com.roomify.app.data.remote.dto.payments.SubmitPaymentRequest
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.PaymentRepository
 import com.roomify.app.databinding.ActivityPaymentDetailBinding
-
 import kotlinx.coroutines.launch
-
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-class PaymentDetailActivity :
-    AppCompatActivity() {
+class PaymentDetailActivity : AppCompatActivity() {
 
     companion object {
 
@@ -39,11 +33,9 @@ class PaymentDetailActivity :
             "extra_payment_id"
     }
 
-    private lateinit var binding:
-            ActivityPaymentDetailBinding
+    private lateinit var binding: ActivityPaymentDetailBinding
 
-    private lateinit var repository:
-            PaymentRepository
+    private lateinit var repository: PaymentRepository
 
     private var paymentId =
         -1L
@@ -67,15 +59,11 @@ class PaymentDetailActivity :
             "Khác"
         )
 
-    override fun onCreate(
-        savedInstanceState: Bundle?
-    ) {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_Roomify_Student)
         super.onCreate(savedInstanceState)
 
-        binding =
-            ActivityPaymentDetailBinding.inflate(
-                layoutInflater
-            )
+        binding = ActivityPaymentDetailBinding.inflate(layoutInflater)
 
         setContentView(binding.root)
 
@@ -94,11 +82,8 @@ class PaymentDetailActivity :
     }
 
     private fun setupInsets() {
-
         ViewCompat
-            .setOnApplyWindowInsetsListener(
-                binding.paymentDetailRoot
-            ) { view, insets ->
+            .setOnApplyWindowInsetsListener(binding.paymentDetailRoot) { view, insets ->
 
                 val bars =
                     insets.getInsets(
@@ -106,11 +91,14 @@ class PaymentDetailActivity :
                             .Type.systemBars()
                     )
 
+                // Tính cả vùng bàn phím để giữ thanh thao tác trong màn hình.
+                val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+
                 view.setPadding(
                     bars.left,
                     bars.top,
                     bars.right,
-                    bars.bottom
+                    maxOf(bars.bottom, ime.bottom)
                 )
 
                 insets
@@ -118,21 +106,15 @@ class PaymentDetailActivity :
     }
 
     private fun setupRepository() {
-
-        RetrofitClient.initialize(
-            applicationContext
-        )
+        RetrofitClient.initialize(applicationContext)
 
         repository =
             PaymentRepository(
-                RetrofitClient.createService(
-                    PaymentApi::class.java
-                )
+                RetrofitClient.createService(PaymentApi::class.java)
             )
     }
 
     private fun setupPaymentMethods() {
-
         binding.actPaymentMethod
             .setAdapter(
                 ArrayAdapter(
@@ -145,7 +127,6 @@ class PaymentDetailActivity :
     }
 
     private fun setupListeners() {
-
         binding.btnBack
             .setOnClickListener {
                 finish()
@@ -163,7 +144,6 @@ class PaymentDetailActivity :
     }
 
     private fun loadPayment() {
-
         if (paymentId <= 0L) {
 
             Toast.makeText(
@@ -188,16 +168,12 @@ class PaymentDetailActivity :
         lifecycleScope.launch {
 
             when (
-                val result =
-                    repository.getDetail(
-                        paymentId
-                    )
+                val result = repository.getDetail(paymentId)
             ) {
 
                 is ApiResult.Success -> {
 
-                    val payment =
-                        result.data
+                    val payment = result.data
 
                     if (payment == null) {
 
@@ -211,9 +187,7 @@ class PaymentDetailActivity :
                         return@launch
                     }
 
-                    showPayment(
-                        payment
-                    )
+                    showPayment(payment)
                 }
 
                 is ApiResult.Error -> {
@@ -235,12 +209,8 @@ class PaymentDetailActivity :
         }
     }
 
-    private fun showPayment(
-        payment: PaymentResponse
-    ) {
-
-        currentPayment =
-            payment
+    private fun showPayment(payment: PaymentResponse) {
+        currentPayment = payment
 
         binding.progressDetail
             .isVisible = false
@@ -249,14 +219,10 @@ class PaymentDetailActivity :
             .isVisible = true
 
         binding.tvPaymentType.text =
-            getPaymentTypeText(
-                payment.paymentType
-            )
+            getPaymentTypeText(payment.paymentType)
 
         binding.tvAmount.text =
-            money.format(
-                payment.amount
-            )
+            money.format(payment.amount)
 
         binding.tvRoomTitle.text =
             payment.roomTitle
@@ -271,27 +237,16 @@ class PaymentDetailActivity :
 
             } ?: "Không có hạn thanh toán"
 
-        showStatus(
-            payment.status
-        )
+        showStatus(payment.status)
 
-        fillPaymentInformation(
-            payment
-        )
+        fillPaymentInformation(payment)
 
-        showConfirmationInformation(
-            payment
-        )
+        showConfirmationInformation(payment)
 
-        showActions(
-            payment.status
-        )
+        showActions(payment.status)
     }
 
-    private fun fillPaymentInformation(
-        payment: PaymentResponse
-    ) {
-
+    private fun fillPaymentInformation(payment: PaymentResponse) {
         binding.actPaymentMethod
             .setText(
                 when (
@@ -333,14 +288,8 @@ class PaymentDetailActivity :
             )
     }
 
-    private fun showStatus(
-        statusValue: String
-    ) {
-
-        val status =
-            statusValue.uppercase(
-                Locale.ROOT
-            )
+    private fun showStatus(statusValue: String) {
+        val status = statusValue.uppercase(Locale.ROOT)
 
         binding.chipStatus.text =
             when (status) {
@@ -365,14 +314,14 @@ class PaymentDetailActivity :
             when (status) {
 
                 "PAID" ->
-                    R.color.status_success
+                    R.color.student_success
 
                 "FAILED",
                 "CANCELLED" ->
-                    R.color.status_error
+                    R.color.student_error
 
                 else ->
-                    R.color.primary_blue
+                    R.color.student_warning
             }
 
         binding.chipStatus
@@ -384,10 +333,7 @@ class PaymentDetailActivity :
             )
     }
 
-    private fun showActions(
-        statusValue: String
-    ) {
-
+    private fun showActions(statusValue: String) {
         val isPending =
             statusValue.equals(
                 "PENDING",
@@ -398,15 +344,10 @@ class PaymentDetailActivity :
             .isVisible =
             isPending
 
-        setFormEnabled(
-            isPending
-        )
+        setFormEnabled(isPending)
     }
 
-    private fun setFormEnabled(
-        enabled: Boolean
-    ) {
-
+    private fun setFormEnabled(enabled: Boolean) {
         binding.actPaymentMethod
             .isEnabled =
             enabled
@@ -424,10 +365,7 @@ class PaymentDetailActivity :
             enabled
     }
 
-    private fun showConfirmationInformation(
-        payment: PaymentResponse
-    ) {
-
+    private fun showConfirmationInformation(payment: PaymentResponse) {
         if (
             payment.confirmedAt.isNullOrBlank() &&
             payment.confirmedByUserName.isNullOrBlank() &&
@@ -477,7 +415,6 @@ class PaymentDetailActivity :
     }
 
     private fun submitPayment() {
-
         if (isSubmitting) {
             return
         }
@@ -485,8 +422,7 @@ class PaymentDetailActivity :
         binding.tilPaymentMethod.error =
             null
 
-        val paymentMethodText =
-            binding.actPaymentMethod.text
+        val paymentMethodText = binding.actPaymentMethod.text
                 ?.toString()
                 ?.trim()
                 .orEmpty()
@@ -515,8 +451,7 @@ class PaymentDetailActivity :
             return
         }
 
-        val transactionReference =
-            binding.edtTransactionReference
+        val transactionReference = binding.edtTransactionReference
                 .text
                 ?.toString()
                 ?.trim()
@@ -524,8 +459,7 @@ class PaymentDetailActivity :
                     it.isNotBlank()
                 }
 
-        val proofUrl =
-            binding.edtProofUrl
+        val proofUrl = binding.edtProofUrl
                 .text
                 ?.toString()
                 ?.trim()
@@ -533,8 +467,7 @@ class PaymentDetailActivity :
                     it.isNotBlank()
                 }
 
-        val note =
-            binding.edtNote
+        val note = binding.edtNote
                 .text
                 ?.toString()
                 ?.trim()
@@ -553,25 +486,16 @@ class PaymentDetailActivity :
                 proofImageUrl =
                     proofUrl,
 
-                note =
-                    note
+                note = note
             )
 
-        sendPayment(
-            request
-        )
+        sendPayment(request)
     }
 
-    private fun sendPayment(
-        request: SubmitPaymentRequest
-    ) {
+    private fun sendPayment(request: SubmitPaymentRequest) {
+        isSubmitting = true
 
-        isSubmitting =
-            true
-
-        setLoadingActions(
-            true
-        )
+        setLoadingActions(true)
 
         lifecycleScope.launch {
 
@@ -614,21 +538,15 @@ class PaymentDetailActivity :
 
             } finally {
 
-                isSubmitting =
-                    false
+                isSubmitting = false
 
-                setLoadingActions(
-                    false
-                )
+                setLoadingActions(false)
             }
         }
     }
 
     private fun confirmCancel() {
-
-        MaterialAlertDialogBuilder(
-            this
-        )
+        MaterialAlertDialogBuilder(this)
             .setTitle(
                 "Hủy khoản thanh toán?"
             )
@@ -649,20 +567,14 @@ class PaymentDetailActivity :
     }
 
     private fun cancelPayment() {
-
-        setLoadingActions(
-            true
-        )
+        setLoadingActions(true)
 
         lifecycleScope.launch {
 
             try {
 
                 when (
-                    val result =
-                        repository.cancel(
-                            paymentId
-                        )
+                    val result = repository.cancel(paymentId)
                 ) {
 
                     is ApiResult.Success -> {
@@ -694,17 +606,12 @@ class PaymentDetailActivity :
 
             } finally {
 
-                setLoadingActions(
-                    false
-                )
+                setLoadingActions(false)
             }
         }
     }
 
-    private fun setLoadingActions(
-        loading: Boolean
-    ) {
-
+    private fun setLoadingActions(loading: Boolean) {
         binding.btnSubmit
             .isEnabled =
             !loading
@@ -721,14 +628,9 @@ class PaymentDetailActivity :
             }
     }
 
-    private fun getPaymentTypeText(
-        type: String
-    ): String {
-
+    private fun getPaymentTypeText(type: String): String {
         return when (
-            type.uppercase(
-                Locale.ROOT
-            )
+            type.uppercase(Locale.ROOT)
         ) {
 
             "DEPOSIT" ->
@@ -748,19 +650,14 @@ class PaymentDetailActivity :
         }
     }
 
-    private fun formatDate(
-        value: String?
-    ): String {
-
+    private fun formatDate(value: String?): String {
         if (value.isNullOrBlank()) {
             return "Không có"
         }
 
         return runCatching {
 
-            LocalDate.parse(
-                value
-            ).format(
+            LocalDate.parse(value).format(
                 DateTimeFormatter.ofPattern(
                     "dd/MM/yyyy"
                 )

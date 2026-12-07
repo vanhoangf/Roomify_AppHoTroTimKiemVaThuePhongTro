@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Vai trò đang được chọn. -->
+    <item android:state_checked="true">
+        <shape>
+            <solid android:color="@color/student_selected" />
+            <stroke android:width="1dp" android:color="@color/student_primary" />
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+
+    <!-- Vai trò chưa được chọn. -->
+    <item>
+        <shape>
+            <solid android:color="@color/student_background_secondary" />
+            <stroke android:width="1dp" android:color="@color/student_border" />
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+
+</selector>

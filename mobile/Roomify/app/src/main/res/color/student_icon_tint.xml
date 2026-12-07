@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Icon bị vô hiệu hóa -->
+
+    <item
+        android:state_enabled="false"
+        android:color="@color/student_text_disabled" />
+
+
+    <!-- Icon đang được lựa chọn -->
+
+    <item
+        android:state_selected="true"
+        android:color="@color/student_primary" />
+
+
+    <!-- Icon thuộc thành phần được đánh dấu -->
+
+    <item
+        android:state_checked="true"
+        android:color="@color/student_primary" />
+
+
+    <!-- Icon đang được nhấn -->
+
+    <item
+        android:state_pressed="true"
+        android:color="@color/student_primary_light" />
+
+
+    <!-- Icon đang được focus -->
+
+    <item
+        android:state_focused="true"
+        android:color="@color/student_primary" />
+
+
+    <!-- Màu icon mặc định -->
+
+    <item android:color="@color/student_secondary" />
+
+</selector>

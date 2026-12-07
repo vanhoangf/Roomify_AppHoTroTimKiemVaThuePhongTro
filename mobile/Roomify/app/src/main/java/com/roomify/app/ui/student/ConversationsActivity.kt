@@ -2,51 +2,38 @@ package com.roomify.app.ui.student
 
 import android.content.Intent
 import android.os.Bundle
-
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-
 import com.roomify.app.R
 import com.roomify.app.data.remote.api.MessagingApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.MessagingRepository
 import com.roomify.app.databinding.ActivityConversationsBinding
-
 import kotlinx.coroutines.launch
 
-class ConversationsActivity :
-    AppCompatActivity() {
+class ConversationsActivity : AppCompatActivity() {
 
-    private lateinit var binding:
-            ActivityConversationsBinding
+    private lateinit var binding: ActivityConversationsBinding
 
-    private lateinit var repository:
-            MessagingRepository
+    private lateinit var repository: MessagingRepository
 
-    private lateinit var adapter:
-            ConversationsAdapter
+    private lateinit var adapter: ConversationsAdapter
 
-    private var isLoading =
-        false
+    private var isLoading = false
 
-    override fun onCreate(
-        savedInstanceState: Bundle?
-    ) {
+    // 01. Vòng đời và khởi tạo giao diện
+    override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_Roomify_Student)
         super.onCreate(savedInstanceState)
 
-        binding =
-            ActivityConversationsBinding.inflate(
-                layoutInflater
-            )
+        binding = ActivityConversationsBinding.inflate(layoutInflater)
 
-        setContentView(
-            binding.root
-        )
+        setContentView(binding.root)
 
         setupInsets()
         setupRepository()
@@ -65,67 +52,35 @@ class ConversationsActivity :
         }
     }
 
+    // Xử lý vùng hệ thống và bàn phím trên root, chỉ cộng inset một lần.
     private fun setupInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.conversationsRoot) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
 
-        ViewCompat.setOnApplyWindowInsetsListener(
-            binding.conversationsRoot
-        ) { view, insets ->
-
-            val bars =
-                insets.getInsets(
-                    WindowInsetsCompat.Type.systemBars()
-                )
-
-            view.setPadding(
-                bars.left,
-                bars.top,
-                bars.right,
-                bars.bottom
-            )
+            view.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
+            binding.bottomNavigation.root.isVisible = !insets.isVisible(WindowInsetsCompat.Type.ime())
 
             insets
         }
 
-        /*
-         * Đồng bộ chiều cao nav với Home/Search/Saved.
-         */
-        ViewCompat.setOnApplyWindowInsetsListener(
-            binding.bottomNavigation
-        ) { view, insets ->
-
-            view.setPadding(
-                view.paddingLeft,
-                view.paddingTop,
-                view.paddingRight,
-                0
-            )
-
-            insets
-        }
+        ViewCompat.requestApplyInsets(binding.root)
     }
 
     private fun setupRepository() {
-
-        RetrofitClient.initialize(
-            applicationContext
-        )
+        RetrofitClient.initialize(applicationContext)
 
         repository =
             MessagingRepository(
-                RetrofitClient.createService(
-                    MessagingApi::class.java
-                )
+                RetrofitClient.createService(MessagingApi::class.java)
             )
     }
 
     private fun setupRecyclerView() {
-
         adapter =
             ConversationsAdapter {
 
-                openChat(
-                    it.conversationId
-                )
+                openChat(it.conversationId)
             }
 
         binding.rvConversations.apply {
@@ -135,24 +90,19 @@ class ConversationsActivity :
                     this@ConversationsActivity
                 )
 
-            adapter =
-                this@ConversationsActivity.adapter
+            adapter = this@ConversationsActivity.adapter
         }
     }
 
     private fun setupBottomNavigation() {
-
         StudentBottomNavHelper.setup(
             activity = this,
-            bottomNavigation =
-                binding.bottomNavigation,
-            selectedItemId =
-                R.id.navMessages
+            navigation = binding.bottomNavigation,
+            selectedItemId = R.id.navMessages
         )
     }
 
     private fun setupListeners() {
-
         binding.btnRetry
             .setOnClickListener {
 
@@ -160,29 +110,24 @@ class ConversationsActivity :
             }
     }
 
+    // Tải dữ liệu từ Repository bằng luồng nghiệp vụ hiện có.
     private fun loadConversations() {
-
         if (isLoading) {
             return
         }
 
-        isLoading =
-            true
+        isLoading = true
 
-        val hasOldData =
-            adapter.currentList
+        val hasOldData = adapter.currentList
                 .isNotEmpty()
 
         if (!hasOldData) {
 
-            binding.progress.isVisible =
-                true
+            binding.progress.isVisible = true
 
-            binding.rvConversations.isVisible =
-                false
+            binding.rvConversations.isVisible = false
 
-            binding.stateContainer.isVisible =
-                false
+            binding.stateContainer.isVisible = false
         }
 
         lifecycleScope.launch {
@@ -190,71 +135,54 @@ class ConversationsActivity :
             try {
 
                 when (
-                    val result =
-                        repository.getConversations()
+                    val result = repository.getConversations()
                 ) {
 
                     is ApiResult.Success -> {
 
-                        val items =
-                            result.data
+                        val items = result.data
                                 ?.items
                                 .orEmpty()
 
-                        adapter.submitList(
-                            items
-                        )
+                        adapter.submitList(items)
 
-                        binding.progress.isVisible =
-                            false
+                        binding.progress.isVisible = false
 
                         if (items.isEmpty()) {
 
-                            binding.rvConversations.isVisible =
-                                false
+                            binding.rvConversations.isVisible = false
 
-                            binding.stateContainer.isVisible =
-                                true
+                            binding.stateContainer.isVisible = true
 
-                            binding.tvState.text =
-                                "Bạn chưa có cuộc trò chuyện nào"
+                            binding.tvState.text = "Bạn chưa có cuộc trò chuyện nào"
 
-                            binding.btnRetry.isVisible =
-                                false
+                            binding.btnRetry.isVisible = false
 
                         } else {
 
-                            binding.rvConversations.isVisible =
-                                true
+                            binding.rvConversations.isVisible = true
 
-                            binding.stateContainer.isVisible =
-                                false
+                            binding.stateContainer.isVisible = false
                         }
                     }
 
                     is ApiResult.Error -> {
 
-                        binding.progress.isVisible =
-                            false
+                        binding.progress.isVisible = false
 
                         if (hasOldData) {
 
-                            binding.rvConversations.isVisible =
-                                true
+                            binding.rvConversations.isVisible = true
 
                         } else {
 
-                            binding.rvConversations.isVisible =
-                                false
+                            binding.rvConversations.isVisible = false
 
-                            binding.stateContainer.isVisible =
-                                true
+                            binding.stateContainer.isVisible = true
 
-                            binding.tvState.text =
-                                result.exception.message
+                            binding.tvState.text = result.exception.message
 
-                            binding.btnRetry.isVisible =
-                                true
+                            binding.btnRetry.isVisible = true
                         }
                     }
 
@@ -264,16 +192,12 @@ class ConversationsActivity :
 
             } finally {
 
-                isLoading =
-                    false
+                isLoading = false
             }
         }
     }
 
-    private fun openChat(
-        conversationId: Long
-    ) {
-
+    private fun openChat(conversationId: Long) {
         if (conversationId <= 0L) {
             return
         }

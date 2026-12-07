@@ -2,141 +2,102 @@ package com.roomify.app.ui.student
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-
 import com.bumptech.glide.Glide
 import com.roomify.app.R
 import com.roomify.app.data.remote.dto.rooms.RoomCardResponse
 import com.roomify.app.databinding.ItemStudentRoomBinding
-
 import java.text.NumberFormat
 import java.util.Locale
 
 class StudentRoomAdapter(
     private val horizontal: Boolean = false,
-    private val onRoomClick:
-        (RoomCardResponse) -> Unit = {}
+    private val onRoomClick: (RoomCardResponse) -> Unit = {}
 ) : ListAdapter<
-        RoomCardResponse,
+    RoomCardResponse,
         StudentRoomAdapter.RoomViewHolder
-        >(ROOM_DIFF) {
+>(ROOM_DIFF) {
+    private val currencyFormatter = NumberFormat.getCurrencyInstance(
+        Locale.forLanguageTag("vi-VN")
+    )
 
-    private val currencyFormatter =
-        NumberFormat.getCurrencyInstance(
-            Locale.forLanguageTag("vi-VN")
-        )
-
-    inner class RoomViewHolder(
-        private val binding:
-        ItemStudentRoomBinding
-    ) : RecyclerView.ViewHolder(
+    inner class RoomViewHolder(private val binding: ItemStudentRoomBinding) : RecyclerView.ViewHolder(
         binding.root
     ) {
+        fun bind(room: RoomCardResponse) {
+            // TÊN PHÒNG
 
-        fun bind(
-            room: RoomCardResponse
-        ) {
+            binding.tvRoomTitle.text = room.title
 
-            // =============================
-            // TITLE
-            // =============================
+            // GIÁ THUÊ
 
-            binding.tvRoomTitle.text =
-                room.title
+            binding.tvRoomPrice.text = "${currencyFormatter.format(room.rentPrice)}/tháng"
 
-            // =============================
-            // PRICE
-            // =============================
+            // DIỆN TÍCH
 
-            binding.tvRoomPrice.text =
-                "${currencyFormatter.format(
-                    room.rentPrice
-                )}/tháng"
+            val area = room.areaM2
+                .stripTrailingZeros()
+                .toPlainString()
 
-            // =============================
-            // AREA
-            // =============================
+            binding.tvRoomArea.text = "$area m²"
 
-            val area =
-                room.areaM2
-                    .stripTrailingZeros()
-                    .toPlainString()
+            // SỨC CHỨA
 
-            binding.tvRoomArea.text =
-                "Diện tích: $area m²"
+            binding.tvRoomOccupants.text = "Tối đa ${room.maxOccupants} người"
 
-            // =============================
-            // OCCUPANTS
-            // =============================
+            // ĐỊA CHỈ
 
-            binding.tvRoomOccupants.text =
-                "Tối đa ${room.maxOccupants} người"
-
-            // =============================
-            // ADDRESS
-            // =============================
-
-            val address =
-                listOf(
-                    room.addressLine,
-                    room.wardName,
-                    room.provinceName
-                )
-                    .filter {
-                        it.isNotBlank()
-                    }
+            val address = listOf(
+                room.addressLine,
+                room.wardName,
+                room.provinceName
+            )
+                .filter {
+                    it.isNotBlank()
+                }
                     .joinToString(", ")
 
-            binding.tvRoomAddress.text =
-                address.ifBlank {
-                    "Địa chỉ đang cập nhật"
-                }
+            binding.tvRoomAddress.text = address.ifBlank {
+                "Địa chỉ đang cập nhật"
+            }
 
-            // =============================
-            // STATUS
-            // =============================
+            // TRẠNG THÁI
 
-            val status =
-                room.availabilityStatus
-                    .uppercase(
-                        Locale.ROOT
-                    )
+            val status = room.availabilityStatus
+                .uppercase(Locale.ROOT)
 
-            val statusText =
-                when (status) {
+            val statusText = when (status) {
+                "AVAILABLE" ->
+                    "Còn trống"
 
-                    "AVAILABLE" ->
-                        "Còn trống"
+                "RESERVED" ->
+                    "Đã giữ chỗ"
 
-                    "RESERVED" ->
-                        "Đã giữ chỗ"
+                "RENTED" ->
+                    "Đã cho thuê"
 
-                    "RENTED" ->
-                        "Đã cho thuê"
+                else ->
+                    "Đang cập nhật"
+            }
 
-                    else ->
-                        "Đang cập nhật"
-                }
+            val statusColor = when (status) {
+                "AVAILABLE" ->
+                    R.color.student_success
 
-            val statusColor =
-                when (status) {
+                "RESERVED" ->
+                    R.color.student_warning
 
-                    "AVAILABLE" ->
-                        R.color.status_success
+                "RENTED" ->
+                    R.color.student_error
 
-                    "RENTED" ->
-                        R.color.status_error
+                else ->
+                    R.color.student_text_muted
+            }
 
-                    else ->
-                        R.color.text_muted
-                }
-
-            binding.tvRoomStatus.text =
-                statusText
+            binding.tvRoomStatus.text = statusText
 
             binding.tvRoomStatus
                 .setTextColor(
@@ -146,44 +107,33 @@ class StudentRoomAdapter(
                     )
                 )
 
-            // =============================
-            // IMAGE
-            // =============================
+            // HÌNH ẢNH
 
-            val imageUrl =
-                room.thumbnailUrl
-                    ?.trim()
-                    ?.takeIf {
-                        it.startsWith(
-                            "https://"
-                        )
-                    }
+            val imageUrl = room.thumbnailUrl
+            ?.trim()
+            ?.takeIf {
+                it.startsWith(
+                    "https://"
+                )
+            }
 
             binding.ivRoom
-                .contentDescription =
-                "Ảnh phòng ${room.title}"
+                .contentDescription = "Ảnh phòng ${room.title}"
 
-            Glide.with(
-                binding.ivRoom
-            )
+            Glide.with(binding.ivRoom)
                 .load(imageUrl)
                 .placeholder(
                     R.drawable
-                        .room_image_placeholder
+                        .student_room_placeholder
                 )
-                .error(
-                    R.drawable
-                        .room_image_placeholder
-                )
-                .centerCrop()
-                .into(
-                    binding.ivRoom
-                )
+                    .error(
+                        R.drawable
+                            .student_room_placeholder
+                    )
+                        .centerCrop()
+                        .into(binding.ivRoom)
             binding.root.setOnClickListener {
-
-                onRoomClick(
-                    room
-                )
+                onRoomClick(room)
             }
         }
     }
@@ -192,15 +142,11 @@ class StudentRoomAdapter(
         parent: ViewGroup,
         viewType: Int
     ): RoomViewHolder {
-
-        val binding =
-            ItemStudentRoomBinding.inflate(
-                LayoutInflater.from(
-                    parent.context
-                ),
-                parent,
-                false
-            )
+        val binding = ItemStudentRoomBinding.inflate(
+            LayoutInflater.from(parent.context),
+            parent,
+            false
+        )
 
         // =====================================
         // HOME: CARD NGANG 288dp
@@ -208,72 +154,56 @@ class StudentRoomAdapter(
         // =====================================
 
         if (horizontal) {
+            val density = parent.resources
+                .displayMetrics
+                .density
 
-            val density =
-                parent.resources
-                    .displayMetrics
-                    .density
+            val cardWidth = (288 * density)
+                .toInt()
 
-            val cardWidth =
-                (288 * density)
-                    .toInt()
+            val cardSpacing = (12 * density)
+                .toInt()
 
-            val cardSpacing =
-                (12 * density)
-                    .toInt()
-
-            binding.root.layoutParams =
-                RecyclerView.LayoutParams(
-                    cardWidth,
-                    ViewGroup.LayoutParams
-                        .WRAP_CONTENT
-                ).apply {
-
-                    marginEnd =
-                        cardSpacing
-                }
+            binding.root.layoutParams = RecyclerView.LayoutParams(
+                cardWidth,
+                ViewGroup.LayoutParams
+                    .WRAP_CONTENT
+            ).apply {
+                marginEnd = cardSpacing
+            }
         }
 
-        return RoomViewHolder(
-            binding
-        )
+        return RoomViewHolder(binding)
     }
 
     override fun onBindViewHolder(
         holder: RoomViewHolder,
         position: Int
     ) {
-
         holder.bind(
             getItem(position)
         )
     }
 
     companion object {
-
-        private val ROOM_DIFF =
-            object :
-                DiffUtil.ItemCallback<
-                        RoomCardResponse
-                        >() {
-
-                override fun areItemsTheSame(
-                    oldItem: RoomCardResponse,
-                    newItem: RoomCardResponse
-                ): Boolean {
-
-                    return oldItem.roomId ==
-                            newItem.roomId
-                }
-
-                override fun areContentsTheSame(
-                    oldItem: RoomCardResponse,
-                    newItem: RoomCardResponse
-                ): Boolean {
-
-                    return oldItem ==
-                            newItem
-                }
+        private val ROOM_DIFF = object: DiffUtil.ItemCallback<
+            RoomCardResponse
+        >() {
+            override fun areItemsTheSame(
+                oldItem: RoomCardResponse,
+                newItem: RoomCardResponse
+            ): Boolean {
+                return oldItem.roomId ==
+                    newItem.roomId
             }
+
+            override fun areContentsTheSame(
+                oldItem: RoomCardResponse,
+                newItem: RoomCardResponse
+            ): Boolean {
+                return oldItem ==
+                    newItem
+            }
+        }
     }
 }

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ======================================== -->
+    <!-- ROOMIFY - TITANIUM CORE                  -->
+    <!-- Hệ thống màu sắc dành riêng cho Student  -->
+    <!-- ======================================== -->
+
+
+    <!-- 01. HỆ THỐNG MÀU NỀN -->
+
+    <!-- Nền chính của màn hình -->
+    <color name="student_background">#101014</color>
+
+    <!-- Nền tối sâu -->
+    <color name="student_background_deep">#09090C</color>
+
+    <!-- Nền phụ -->
+    <color name="student_background_secondary">#17171D</color>
+
+
+    <!-- 02. HỆ THỐNG BỀ MẶT -->
+
+    <!-- Bề mặt card và panel -->
+    <color name="student_surface">#22232A</color>
+
+    <!-- Bề mặt nổi, tạo chiều sâu -->
+    <color name="student_surface_elevated">#2D3038</color>
+
+    <!-- Bề mặt kim loại sáng -->
+    <color name="student_surface_alloy">#353942</color>
+
+    <!-- Bề mặt khi được nhấn -->
+    <color name="student_surface_pressed">#3D404A</color>
+
+
+    <!-- 03. MÀU NHẬN DIỆN THƯƠNG HIỆU -->
+
+    <!-- Cam năng lượng chủ đạo -->
+    <color name="student_primary">#FF8736</color>
+
+    <!-- Cam năng lượng sáng -->
+    <color name="student_primary_light">#FFAE61</color>
+
+    <!-- Cam năng lượng tối -->
+    <color name="student_primary_dark">#D95D16</color>
+
+    <!-- Bạc titanium bổ trợ -->
+    <color name="student_secondary">#AABCD1</color>
+
+
+    <!-- 04. HỆ THỐNG MÀU VĂN BẢN -->
+
+    <!-- Tiêu đề và nội dung chính -->
+    <color name="student_text_primary">#F5F5F7</color>
+
+    <!-- Nội dung mô tả -->
+    <color name="student_text_secondary">#A6A7B3</color>
+
+    <!-- Chú thích và thông tin phụ -->
+    <color name="student_text_muted">#888B98</color>
+
+    <!-- Văn bản trên nền cam -->
+    <color name="student_text_on_primary">#101014</color>
+
+    <!-- Văn bản ở trạng thái vô hiệu hóa -->
+    <color name="student_text_disabled">#626570</color>
+
+
+    <!-- 05. HỆ THỐNG ĐƯỜNG VIỀN -->
+
+    <!-- Đường viền Angular Armor -->
+    <color name="student_border">#565862</color>
+
+    <!-- Đường viền nhẹ -->
+    <color name="student_border_subtle">#353640</color>
+
+    <!-- Đường viền kim loại nổi bật -->
+    <color name="student_border_highlight">#747985</color>
+
+    <!-- Đường viền khi được chọn -->
+    <color name="student_border_active">#FF8736</color>
+
+
+    <!-- 06. HỆ THỐNG MÀU TRẠNG THÁI -->
+
+    <!-- Thành công, còn phòng, đã xác nhận -->
+    <color name="student_success">#79D9AC</color>
+
+    <!-- Cảnh báo, đang chờ xử lý -->
+    <color name="student_warning">#FFC857</color>
+
+    <!-- Lỗi, thất bại, đã hủy -->
+    <color name="student_error">#FF6868</color>
+
+    <!-- Thông tin hệ thống -->
+    <color name="student_info">#72B7FF</color>
+
+
+    <!-- 07. NỀN TRẠNG THÁI -->
+
+    <color name="student_success_bg">#1979D9AC</color>
+    <color name="student_warning_bg">#19FFC857</color>
+    <color name="student_error_bg">#19FF6868</color>
+    <color name="student_info_bg">#1972B7FF</color>
+
+
+    <!-- 08. HỆ THỐNG HIỆU ỨNG HUD -->
+
+    <!-- Các mức độ ánh sáng năng lượng -->
+    <color name="student_glow_subtle">#0DFF8736</color>
+    <color name="student_glow_soft">#1AFF8736</color>
+    <color name="student_glow_medium">#33FF8736</color>
+    <color name="student_glow_strong">#66FF8736</color>
+
+    <!-- Lưới kỹ thuật -->
+    <color name="student_hud_grid">#0DAABCD1</color>
+
+    <!-- Đường quét dữ liệu -->
+    <color name="student_hud_scanline">#66FF8736</color>
+
+    <!-- Chi tiết trang trí -->
+    <color name="student_hud_decoration">#33AABCD1</color>
+
+
+    <!-- 09. HỆ THỐNG HIỆU ỨNG KÍNH -->
+
+    <!-- Bề mặt kính tối màu -->
+    <color name="student_glass_surface">#CC22232A</color>
+
+    <!-- Lớp phủ ánh sáng -->
+    <color name="student_glass_overlay">#14FFFFFF</color>
+
+    <!-- Đường viền kính -->
+    <color name="student_glass_border">#33AABCD1</color>
+
+
+    <!-- 10. HỆ THỐNG TƯƠNG TÁC -->
+
+    <!-- Hiệu ứng khi nhấn -->
+    <color name="student_ripple">#33FF8736</color>
+
+    <!-- Nền thành phần đang được chọn -->
+    <color name="student_selected">#26FF8736</color>
+
+    <!-- Lớp phủ phía sau Dialog -->
+    <color name="student_scrim">#B3000000</color>
+
+    <!-- Trong suốt -->
+    <color name="student_transparent">#00000000</color>
+
+
+    <!-- 11. HỆ THỐNG THANH ĐIỀU HƯỚNG -->
+
+    <!-- Nền Central Reactor Navigation -->
+    <color name="student_nav_background">#22232A</color>
+
+    <!-- Màu nút tìm kiếm trung tâm -->
+    <color name="student_reactor_background">#FF8736</color>
+
+    <!-- Màu biểu tượng tìm kiếm trung tâm -->
+    <color name="student_reactor_icon">#101014</color>
+
+</resources>

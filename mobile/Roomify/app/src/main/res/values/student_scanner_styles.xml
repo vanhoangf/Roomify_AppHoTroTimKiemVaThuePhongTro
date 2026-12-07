@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Giao diện dropdown riêng Student, giữ cơ chế chọn danh mục. -->
+    <style name="Widget.Roomify.Student.Scanner.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="shapeAppearance">@style/ShapeAppearance.Roomify.Student.Medium</item>
+        <item name="boxBackgroundColor">@color/student_background_secondary</item>
+        <item name="boxStrokeColor">@color/student_input_stroke</item>
+        <item name="boxStrokeWidthFocused">@dimen/student_stroke_bold</item>
+        <item name="hintTextColor">@color/student_input_hint</item>
+        <item name="android:textColorHint">@color/student_input_hint</item>
+        <item name="endIconTint">@color/student_secondary</item>
+    </style>
+</resources>
