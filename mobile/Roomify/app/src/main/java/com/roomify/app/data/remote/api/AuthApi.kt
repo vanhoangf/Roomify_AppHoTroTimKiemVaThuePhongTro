@@ -15,6 +15,8 @@ import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import com.roomify.app.data.remote.dto.auth.ChangePasswordRequest
+import com.roomify.app.data.remote.dto.auth.ChangePasswordResponse
 
 interface AuthApi {
 
@@ -69,4 +71,12 @@ interface AuthApi {
 
     @GET("api/auth/me")
     suspend fun getMe(): Response<AuthMeResponse>
+    // ============================================================
+// 7. CHANGE PASSWORD
+// ============================================================
+
+    @POST("api/auth/change-password")
+    suspend fun changePassword(
+        @Body request: ChangePasswordRequest
+    ): Response<ChangePasswordResponse>
 }

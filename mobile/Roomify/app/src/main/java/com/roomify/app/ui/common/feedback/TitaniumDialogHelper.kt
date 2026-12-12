@@ -29,15 +29,29 @@ object TitaniumDialogHelper {
         activity: ComponentActivity,
         title: CharSequence,
         message: CharSequence,
-        confirmLabel: CharSequence = activity.getString(R.string.student_dialog_confirm),
-        cancelLabel: CharSequence = activity.getString(R.string.student_dialog_cancel),
-        type: TitaniumFeedbackHelper.Type = TitaniumFeedbackHelper.Type.WARNING,
+        confirmLabel: CharSequence =
+            activity.getString(R.string.student_dialog_confirm),
+        cancelLabel: CharSequence =
+            activity.getString(R.string.student_dialog_cancel),
+        type: TitaniumFeedbackHelper.Type =
+            TitaniumFeedbackHelper.Type.WARNING,
         onCancel: (() -> Unit)? = null,
+        singleAction: Boolean = false,
         onConfirm: () -> Unit
     ) {
         if (Looper.myLooper() != Looper.getMainLooper()) {
             activity.runOnUiThread {
-                confirm(activity, title, message, confirmLabel, cancelLabel, type, onCancel, onConfirm)
+                confirm(
+                    activity = activity,
+                    title = title,
+                    message = message,
+                    confirmLabel = confirmLabel,
+                    cancelLabel = cancelLabel,
+                    type = type,
+                    onCancel = onCancel,
+                    singleAction = singleAction,
+                    onConfirm = onConfirm
+                )
             }
             return
         }
@@ -62,6 +76,14 @@ object TitaniumDialogHelper {
         binding.dialogConfirm.text = confirmLabel
         binding.dialogConfirm.setTextColor(accent)
         binding.dialogCancel.text = cancelLabel
+        // Chế độ thông báo chỉ có một nút xác nhận.
+        binding.dialogCancel.visibility =
+            if (singleAction) {
+                View.GONE
+            } else {
+                View.VISIBLE
+            }
+
         binding.dialogConfirm.background = armor(activity, accent, (accent and 0x00FFFFFF) or 0x14000000, 6f)
         binding.dialogCancel.background = armor(
             activity,
@@ -79,7 +101,7 @@ object TitaniumDialogHelper {
         val dialog = Dialog(activity)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setContentView(binding.root)
-        dialog.setCancelable(true)
+        dialog.setCancelable(!singleAction)
         dialog.setCanceledOnTouchOutside(false)
         dialog.window?.apply {
             setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
@@ -113,6 +135,29 @@ object TitaniumDialogHelper {
         }
     }
 
+    /**
+     * Hiển thị thông báo Titanium chỉ có một nút xác nhận.
+     */
+    fun notify(
+        activity: ComponentActivity,
+        title: CharSequence,
+        message: CharSequence,
+        confirmLabel: CharSequence = "Đồng ý",
+        type: TitaniumFeedbackHelper.Type =
+            TitaniumFeedbackHelper.Type.SUCCESS,
+        onConfirm: () -> Unit
+    ) {
+
+        confirm(
+            activity = activity,
+            title = title,
+            message = message,
+            confirmLabel = confirmLabel,
+            type = type,
+            singleAction = true,
+            onConfirm = onConfirm
+        )
+    }
     /** Đóng hộp thoại bằng chương trình, không chạy callback xác nhận hay hủy. */
     fun dismiss(activity: ComponentActivity) {
         if (Looper.myLooper() != Looper.getMainLooper()) {

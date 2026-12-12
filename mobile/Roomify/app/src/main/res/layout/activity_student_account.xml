@@ -470,6 +470,46 @@
                             app:iconGravity="start" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
+                <!-- Nhóm bảo mật tài khoản -->
+                <TextView
+                    style="@style/TextAppearance.Student.Section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="12dp"
+                    android:text="Bảo mật tài khoản" />
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.Roomify.Student.Card.Armor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <!-- Điều hướng đến màn hình đổi mật khẩu -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnChangePassword"
+                            style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Đổi mật khẩu" />
+
+                        <TextView
+                            style="@style/TextAppearance.Student.Caption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="Cập nhật mật khẩu để bảo vệ tài khoản của bạn."
+                            android:textColor="@color/student_text_secondary" />
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
                 <!-- ================================================= -->
                 <!-- LOGOUT -->
                 <!-- ================================================= -->

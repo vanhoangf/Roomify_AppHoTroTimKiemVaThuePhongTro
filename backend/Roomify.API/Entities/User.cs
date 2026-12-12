@@ -23,6 +23,8 @@ public partial class User
 
     public bool EmailVerified { get; set; }
 
+    public int SecurityVersion { get; set; } = 1;
+
     public string? LockedReason { get; set; }
 
     public DateTime? LockedAt { get; set; }

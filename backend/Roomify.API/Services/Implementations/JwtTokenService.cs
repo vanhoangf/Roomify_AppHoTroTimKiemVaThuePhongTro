@@ -46,6 +46,12 @@ public class JwtTokenService : IJwtTokenService
                 "role",
                 roleCode),
 
+            // Phiên bản bảo mật của tài khoản.
+            new(
+                "security_version",
+                user.SecurityVersion.ToString(),
+                ClaimValueTypes.Integer32),
+
             new(
                 JwtRegisteredClaimNames.Jti,
                 Guid.NewGuid().ToString())

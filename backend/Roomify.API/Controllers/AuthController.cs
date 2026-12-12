@@ -3,6 +3,7 @@ using Roomify.API.DTOs.Auth;
 using Roomify.API.Services.Interfaces;
 using System.IdentityModel.Tokens.Jwt;
 using Microsoft.AspNetCore.Authorization;
+using Roomify.API.Helpers;
 namespace Roomify.API.Controllers;
 
 [ApiController]
@@ -71,6 +72,29 @@ public class AuthController : ControllerBase
                 cancellationToken);
 
         return Ok(result);
+    }
+    /// <summary>
+    /// Đổi mật khẩu của tài khoản đang đăng nhập.
+    /// </summary>
+    [Authorize(Roles = "STUDENT,LANDLORD")]
+    [HttpPost("change-password")]
+    public async Task<IActionResult> ChangePassword(
+        [FromBody] ChangePasswordRequest request,
+        CancellationToken cancellationToken)
+    {
+        // Lấy UserID từ JWT của tài khoản đang đăng nhập.
+        var userId = User.GetRequiredUserId();
+
+        // Thực hiện nghiệp vụ đổi mật khẩu.
+        await _authService.ChangePasswordAsync(
+            userId,
+            request,
+            cancellationToken);
+
+        return Ok(new
+        {
+            message = "Đổi mật khẩu thành công."
+        });
     }
 
     [HttpPost("logout")]

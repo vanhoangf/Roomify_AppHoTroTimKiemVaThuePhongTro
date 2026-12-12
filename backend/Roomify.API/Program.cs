@@ -238,6 +238,66 @@ builder.Services
 
         options.Events = new JwtBearerEvents
         {
+            // Kiểm tra trạng thái và phiên bản bảo mật của tài khoản.
+            OnTokenValidated = async context =>
+            {
+                var userIdValue =
+                    context.Principal?.FindFirst("sub")?.Value;
+
+                var securityVersionValue =
+                    context.Principal?.FindFirst("security_version")?.Value;
+
+                // Từ chối token không chứa thông tin bảo mật hợp lệ.
+                if (!long.TryParse(userIdValue, out var userId) ||
+                    userId <= 0 ||
+                    !int.TryParse(
+                        securityVersionValue,
+                        out var securityVersion) ||
+                    securityVersion < 1)
+                {
+                    context.Fail("Thông tin phiên đăng nhập không hợp lệ.");
+                    return;
+                }
+
+                // Lấy DbContext từ phạm vi của HTTP Request hiện tại.
+                var dbContext = context.HttpContext.RequestServices
+                    .GetRequiredService<RoomifyDbContext>();
+
+                // Chỉ truy vấn những thông tin cần thiết để xác thực.
+                var user = await dbContext.Users
+                    .AsNoTracking()
+                    .Where(x => x.UserId == userId)
+                    .Select(x => new
+                    {
+                        x.Status,
+                        x.SecurityVersion
+                    })
+                    .SingleOrDefaultAsync(
+                        context.HttpContext.RequestAborted);
+
+                // Kiểm tra tài khoản còn tồn tại.
+                if (user is null)
+                {
+                    context.Fail("Tài khoản không tồn tại.");
+                    return;
+                }
+
+                // Kiểm tra trạng thái hoạt động.
+                if (user.Status != "ACTIVE")
+                {
+                    context.Fail("Tài khoản không còn hoạt động.");
+                    return;
+                }
+
+                // Từ chối token thuộc phiên bản bảo mật cũ.
+                if (user.SecurityVersion != securityVersion)
+                {
+                    context.Fail(
+                        "Phiên đăng nhập đã hết hiệu lực. Vui lòng đăng nhập lại.");
+
+                    return;
+                }
+            },
             OnChallenge = async context =>
             {
                 // Ngăn middleware trả response 401 mặc định

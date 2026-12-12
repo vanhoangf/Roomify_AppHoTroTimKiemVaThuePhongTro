@@ -19,6 +19,7 @@ import com.roomify.app.databinding.ActivityStudentAccountBinding
 import com.roomify.app.ui.common.LogoutHandler
 import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import kotlinx.coroutines.launch
+import com.roomify.app.ui.auth.ChangePasswordActivity
 
 class StudentAccountActivity : AppCompatActivity() {
     private lateinit var binding: ActivityStudentAccountBinding
@@ -127,6 +128,16 @@ class StudentAccountActivity : AppCompatActivity() {
 
         binding.btnNotifications.setOnClickListener {
             startActivity(Intent(this, NotificationsActivity::class.java))
+        }
+
+        // Điều hướng đến màn hình đổi mật khẩu.
+        binding.btnChangePassword.setOnClickListener {
+            startActivity(
+                Intent(
+                    this,
+                    ChangePasswordActivity::class.java
+                )
+            )
         }
 
         binding.btnLogout.setOnClickListener {

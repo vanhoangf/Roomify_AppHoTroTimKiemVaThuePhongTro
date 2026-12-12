@@ -22,6 +22,8 @@ import com.roomify.app.data.remote.dto.auth.RegisterLandlordRequest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
+import com.roomify.app.data.remote.dto.auth.ChangePasswordRequest
+import com.roomify.app.data.remote.dto.auth.ChangePasswordResponse
 
 class AuthRepository(
     private val authApi: AuthApi,
@@ -133,6 +135,35 @@ class AuthRepository(
 
         return safeApiCall {
             authApi.getMe()
+        }
+    }
+
+    // ============================================================
+// CHANGE PASSWORD
+// ============================================================
+
+    /**
+     * Gửi yêu cầu đổi mật khẩu lên Backend.
+     */
+    suspend fun changePassword(
+        request: ChangePasswordRequest
+    ): ApiResult<ChangePasswordResponse> {
+
+        return safeApiCall {
+            authApi.changePassword(request)
+        }
+    }
+
+    /**
+     * Xóa phiên đăng nhập trên thiết bị.
+     *
+     * Sử dụng sau khi đổi mật khẩu thành công,
+     * không gọi lại API Logout vì Backend đã thu hồi token.
+     */
+    suspend fun clearLocalSession() {
+
+        withContext(NonCancellable) {
+            sessionStore.clearSession()
         }
     }
 

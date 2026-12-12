@@ -749,6 +749,9 @@ public partial class RoomifyDbContext : DbContext
 
         modelBuilder.Entity<User>(entity =>
         {
+            entity.Property(e => e.SecurityVersion)
+                .HasDefaultValue(1)
+                .IsConcurrencyToken();
             entity.HasKey(e => e.UserId).HasName("PK__Users__1788CCAC93D85EF0");
 
             entity.HasIndex(e => e.CreatedAt, "IX_Users_CreatedAt").IsDescending();

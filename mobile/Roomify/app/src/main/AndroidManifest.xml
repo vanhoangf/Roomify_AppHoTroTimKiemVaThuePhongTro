@@ -242,7 +242,11 @@
             android:name=".ui.student.RoomMapActivity"
             android:exported="false" />
 
-
+        <!-- Màn hình đổi mật khẩu -->
+        <activity
+            android:name=".ui.auth.ChangePasswordActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

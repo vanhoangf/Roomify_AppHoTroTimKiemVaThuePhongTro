@@ -383,9 +383,15 @@ public class AuthService : IAuthService
     // ======================================================
 
     public async Task<LoginResponse> LoginAsync(
-        LoginRequest request,
-        CancellationToken cancellationToken = default)
+    LoginRequest request,
+    CancellationToken cancellationToken = default)
     {
+        // Đồng bộ quá trình đăng nhập với nghiệp vụ đổi mật khẩu.
+        await using var transaction =
+            await _dbContext.Database.BeginTransactionAsync(
+                System.Data.IsolationLevel.Serializable,
+                cancellationToken);
+
         var email =
             request.Email
                 .Trim()
@@ -484,9 +490,11 @@ public class AuthService : IAuthService
                 user,
                 cancellationToken);
 
-        // CreateRefreshTokenAsync có SaveChanges,
-        // nên LastLoginAt và PasswordHash mới cũng
-        // được lưu cùng lúc.
+        // CreateRefreshTokenAsync đã lưu Refresh Token,
+        // LastLoginAt và PasswordHash nếu cần rehash.
+
+        // Hoàn tất Transaction trước khi trả Token cho Client.
+        await transaction.CommitAsync(cancellationToken);
 
         return new LoginResponse
         {
@@ -528,15 +536,137 @@ public class AuthService : IAuthService
                 }
         };
     }
+    // ======================================================
+    // CHANGE PASSWORD
+    // ======================================================
+
+    public async Task ChangePasswordAsync(
+        long userId,
+        ChangePasswordRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        // Kiểm tra chính sách mật khẩu mới.
+        if (!PasswordValidator.IsValid(request.NewPassword))
+        {
+            throw new BadRequestException(
+                "WEAK_PASSWORD",
+                string.Join(
+                    " ",
+                    PasswordValidator.GetValidationErrors(
+                        request.NewPassword)));
+        }
+
+        // Kiểm tra mật khẩu xác nhận.
+        if (request.NewPassword != request.ConfirmPassword)
+        {
+            throw new BadRequestException(
+                "PASSWORD_CONFIRMATION_MISMATCH",
+                "Mật khẩu xác nhận không khớp.");
+        }
+
+        // Đảm bảo cập nhật mật khẩu và thu hồi token
+        // được thực hiện trong cùng một Transaction.
+        await using var transaction =
+            await _dbContext.Database.BeginTransactionAsync(
+                System.Data.IsolationLevel.Serializable,
+                cancellationToken);
+
+        // Tìm tài khoản đang đăng nhập.
+        var user = await _dbContext.Users
+            .SingleOrDefaultAsync(
+                x => x.UserId == userId,
+                cancellationToken);
+
+        if (user is null)
+        {
+            throw new UnauthorizedException(
+                "INVALID_USER",
+                "Tài khoản không tồn tại.");
+        }
+
+        // Kiểm tra trạng thái tài khoản.
+        if (user.Status != "ACTIVE")
+        {
+            throw new ForbiddenException(
+                "ACCOUNT_NOT_ACTIVE",
+                "Tài khoản hiện không hoạt động.");
+        }
+
+        // Xác minh mật khẩu hiện tại.
+        var passwordResult =
+            _passwordHasher.VerifyHashedPassword(
+                user,
+                user.PasswordHash,
+                request.CurrentPassword);
+
+        if (passwordResult == PasswordVerificationResult.Failed)
+        {
+            throw new BadRequestException(
+                "INVALID_CURRENT_PASSWORD",
+                "Mật khẩu hiện tại không chính xác.");
+        }
+
+        // Không cho phép sử dụng lại mật khẩu hiện tại.
+        var newPasswordResult =
+            _passwordHasher.VerifyHashedPassword(
+                user,
+                user.PasswordHash,
+                request.NewPassword);
+
+        if (newPasswordResult != PasswordVerificationResult.Failed)
+        {
+            throw new BadRequestException(
+                "PASSWORD_UNCHANGED",
+                "Mật khẩu mới phải khác mật khẩu hiện tại.");
+        }
+
+        var now = DateTime.UtcNow;
+
+        // Hash và cập nhật mật khẩu mới.
+        user.PasswordHash =
+            _passwordHasher.HashPassword(
+                user,
+                request.NewPassword);
+
+        // Tăng phiên bản bảo mật để vô hiệu hóa Access Token cũ.
+        user.SecurityVersion = checked(user.SecurityVersion + 1);
+
+        // Cập nhật thời gian thay đổi tài khoản.
+        user.UpdatedAt = now;
+
+        // Thu hồi tất cả Refresh Token chưa bị thu hồi.
+        var refreshTokens = await _dbContext.RefreshTokens
+            .Where(x =>
+                x.UserId == userId &&
+                x.RevokedAt == null)
+            .ToListAsync(cancellationToken);
+
+        foreach (var token in refreshTokens)
+        {
+            token.RevokedAt = now;
+        }
+
+        // Lưu toàn bộ thay đổi.
+        await _dbContext.SaveChangesAsync(cancellationToken);
+
+        await transaction.CommitAsync(cancellationToken);
+    }
 
     // ======================================================
     // REFRESH TOKEN
     // ======================================================
 
     public async Task<LoginResponse> RefreshTokenAsync(
-        RefreshTokenRequest request,
-        CancellationToken cancellationToken = default)
+    RefreshTokenRequest request,
+    CancellationToken cancellationToken = default)
     {
+        // Bắt đầu Transaction trước khi truy vấn Refresh Token
+        // để tránh sử dụng dữ liệu xác thực đã thay đổi.
+        await using var transaction =
+            await _dbContext.Database.BeginTransactionAsync(
+                System.Data.IsolationLevel.Serializable,
+                cancellationToken);
+
         var now =
             DateTime.UtcNow;
 
@@ -620,11 +750,6 @@ public class AuthService : IAuthService
         //
         // Hai thao tác phải cùng transaction.
         // ==================================================
-
-        await using var transaction =
-            await _dbContext.Database
-                .BeginTransactionAsync(
-                    cancellationToken);
 
         try
         {
