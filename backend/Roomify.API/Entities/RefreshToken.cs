@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 
 namespace Roomify.API.Entities;
 
@@ -8,6 +7,10 @@ public partial class RefreshToken
     public long RefreshTokenId { get; set; }
 
     public long UserId { get; set; }
+
+    // Mã định danh của phiên đăng nhập.
+    // Giữ nguyên trong suốt quá trình Refresh Token Rotation.
+    public Guid SessionId { get; set; }
 
     public string TokenHash { get; set; } = null!;
 

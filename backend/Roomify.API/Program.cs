@@ -241,29 +241,43 @@ builder.Services
             // Kiểm tra trạng thái và phiên bản bảo mật của tài khoản.
             OnTokenValidated = async context =>
             {
+                // ==================================================
+                // 01. KIỂM TRA JWT CLAIMS
+                // ==================================================
+
                 var userIdValue =
                     context.Principal?.FindFirst("sub")?.Value;
 
                 var securityVersionValue =
                     context.Principal?.FindFirst("security_version")?.Value;
 
-                // Từ chối token không chứa thông tin bảo mật hợp lệ.
+                var sessionIdValue =
+                    context.Principal?.FindFirst("session_id")?.Value;
+
                 if (!long.TryParse(userIdValue, out var userId) ||
                     userId <= 0 ||
                     !int.TryParse(
                         securityVersionValue,
                         out var securityVersion) ||
-                    securityVersion < 1)
+                    securityVersion < 1 ||
+                    !Guid.TryParse(sessionIdValue, out var sessionId) ||
+                    sessionId == Guid.Empty)
                 {
-                    context.Fail("Thông tin phiên đăng nhập không hợp lệ.");
+                    context.Fail(
+                        "Thông tin phiên đăng nhập không hợp lệ.");
+
                     return;
                 }
 
-                // Lấy DbContext từ phạm vi của HTTP Request hiện tại.
+                // ==================================================
+                // 02. KIỂM TRA TÀI KHOẢN VÀ PHIÊN ĐĂNG NHẬP
+                // ==================================================
+
                 var dbContext = context.HttpContext.RequestServices
                     .GetRequiredService<RoomifyDbContext>();
 
-                // Chỉ truy vấn những thông tin cần thiết để xác thực.
+                var now = DateTime.UtcNow;
+
                 var user = await dbContext.Users
                     .AsNoTracking()
                     .Where(x => x.UserId == userId)
@@ -272,39 +286,57 @@ builder.Services
                         x.Status,
                         x.SecurityVersion,
                         x.MustChangePassword,
-                        x.TemporaryPasswordExpiresAt
+                        x.TemporaryPasswordExpiresAt,
+
+                        // Kiểm tra phiên đăng nhập còn hiệu lực.
+                        HasActiveSession = x.RefreshTokens.Any(token =>
+                            token.SessionId == sessionId &&
+                            token.RevokedAt == null &&
+                            token.ExpiresAt > now)
                     })
                     .SingleOrDefaultAsync(
                         context.HttpContext.RequestAborted);
 
-                // Kiểm tra tài khoản còn tồn tại.
                 if (user is null)
                 {
-                    context.Fail("Tài khoản không tồn tại.");
+                    context.Fail(
+                        "Tài khoản không tồn tại.");
+
                     return;
                 }
 
-                // Kiểm tra trạng thái hoạt động.
                 if (user.Status != "ACTIVE")
                 {
-                    context.Fail("Tài khoản không còn hoạt động.");
+                    context.Fail(
+                        "Tài khoản không còn hoạt động.");
+
                     return;
                 }
 
-                // Từ chối token thuộc phiên bản bảo mật cũ.
                 if (user.SecurityVersion != securityVersion)
                 {
                     context.Fail(
-                        "Phiên đăng nhập đã hết hiệu lực. Vui lòng đăng nhập lại.");
+                        "Phiên đăng nhập đã hết hiệu lực.");
 
                     return;
                 }
 
-                // Không chấp nhận phiên sử dụng mật khẩu tạm đã hết hạn.
+                if (!user.HasActiveSession)
+                {
+                    context.Fail(
+                        "Phiên đăng nhập đã bị thu hồi hoặc hết hạn.");
+
+                    return;
+                }
+
+                // ==================================================
+                // 03. KIỂM TRA MẬT KHẨU TẠM THỜI
+                // ==================================================
+
                 if (user.MustChangePassword &&
                     (
                         !user.TemporaryPasswordExpiresAt.HasValue ||
-                        user.TemporaryPasswordExpiresAt.Value <= DateTime.UtcNow
+                        user.TemporaryPasswordExpiresAt.Value <= now
                     ))
                 {
                     context.Fail(
@@ -313,11 +345,13 @@ builder.Services
                     return;
                 }
 
-                // Lưu trạng thái bảo mật để kiểm tra quyền truy cập API.
+                // ==================================================
+                // 04. LƯU TRẠNG THÁI BẢO MẬT CHO REQUEST
+                // ==================================================
+
                 context.HttpContext.Items["MustChangePassword"] =
                     user.MustChangePassword;
 
-                // Lưu thời hạn mật khẩu tạm để sử dụng trong request hiện tại.
                 context.HttpContext.Items["TemporaryPasswordExpiresAt"] =
                     user.TemporaryPasswordExpiresAt;
             },

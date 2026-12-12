@@ -346,22 +346,82 @@ public partial class RoomifyDbContext : DbContext
 
         modelBuilder.Entity<RefreshToken>(entity =>
         {
-            entity.HasKey(e => e.RefreshTokenId).HasName("PK__RefreshT__F5845E597BFF2C0D");
+            // ======================================================
+            // PRIMARY KEY
+            // ======================================================
 
-            entity.HasIndex(e => e.ExpiresAt, "IX_RefreshTokens_ExpiresAt");
+            entity.HasKey(e => e.RefreshTokenId)
+                .HasName("PK__RefreshT__F5845E597BFF2C0D");
 
-            entity.HasIndex(e => e.UserId, "IX_RefreshTokens_UserID");
+            // ======================================================
+            // INDEXES
+            // ======================================================
 
-            entity.HasIndex(e => e.TokenHash, "UQ_RefreshTokens_TokenHash").IsUnique();
+            entity.HasIndex(
+                e => e.ExpiresAt,
+                "IX_RefreshTokens_ExpiresAt");
 
-            entity.Property(e => e.RefreshTokenId).HasColumnName("RefreshTokenID");
-            entity.Property(e => e.CreatedAt).HasDefaultValueSql("(sysutcdatetime())", "DF_RefreshTokens_CreatedAt");
+            entity.HasIndex(
+                e => e.UserId,
+                "IX_RefreshTokens_UserID");
+
+            entity.HasIndex(
+                e => e.TokenHash,
+                "UQ_RefreshTokens_TokenHash")
+                .IsUnique();
+
+            // Index hỗ trợ tìm kiếm và thu hồi token theo phiên.
+            entity.HasIndex(
+                    e => new
+                    {
+                        e.UserId,
+                        e.SessionId
+                    },
+                    "IX_RefreshTokens_UserID_SessionId")
+                .IncludeProperties(e => e.RevokedAt);
+
+            // ======================================================
+            // COLUMN MAPPING
+            // ======================================================
+
+            entity.Property(e => e.RefreshTokenId)
+                .HasColumnName("RefreshTokenID");
+
+            entity.Property(e => e.UserId)
+                .HasColumnName("UserID");
+
+            entity.Property(e => e.SessionId)
+                .HasColumnName("SessionId")
+                .HasColumnType("uniqueidentifier")
+                .IsRequired();
+
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql(
+                    "(sysutcdatetime())",
+                    "DF_RefreshTokens_CreatedAt");
+
             entity.Property(e => e.TokenHash)
                 .HasMaxLength(500)
                 .IsUnicode(false);
-            entity.Property(e => e.UserId).HasColumnName("UserID");
 
-            entity.HasOne(d => d.User).WithMany(p => p.RefreshTokens)
+            // ======================================================
+            // CHECK CONSTRAINT
+            // ======================================================
+
+            entity.ToTable("RefreshTokens", table =>
+            {
+                // Không cho phép lưu SessionId rỗng.
+                table.HasCheckConstraint(
+                    "CK_RefreshTokens_SessionId",
+                    "[SessionId] <> '00000000-0000-0000-0000-000000000000'");
+            });
+
+            // ======================================================
+            // RELATIONSHIP
+            // ======================================================
+
+            entity.HasOne(d => d.User)
+                .WithMany(p => p.RefreshTokens)
                 .HasForeignKey(d => d.UserId)
                 .HasConstraintName("FK_RefreshTokens_Users");
         });

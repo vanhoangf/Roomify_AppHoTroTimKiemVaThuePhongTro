@@ -140,16 +140,33 @@ public class AdminUserService : IAdminUserService
     // ============================================================
 
     public async Task<AdminUserResponse> LockUserAsync(
-        long adminUserId,
-        long userId,
-        LockUserRequest request)
+    long adminUserId,
+    long userId,
+    LockUserRequest request)
     {
+        // Không cho phép quản trị viên tự khóa tài khoản.
         if (adminUserId == userId)
         {
             throw new ConflictException(
                 "CANNOT_LOCK_SELF",
                 "Quản trị viên không thể tự khóa tài khoản của mình.");
         }
+
+        // Kiểm tra lý do khóa tài khoản.
+        var reason = NormalizeOptional(request.Reason);
+
+        if (reason is null)
+        {
+            throw new BadRequestException(
+                "LOCK_REASON_REQUIRED",
+                "Vui lòng nhập lý do khóa tài khoản.");
+        }
+
+        // Bảo đảm khóa tài khoản và thu hồi phiên
+        // được thực hiện trong cùng transaction.
+        await using var transaction =
+            await _db.Database.BeginTransactionAsync(
+                System.Data.IsolationLevel.Serializable);
 
         var user = await _db.Users
             .FirstOrDefaultAsync(x =>
@@ -172,24 +189,35 @@ public class AdminUserService : IAdminUserService
                 "Tài khoản đã bị khóa.");
         }
 
-        var reason = NormalizeOptional(request.Reason);
-
-        if (reason is null)
-        {
-            throw new BadRequestException(
-                "LOCK_REASON_REQUIRED",
-                "Vui lòng nhập lý do khóa tài khoản.");
-        }
-
         var now = DateTime.UtcNow;
 
+        // 01. Cập nhật trạng thái tài khoản.
         user.Status = "LOCKED";
         user.LockedReason = reason;
         user.LockedAt = now;
         user.LockedByUserId = adminUserId;
         user.UpdatedAt = now;
 
+        // 02. Vô hiệu hóa toàn bộ Access Token cũ.
+        user.SecurityVersion =
+            checked(user.SecurityVersion + 1);
+
+        // 03. Thu hồi toàn bộ Refresh Token.
+        var refreshTokens = await _db.RefreshTokens
+            .Where(x =>
+                x.UserId == userId &&
+                x.RevokedAt == null)
+            .ToListAsync();
+
+        foreach (var token in refreshTokens)
+        {
+            token.RevokedAt = now;
+        }
+
+        // 04. Lưu thay đổi và hoàn tất transaction.
         await _db.SaveChangesAsync();
+
+        await transaction.CommitAsync();
 
         return await GetUserByIdAsync(userId);
     }
@@ -199,15 +227,20 @@ public class AdminUserService : IAdminUserService
     // ============================================================
 
     public async Task<AdminUserResponse> UnlockUserAsync(
-        long adminUserId,
-        long userId)
+    long adminUserId,
+    long userId)
     {
+        // Không cho phép quản trị viên tự mở khóa.
         if (adminUserId == userId)
         {
             throw new ConflictException(
                 "CANNOT_UNLOCK_SELF",
                 "Tài khoản quản trị viên hiện tại không cần thao tác mở khóa.");
         }
+
+        await using var transaction =
+            await _db.Database.BeginTransactionAsync(
+                System.Data.IsolationLevel.Serializable);
 
         var user = await _db.Users
             .FirstOrDefaultAsync(x =>
@@ -232,13 +265,34 @@ public class AdminUserService : IAdminUserService
 
         var now = DateTime.UtcNow;
 
+        // 01. Khôi phục trạng thái hoạt động.
         user.Status = "ACTIVE";
         user.LockedReason = null;
         user.LockedAt = null;
         user.LockedByUserId = null;
         user.UpdatedAt = now;
 
+        // 02. Không cho phép Access Token cũ hoạt động trở lại.
+        user.SecurityVersion =
+            checked(user.SecurityVersion + 1);
+
+        // 03. Thu hồi các Refresh Token còn sót lại.
+        // Bảo vệ cả tài khoản đã bị khóa trước bản cập nhật này.
+        var refreshTokens = await _db.RefreshTokens
+            .Where(x =>
+                x.UserId == userId &&
+                x.RevokedAt == null)
+            .ToListAsync();
+
+        foreach (var token in refreshTokens)
+        {
+            token.RevokedAt = now;
+        }
+
+        // 04. Lưu thay đổi.
         await _db.SaveChangesAsync();
+
+        await transaction.CommitAsync();
 
         return await GetUserByIdAsync(userId);
     }

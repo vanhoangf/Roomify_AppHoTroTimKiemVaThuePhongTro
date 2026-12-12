@@ -25,13 +25,23 @@ import java.util.Locale
 class RefreshTokenAuthenticator(
     backendBaseUrl: String,
     private val sessionReader: suspend () -> UserSession,
-    private val sessionWriter: suspend (LoginResponse) -> Unit,
-    private val sessionClearer: suspend () -> Unit,
+    // Cập nhật phiên nếu token ban đầu vẫn còn hiệu lực.
+    private val sessionWriter: suspend (
+        String,
+        String,
+        LoginResponse
+    ) -> Boolean,
+
+    // Chỉ xóa đúng phiên cần thu hồi.
+    private val sessionClearer: suspend (
+        String,
+        String
+    ) -> Boolean,
     private val refreshClient: OkHttpClient =
         OkHttpClient.Builder()
             .authenticator(Authenticator.NONE)
             .build()
-) : Authenticator {
+    ) : Authenticator {
 
     private val gson = Gson()
 
@@ -122,13 +132,11 @@ class RefreshTokenAuthenticator(
 
         // Nếu request khác đã refresh xong trong lúc
         // request này chờ, sử dụng token mới đã lưu.
+        // Không tự động retry request bằng token của phiên khác.
+        // Tránh gửi yêu cầu cũ dưới danh nghĩa tài khoản mới.
         if (sentAuthorization != currentAuthorization) {
-            return request.newBuilder()
-                .header(
-                    "Authorization",
-                    currentAuthorization
-                )
-                .build()
+
+            return null
         }
 
         // Thực hiện refresh bằng HTTP client riêng.
@@ -269,6 +277,10 @@ class RefreshTokenAuthenticator(
         }
     }
 
+    /**
+     * Cập nhật phiên trong một transaction DataStore.
+     * Không ghi đè phiên đã đăng xuất hoặc đã thay đổi.
+     */
     private fun saveIfUnchanged(
         oldAccessToken: String,
         oldRefreshToken: String,
@@ -276,44 +288,44 @@ class RefreshTokenAuthenticator(
     ): Boolean {
 
         return try {
+
             runBlocking(Dispatchers.IO) {
 
-                val latest = sessionReader()
-
-                if (
-                    latest.accessToken != oldAccessToken ||
-                    latest.refreshToken != oldRefreshToken
-                ) {
-                    false
-                } else {
-                    sessionWriter(newTokens)
-                    true
-                }
+                sessionWriter(
+                    oldAccessToken,
+                    oldRefreshToken,
+                    newTokens
+                )
             }
+
         } catch (_: Exception) {
+
             false
         }
     }
 
+    /**
+     * Chỉ thu hồi phiên tương ứng với request refresh.
+     * Không xóa nhầm phiên đăng nhập mới.
+     */
     private fun clearIfUnchanged(
         oldAccessToken: String,
         oldRefreshToken: String
     ) {
 
         try {
+
             runBlocking(Dispatchers.IO) {
 
-                val latest = sessionReader()
-
-                if (
-                    latest.accessToken == oldAccessToken &&
-                    latest.refreshToken == oldRefreshToken
-                ) {
-                    sessionClearer()
-                }
+                sessionClearer(
+                    oldAccessToken,
+                    oldRefreshToken
+                )
             }
+
         } catch (_: Exception) {
-            // Giữ nguyên session nếu thao tác DataStore lỗi.
+
+            // Không xóa phiên khác khi thao tác DataStore lỗi.
         }
     }
 }

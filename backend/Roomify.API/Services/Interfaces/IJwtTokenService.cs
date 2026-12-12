@@ -6,5 +6,6 @@ public interface IJwtTokenService
 {
     (string Token, DateTime ExpiresAt) GenerateAccessToken(
         User user,
-        string roleCode);
+        string roleCode,
+        Guid sessionId);
 }

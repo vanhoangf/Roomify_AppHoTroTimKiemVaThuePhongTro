@@ -73,12 +73,21 @@ object RetrofitClient {
                         tokenManager.getSession()
                     },
 
-                    sessionWriter = { response ->
-                        tokenManager.updateTokens(response)
+                    sessionWriter = { oldAccessToken, oldRefreshToken, response ->
+
+                        tokenManager.updateSessionIfUnchanged(
+                            expectedAccessToken = oldAccessToken,
+                            expectedRefreshToken = oldRefreshToken,
+                            response = response
+                        )
                     },
 
-                    sessionClearer = {
-                        tokenManager.clearSession()
+                    sessionClearer = { oldAccessToken, oldRefreshToken ->
+
+                        tokenManager.clearSessionIfUnchanged(
+                            expectedAccessToken = oldAccessToken,
+                            expectedRefreshToken = oldRefreshToken
+                        )
                     },
 
                     refreshClient = refreshHttpClient
