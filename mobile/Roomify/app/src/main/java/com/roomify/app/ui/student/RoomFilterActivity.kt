@@ -1,6 +1,11 @@
 package com.roomify.app.ui.student
 
+import android.Manifest
 import android.content.Intent
+import android.location.Location
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.view.isVisible
+import com.roomify.app.ui.common.location.LocationHelper
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
@@ -41,6 +46,10 @@ class RoomFilterActivity : AppCompatActivity() {
         const val EXTRA_MAX_AREA = "filter_max_area"
 
         const val EXTRA_AMENITY_IDS = "filter_amenity_ids"
+        const val EXTRA_LATITUDE = "filter_latitude"
+        const val EXTRA_LONGITUDE = "filter_longitude"
+        const val EXTRA_RADIUS_KM = "filter_radius_km"
+        private val RADII = listOf(1.0, 2.0, 3.0, 5.0, 10.0, 20.0)
     }
 
     private lateinit var binding: ActivityRoomFilterBinding
@@ -63,6 +72,22 @@ class RoomFilterActivity : AppCompatActivity() {
     private var selectedPropertyTypeId: Int? = null
     private val selectedAmenityIds = mutableSetOf<Int>()
 
+    // Tọa độ chỉ tồn tại trong bộ lọc hiện tại.
+    private var selectedLatitude: Double? = null
+    private var selectedLongitude: Double? = null
+    private var selectedRadiusKm = 5.0
+    private var locating = false
+
+    private val locationPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) {
+        if (LocationHelper.hasPermission(this)) {
+            locateCurrentPosition()
+        } else {
+            TitaniumFeedbackHelper.warning(this, "Vui lòng cấp quyền vị trí để tìm phòng quanh bạn.")
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.Theme_Roomify_Student)
         super.onCreate(savedInstanceState)
@@ -75,11 +100,103 @@ class RoomFilterActivity : AppCompatActivity() {
         setupRepository()
 
         readInitialFilters()
+        restoreLocationFilter(savedInstanceState)
+        setupLocationFilter()
 
         setupInitialState()
         setupListeners()
 
         loadInitialCatalogs()
+    }
+
+    // Lấy vị trí khi người dùng chủ động chọn tìm quanh mình.
+    private fun setupLocationFilter() {
+        binding.actLocationRadius.setAdapter(ArrayAdapter(
+            this,
+            android.R.layout.simple_dropdown_item_1line,
+            RADII.map { "${it.toInt()} km" }
+        ))
+        binding.actLocationRadius.setOnItemClickListener { _, _, position, _ ->
+            selectedRadiusKm = RADII[position]
+        }
+        binding.btnUseCurrentLocation.setOnClickListener {
+            if (LocationHelper.hasPermission(this)) {
+                locateCurrentPosition()
+            } else {
+                locationPermissionLauncher.launch(arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                ))
+            }
+        }
+        binding.btnClearCurrentLocation.setOnClickListener {
+            clearLocationFilter()
+        }
+        updateLocationFilterUi()
+    }
+
+    private fun locateCurrentPosition() {
+        if (locating) return
+        locating = true
+        updateLocationFilterUi()
+        lifecycleScope.launch {
+            try {
+                val location: Location? = LocationHelper.getCurrentLocation(this@RoomFilterActivity)
+                if (location == null) {
+                    TitaniumFeedbackHelper.warning(
+                        this@RoomFilterActivity,
+                        "Không lấy được vị trí. Hãy bật vị trí thiết bị và thử lại."
+                    )
+                } else {
+                    selectedLatitude = location.latitude
+                    selectedLongitude = location.longitude
+                }
+            } finally {
+                locating = false
+                updateLocationFilterUi()
+            }
+        }
+    }
+
+    private fun clearLocationFilter() {
+        selectedLatitude = null
+        selectedLongitude = null
+        selectedRadiusKm = 5.0
+        updateLocationFilterUi()
+    }
+
+    private fun updateLocationFilterUi() {
+        val enabled = selectedLatitude != null && selectedLongitude != null
+        binding.btnUseCurrentLocation.isEnabled = !locating
+        binding.btnUseCurrentLocation.text = if (locating) "Đang lấy vị trí..."
+            else if (enabled) "Cập nhật vị trí" else "Tìm quanh vị trí của tôi"
+        binding.btnClearCurrentLocation.isVisible = enabled
+        binding.btnClearCurrentLocation.isEnabled = !locating
+        binding.btnApplyFilter.isEnabled = !locating
+        binding.btnResetFilter.isEnabled = !locating
+        binding.tilLocationRadius.isVisible = enabled
+        binding.actLocationRadius.setText("${selectedRadiusKm.toInt()} km", false)
+        binding.tvLocationStatus.text = if (enabled)
+            "Đã chọn vị trí hiện tại. Khoảng cách tính theo đường chim bay."
+        else "Chọn vị trí hiện tại để tìm phòng gần bạn."
+    }
+
+    private fun restoreLocationFilter(state: Bundle?) {
+        val source = state ?: intent.extras ?: return
+        if (!LocationHelper.hasPermission(this)) return
+        if (source.containsKey(EXTRA_LATITUDE) && source.containsKey(EXTRA_LONGITUDE)) {
+            selectedLatitude = source.getDouble(EXTRA_LATITUDE)
+            selectedLongitude = source.getDouble(EXTRA_LONGITUDE)
+            selectedRadiusKm = source.getDouble(EXTRA_RADIUS_KM, 5.0)
+                .takeIf { it in RADII } ?: 5.0
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        selectedLatitude?.let { outState.putDouble(EXTRA_LATITUDE, it) }
+        selectedLongitude?.let { outState.putDouble(EXTRA_LONGITUDE, it) }
+        outState.putDouble(EXTRA_RADIUS_KM, selectedRadiusKm)
     }
 
     // 03. VÙNG HIỂN THỊ AN TOÀN
@@ -506,6 +623,7 @@ class RoomFilterActivity : AppCompatActivity() {
     // 13. ĐẶT LẠI
 
     private fun resetFilters() {
+        clearLocationFilter()
         selectedProvinceId = null
         selectedWardId = null
         selectedPropertyTypeId = null
@@ -575,6 +693,14 @@ class RoomFilterActivity : AppCompatActivity() {
         )
 
         val result = Intent()
+
+        val latitude = selectedLatitude
+        val longitude = selectedLongitude
+        if (latitude != null && longitude != null && LocationHelper.hasPermission(this)) {
+            result.putExtra(EXTRA_LATITUDE, latitude)
+            result.putExtra(EXTRA_LONGITUDE, longitude)
+            result.putExtra(EXTRA_RADIUS_KM, selectedRadiusKm)
+        }
 
         selectedProvinceId?.let {
             result.putExtra(

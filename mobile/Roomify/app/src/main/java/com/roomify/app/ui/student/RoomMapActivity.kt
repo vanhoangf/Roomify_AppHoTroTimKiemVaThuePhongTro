@@ -10,14 +10,13 @@ import androidx.lifecycle.lifecycleScope
 import com.roomify.app.R
 import com.roomify.app.data.remote.api.RoomApi
 import com.roomify.app.data.remote.common.ApiResult
-import com.roomify.app.data.remote.dto.rooms.RoomDetailResponse
+import com.roomify.app.data.remote.dto.rooms.RoomCardResponse
+import com.google.gson.Gson
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.RoomRepository
 import com.roomify.app.databinding.ActivityRoomMapBinding
 import java.text.NumberFormat
 import java.util.Locale
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.launch
 import org.maplibre.android.MapLibre
 import org.maplibre.android.annotations.MarkerOptions
@@ -27,6 +26,10 @@ import org.maplibre.android.maps.MapLibreMap
 
 class RoomMapActivity : AppCompatActivity() {
     companion object {
+        const val EXTRA_ROOMS = "map_rooms"
+        const val EXTRA_LATITUDE = "map_latitude"
+        const val EXTRA_LONGITUDE = "map_longitude"
+        const val EXTRA_RADIUS = "map_radius"
         private const val MAP_STYLE = "https://demotiles.maplibre.org/style.json"
     }
 
@@ -34,6 +37,15 @@ class RoomMapActivity : AppCompatActivity() {
     private lateinit var repository: RoomRepository
     private var maplibreMap: MapLibreMap? = null
     private var isLoading = false
+    private val searchCenter: LatLng?
+        get() {
+            val lat = intent.getDoubleExtra(EXTRA_LATITUDE, Double.NaN)
+            val lon = intent.getDoubleExtra(EXTRA_LONGITUDE, Double.NaN)
+            return if (lat in -90.0..90.0 && lon in -180.0..180.0) LatLng(lat, lon) else null
+        }
+    private val radiusKm: Double
+        get() = intent.getDoubleExtra(EXTRA_RADIUS, 5.0)
+
 
     /*
      * Marker của MapLibre không có tag như Google Marker,
@@ -180,6 +192,15 @@ class RoomMapActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             try {
+                // Dùng đúng danh sách đã tải ở màn hình tìm kiếm.
+                val snapshot = intent.getStringExtra(EXTRA_ROOMS)
+                if (snapshot != null) {
+                    val rooms = Gson().fromJson(snapshot, Array<RoomCardResponse>::class.java)
+                        ?.toList().orEmpty()
+                    showRooms(map, rooms)
+                    return@launch
+                }
+                // Mở từ trang chủ: giữ danh sách phòng mới nhất.
                 when (
                     val result = repository.getNewestRooms(
                         page = 1,
@@ -191,31 +212,7 @@ class RoomMapActivity : AppCompatActivity() {
                         ?.items
                             .orEmpty()
 
-                        /*
-                         * RoomCard chưa có latitude/longitude.
-                         * Lấy detail song song để lấy tọa độ.
-                         */
-                        val details = cards.map { roomCard ->
-                            async {
-                                when (
-                                    val detailResult = repository
-                                        .getRoomDetail(roomCard.roomId)
-                                ) {
-                                    is ApiResult.Success ->
-                                        detailResult.data
-
-                                    else ->
-                                        null
-                                }
-                            }
-
-                        }.awaitAll()
-                            .filterNotNull()
-
-                        showRooms(
-                            map,
-                            details
-                        )
+                        showRooms(map, cards)
                     }
 
                     is ApiResult.Error -> {
@@ -226,6 +223,10 @@ class RoomMapActivity : AppCompatActivity() {
                         Unit
                 }
 
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                showError("Không thể tải dữ liệu bản đồ. Vui lòng thử lại.")
             } finally {
                 isLoading = false
 
@@ -239,18 +240,26 @@ class RoomMapActivity : AppCompatActivity() {
     @Suppress("DEPRECATION")
     private fun showRooms(
         map: MapLibreMap,
-        rooms: List<RoomDetailResponse>
+        rooms: List<RoomCardResponse>
     ) {
         map.clear()
 
         markerRoomIds.clear()
 
+        // Tâm GPS chỉ là điểm tìm kiếm, không phải vị trí theo dõi trực tiếp.
+        searchCenter?.let { center ->
+            map.addMarker(MarkerOptions().position(center)
+                .title("Vị trí của tôi")
+                .snippet("Tâm tìm kiếm · ${radiusKm.toInt()} km"))
+        }
         val validRooms = rooms.filter {
-            it.latitude != null &&
-                it.longitude != null
+            it.latitude != null && it.longitude != null &&
+                it.latitude.toDouble() in -90.0..90.0 &&
+                it.longitude.toDouble() in -180.0..180.0
         }
 
-        binding.tvRoomCount.text = "${validRooms.size} phòng trên bản đồ"
+        binding.tvRoomCount.text = "${validRooms.size}/${rooms.size} phòng trên bản đồ" +
+            if (searchCenter != null) " · ${radiusKm.toInt()} km" else ""
 
         if (validRooms.isEmpty()) {
             showEmptyMap(map)
@@ -286,6 +295,9 @@ class RoomMapActivity : AppCompatActivity() {
                                 append(room.wardName)
                             }
 
+                            room.distanceKm?.let {
+                                append(" • ${NumberFormat.getNumberInstance(Locale.forLanguageTag("vi-VN")).format(it)} km")
+                            }
                             append("\nChạm để xem phòng")
                         }
                     )
@@ -296,17 +308,14 @@ class RoomMapActivity : AppCompatActivity() {
             ] = room.roomId
         }
 
-        moveCameraToRooms(
-            map,
-            validRooms
-        )
+        if (searchCenter != null) moveCameraToCenter(map) else moveCameraToRooms(map, validRooms)
     }
 
     // 07. ĐIỀU KHIỂN CAMERA
 
     private fun moveCameraToRooms(
         map: MapLibreMap,
-        rooms: List<RoomDetailResponse>
+        rooms: List<RoomCardResponse>
     ) {
         if (rooms.isEmpty()) {
             return
@@ -338,6 +347,14 @@ class RoomMapActivity : AppCompatActivity() {
         )
     }
 
+    private fun moveCameraToCenter(map: MapLibreMap) {
+        val center = searchCenter ?: return
+        // Zoom gần đúng theo bán kính, đủ dùng cho bản đồ tìm phòng.
+        val zoom = (13.0 - kotlin.math.log2(radiusKm.coerceIn(1.0, 50.0) / 5.0))
+            .coerceIn(9.0, 16.0)
+        map.animateCamera(CameraUpdateFactory.newLatLngZoom(center, zoom), 700)
+    }
+
     // 08. TRẠNG THÁI TRỐNG
 
     private fun showEmptyMap(map: MapLibreMap) {
@@ -346,7 +363,9 @@ class RoomMapActivity : AppCompatActivity() {
          * Đây chỉ là camera fallback,
          * không phải vị trí hiện tại của người dùng.
          */
-        map.animateCamera(
+        if (searchCenter != null) {
+            moveCameraToCenter(map)
+        } else map.animateCamera(
             CameraUpdateFactory
                 .newLatLngZoom(
                     LatLng(
@@ -361,7 +380,7 @@ class RoomMapActivity : AppCompatActivity() {
 
         binding.btnRetry.isVisible = false
 
-        binding.tvState.text = "Hiện chưa có phòng nào có tọa độ bản đồ."
+        binding.tvState.text = "Không có phòng phù hợp có tọa độ bản đồ."
     }
 
     // 09. XỬ LÝ LỖI

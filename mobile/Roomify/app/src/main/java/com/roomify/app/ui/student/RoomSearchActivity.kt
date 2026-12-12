@@ -1,6 +1,9 @@
 package com.roomify.app.ui.student
 
 import android.content.Intent
+import com.google.gson.Gson
+import com.roomify.app.data.remote.dto.rooms.RoomCardResponse
+import com.roomify.app.ui.common.location.LocationHelper
 import android.content.res.Configuration
 import android.os.Bundle
 import android.view.inputmethod.EditorInfo
@@ -45,6 +48,7 @@ class RoomSearchActivity : AppCompatActivity() {
         )
     }
 
+    private var mapRooms: List<RoomCardResponse> = emptyList()
     private var searchJob: Job? = null
     private var searchVersion = 0
     private var roomSort = StudentRoomSort.NEWEST
@@ -64,6 +68,12 @@ class RoomSearchActivity : AppCompatActivity() {
     private var filterMinArea: BigDecimal? = null
     private var filterMaxArea: BigDecimal? = null
     private var filterAmenityIds: List<Int> = emptyList()
+    private var filterLatitude: Double? = null
+    private var filterLongitude: Double? = null
+    private var filterRadiusKm = 5.0
+
+    private val hasGpsFilter: Boolean
+        get() = filterLatitude != null && filterLongitude != null
 
     // 02. KẾT QUẢ BỘ LỌC
 
@@ -83,6 +93,7 @@ class RoomSearchActivity : AppCompatActivity() {
 
         readFilterResult(data)
 
+        updateSortButton()
         updateFilterButton()
 
         scheduleSearch(immediate = true)
@@ -107,10 +118,10 @@ class RoomSearchActivity : AppCompatActivity() {
         roomSort = StudentRoomSort.fromKey(savedInstanceState?.getString("room_sort"))
         sortUniversityId = savedInstanceState?.getLong("sort_university_id")?.takeIf { it > 0 }
         sortUniversityName = savedInstanceState?.getString("sort_university_name")
-        if (roomSort == StudentRoomSort.DISTANCE && sortUniversityId == null) {
+        restoreSearchFilters(savedInstanceState)
+        if (roomSort == StudentRoomSort.DISTANCE && sortUniversityId == null && !hasGpsFilter) {
             roomSort = StudentRoomSort.NEWEST
         }
-        restoreSearchFilters(savedInstanceState)
         updateSortButton()
 
         val initialKeyword = savedInstanceState?.getString("search_keyword")
@@ -203,6 +214,18 @@ class RoomSearchActivity : AppCompatActivity() {
     // 06. XỬ LÝ SỰ KIỆN
 
     private fun setupListeners() {
+        binding.btnSearchMap.setOnClickListener {
+            hideKeyboard()
+            startActivity(Intent(this, RoomMapActivity::class.java).apply {
+                putExtra(RoomMapActivity.EXTRA_ROOMS, Gson().toJson(mapRooms))
+                if (hasGpsFilter && LocationHelper.hasPermission(this@RoomSearchActivity)) {
+                    putExtra(RoomMapActivity.EXTRA_LATITUDE, filterLatitude!!)
+                    putExtra(RoomMapActivity.EXTRA_LONGITUDE, filterLongitude!!)
+                    putExtra(RoomMapActivity.EXTRA_RADIUS, filterRadiusKm)
+                }
+            })
+        }
+
         binding.edtKeyword
             .doAfterTextChanged {
                 scheduleSearch(immediate = false)
@@ -265,6 +288,12 @@ class RoomSearchActivity : AppCompatActivity() {
                 roomSort = sort
                 sortUniversityId = university?.universityId
                 sortUniversityName = university?.universityName
+                // Chọn trường đại học thì bỏ tâm GPS để không gửi hai tâm tìm kiếm.
+                if (sort == StudentRoomSort.DISTANCE && university != null) {
+                    filterLatitude = null
+                    filterLongitude = null
+                }
+                updateFilterButton()
                 updateSortButton()
                 scheduleSearch(immediate = true)
             }
@@ -275,11 +304,12 @@ class RoomSearchActivity : AppCompatActivity() {
         val label = getString(roomSort.label)
         binding.btnSort.text = getString(R.string.student_sort_button, label)
         binding.btnSort.contentDescription = binding.btnSort.text
-        binding.tvSortLocation.isVisible = roomSort == StudentRoomSort.DISTANCE
-        binding.tvSortLocation.text = getString(
-            R.string.student_sort_location_summary,
-            sortUniversityName.orEmpty()
-        )
+        binding.tvSortLocation.isVisible = hasGpsFilter || roomSort == StudentRoomSort.DISTANCE
+        binding.tvSortLocation.text = if (hasGpsFilter) {
+            "Quanh vị trí của tôi · ${filterRadiusKm.toInt()} km"
+        } else {
+            getString(R.string.student_sort_location_summary, sortUniversityName.orEmpty())
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -296,6 +326,9 @@ class RoomSearchActivity : AppCompatActivity() {
         outState.putString("sort_filter_min_area", filterMinArea?.toPlainString())
         outState.putString("sort_filter_max_area", filterMaxArea?.toPlainString())
         outState.putIntArray("sort_filter_amenities", filterAmenityIds.toIntArray())
+        filterLatitude?.let { outState.putDouble(RoomFilterActivity.EXTRA_LATITUDE, it) }
+        filterLongitude?.let { outState.putDouble(RoomFilterActivity.EXTRA_LONGITUDE, it) }
+        outState.putDouble(RoomFilterActivity.EXTRA_RADIUS_KM, filterRadiusKm)
     }
 
     private fun restoreSearchFilters(state: Bundle?) {
@@ -308,6 +341,13 @@ class RoomSearchActivity : AppCompatActivity() {
         filterMinArea = state.getString("sort_filter_min_area")?.toBigDecimalOrNull()
         filterMaxArea = state.getString("sort_filter_max_area")?.toBigDecimalOrNull()
         filterAmenityIds = state.getIntArray("sort_filter_amenities")?.toList().orEmpty()
+        if (LocationHelper.hasPermission(this) &&
+            state.containsKey(RoomFilterActivity.EXTRA_LATITUDE) &&
+            state.containsKey(RoomFilterActivity.EXTRA_LONGITUDE)) {
+            filterLatitude = state.getDouble(RoomFilterActivity.EXTRA_LATITUDE)
+            filterLongitude = state.getDouble(RoomFilterActivity.EXTRA_LONGITUDE)
+            filterRadiusKm = state.getDouble(RoomFilterActivity.EXTRA_RADIUS_KM, 5.0)
+        }
     }
 
     override fun onDestroy() {
@@ -387,12 +427,36 @@ class RoomSearchActivity : AppCompatActivity() {
                 .toIntArray()
         )
 
+        filterLatitude?.let { intent.putExtra(RoomFilterActivity.EXTRA_LATITUDE, it) }
+        filterLongitude?.let { intent.putExtra(RoomFilterActivity.EXTRA_LONGITUDE, it) }
+        intent.putExtra(RoomFilterActivity.EXTRA_RADIUS_KM, filterRadiusKm)
+
         filterLauncher.launch(intent)
     }
 
     // 08. ĐỌC KẾT QUẢ BỘ LỌC
 
     private fun readFilterResult(data: Intent) {
+        val hadGps = hasGpsFilter
+        filterLatitude = data.getDoubleExtra(RoomFilterActivity.EXTRA_LATITUDE, Double.NaN)
+            .takeIf { it.isFinite() && it in -90.0..90.0 }
+        filterLongitude = data.getDoubleExtra(RoomFilterActivity.EXTRA_LONGITUDE, Double.NaN)
+            .takeIf { it.isFinite() && it in -180.0..180.0 }
+        if (!hasGpsFilter || !LocationHelper.hasPermission(this)) {
+            filterLatitude = null
+            filterLongitude = null
+        }
+        filterRadiusKm = data.getDoubleExtra(RoomFilterActivity.EXTRA_RADIUS_KM, 5.0)
+            .takeIf { it in listOf(1.0, 2.0, 3.0, 5.0, 10.0, 20.0) } ?: 5.0
+
+        if (hasGpsFilter && !hadGps) {
+            roomSort = StudentRoomSort.DISTANCE
+            sortUniversityId = null
+            sortUniversityName = null
+        } else if (!hasGpsFilter && roomSort == StudentRoomSort.DISTANCE && sortUniversityId == null) {
+            roomSort = StudentRoomSort.NEWEST
+        }
+
         filterProvinceId = data.getIntExtraOrNull(
             RoomFilterActivity
                 .EXTRA_PROVINCE_ID
@@ -476,6 +540,8 @@ class RoomSearchActivity : AppCompatActivity() {
         if (filterAmenityIds.isNotEmpty())
         count++
 
+        if (hasGpsFilter) count++
+
         return count
     }
 
@@ -506,6 +572,8 @@ class RoomSearchActivity : AppCompatActivity() {
     // 12. TÌM KIẾM
 
     private fun scheduleSearch(immediate: Boolean = false) {
+        binding.btnSearchMap.isEnabled = false
+        mapRooms = emptyList()
         searchJob?.cancel()
 
         val version = ++searchVersion
@@ -562,8 +630,13 @@ class RoomSearchActivity : AppCompatActivity() {
 
                 pageSize = 20,
                 sortBy = roomSort.key,
-                universityId = sortUniversityId.takeIf { roomSort == StudentRoomSort.DISTANCE },
-                radiusKm = StudentRoomSort.DISTANCE_RADIUS_KM.takeIf { roomSort == StudentRoomSort.DISTANCE }
+                universityId = sortUniversityId.takeIf {
+                    !hasGpsFilter && roomSort == StudentRoomSort.DISTANCE
+                },
+                radiusKm = if (hasGpsFilter) filterRadiusKm else
+                    StudentRoomSort.DISTANCE_RADIUS_KM.takeIf { roomSort == StudentRoomSort.DISTANCE },
+                latitude = filterLatitude.takeIf { hasGpsFilter },
+                longitude = filterLongitude.takeIf { hasGpsFilter }
             )
 
             if (
@@ -578,6 +651,9 @@ class RoomSearchActivity : AppCompatActivity() {
                     val rooms = result.data
                     ?.items
                         .orEmpty()
+
+                    mapRooms = rooms
+                    binding.btnSearchMap.isEnabled = true
 
                     val totalCount = result.data
                     ?.totalCount
@@ -608,6 +684,9 @@ class RoomSearchActivity : AppCompatActivity() {
                             .isVisible = false
 
                         binding.tvStateMessage.text = when {
+                            hasGpsFilter ->
+                                "Không tìm thấy phòng phù hợp trong bán kính ${filterRadiusKm.toInt()} km."
+
                             activeFilterCount() >
                             0 ->
                                 "Không tìm thấy phòng phù hợp với bộ lọc."

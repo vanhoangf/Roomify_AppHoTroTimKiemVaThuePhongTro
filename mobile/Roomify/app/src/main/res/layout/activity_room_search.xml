@@ -54,6 +54,16 @@
                     style="@style/Widget.Roomify.Student.Header.Label"
                     android:text="ROOM SCANNER / 02" />
             </LinearLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSearchMap"
+                style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:layout_marginStart="8dp"
+                android:text="Bản đồ"
+                android:textAllCaps="false"
+                android:enabled="false" />
         </LinearLayout>
         <ImageView
             android:layout_width="match_parent"

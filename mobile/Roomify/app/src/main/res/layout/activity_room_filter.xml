@@ -110,6 +110,57 @@
                     android:fontFamily="@font/student_be_vietnam_regular"
                     android:minHeight="52dp" />
             </com.google.android.material.textfield.TextInputLayout>
+            <!-- TÌM PHÒNG QUANH VỊ TRÍ HIỆN TẠI -->
+            <TextView
+                style="@style/TextAppearance.Student.Section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Tìm phòng gần tôi" />
+            <TextView
+                android:id="@+id/tvLocationStatus"
+                style="@style/TextAppearance.Student.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Chọn vị trí hiện tại để tìm phòng gần bạn." />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnUseCurrentLocation"
+                style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:minHeight="52dp"
+                android:text="Tìm quanh vị trí của tôi"
+                android:textAllCaps="false" />
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilLocationRadius"
+                style="@style/Widget.Roomify.Student.Scanner.Dropdown"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Bán kính tìm kiếm"
+                android:visibility="gone">
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/actLocationRadius"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    android:textColor="@color/student_text_primary"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/student_be_vietnam_regular"
+                    android:minHeight="52dp" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnClearCurrentLocation"
+                style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:minHeight="48dp"
+                android:text="Bỏ vị trí hiện tại"
+                android:textAllCaps="false"
+                android:visibility="gone" />
             <!-- GIÁ THUÊ -->
             <TextView
                 style="@style/TextAppearance.Student.Section"

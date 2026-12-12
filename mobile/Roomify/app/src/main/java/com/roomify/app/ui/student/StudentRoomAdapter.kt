@@ -60,9 +60,13 @@ class StudentRoomAdapter(
                 }
                     .joinToString(", ")
 
-            binding.tvRoomAddress.text = address.ifBlank {
-                "Địa chỉ đang cập nhật"
-            }
+            val distance = room.distanceKm?.takeIf { it.isFinite() && it >= 0 }
+            val addressText = address.ifBlank { "Địa chỉ đang cập nhật" }
+            binding.tvRoomAddress.text = if (distance != null) {
+                val formatted = NumberFormat.getNumberInstance(Locale.forLanguageTag("vi-VN"))
+                    .apply { maximumFractionDigits = 2 }.format(distance)
+                "$formatted km · $addressText"
+            } else addressText
 
             // TRẠNG THÁI
 

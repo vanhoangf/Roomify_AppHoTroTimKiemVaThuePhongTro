@@ -59,7 +59,15 @@ interface RoomApi {
         universityId: Long? = null,
 
         @Query("RadiusKm")
-        radiusKm: Double? = null
+        radiusKm: Double? = null,
+
+        @Query("Latitude")
+        latitude: Double? = null,
+
+        @Query("Longitude")
+        longitude: Double? = null
+
+
 
     ): Response<PagedResponse<RoomCardResponse>>
 
