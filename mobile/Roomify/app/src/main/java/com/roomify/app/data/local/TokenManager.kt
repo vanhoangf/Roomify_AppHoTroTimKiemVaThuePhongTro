@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 import java.io.IOException
+import androidx.datastore.preferences.core.booleanPreferencesKey
 
 // ============================================================
 // DATASTORE SINGLETON
@@ -41,6 +42,13 @@ class TokenManager(context: Context) {
 
     private object Keys {
 
+        // Trạng thái bắt buộc đổi mật khẩu.
+        val MUST_CHANGE_PASSWORD =
+            booleanPreferencesKey("must_change_password")
+
+        // Thời điểm hết hạn mật khẩu tạm thời.
+        val TEMPORARY_PASSWORD_EXPIRES_AT =
+            stringPreferencesKey("temporary_password_expires_at")
         val ACCESS_TOKEN =
             stringPreferencesKey("access_token")
 
@@ -119,7 +127,13 @@ class TokenManager(context: Context) {
                         preferences[Keys.ROLE],
 
                     status =
-                        preferences[Keys.STATUS]
+                        preferences[Keys.STATUS],
+
+                    mustChangePassword =
+                        preferences[Keys.MUST_CHANGE_PASSWORD] ?: false,
+
+                    temporaryPasswordExpiresAt =
+                        preferences[Keys.TEMPORARY_PASSWORD_EXPIRES_AT]
                 )
             }
 
@@ -166,6 +180,26 @@ class TokenManager(context: Context) {
 
             preferences[Keys.STATUS] =
                 response.user.status
+
+            // Lưu trạng thái bắt buộc đổi mật khẩu.
+            preferences[Keys.MUST_CHANGE_PASSWORD] =
+                response.user.mustChangePassword
+
+// Lưu hoặc xóa thời hạn mật khẩu tạm thời.
+            val temporaryPasswordExpiresAt =
+                response.user.temporaryPasswordExpiresAt
+
+            if (temporaryPasswordExpiresAt.isNullOrBlank()) {
+
+                preferences.remove(
+                    Keys.TEMPORARY_PASSWORD_EXPIRES_AT
+                )
+
+            } else {
+
+                preferences[Keys.TEMPORARY_PASSWORD_EXPIRES_AT] =
+                    temporaryPasswordExpiresAt
+            }
         }
     }
 

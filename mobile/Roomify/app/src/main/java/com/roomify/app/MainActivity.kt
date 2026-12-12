@@ -55,6 +55,10 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+    // ============================================================
+// XÁC MINH PHIÊN VÀ ĐIỀU HƯỚNG TÀI KHOẢN
+// ============================================================
+
     private suspend fun verifySessionAndRoute() {
 
         val result = authRepository.getMe()
@@ -63,8 +67,50 @@ class MainActivity : AppCompatActivity() {
 
             is ApiResult.Success -> {
 
-                val role = result.data?.role
+                val user = result.data
 
+                // Không điều hướng nếu Backend trả dữ liệu không đầy đủ.
+                if (user == null ||
+                    user.mustChangePassword == null
+                ) {
+
+                    binding.tvStatus.text =
+                        "Không thể xác minh trạng thái bảo mật tài khoản."
+
+                    return
+                }
+
+                val role = user.role
+
+                val isSupportedRole =
+                    role.equals("STUDENT", ignoreCase = true) ||
+                            role.equals("LANDLORD", ignoreCase = true)
+
+                // ADMIN chỉ sử dụng hệ thống Web.
+                if (!isSupportedRole) {
+
+                    tokenManager.clearSession()
+
+                    renderSession(
+                        tokenManager.getSession()
+                    )
+
+                    binding.tvStatus.text =
+                        "Tài khoản này không hỗ trợ đăng nhập " +
+                                "trên ứng dụng Android."
+
+                    return
+                }
+
+                // Ưu tiên xử lý mật khẩu tạm trước khi mở Home.
+                if (user.mustChangePassword == true) {
+
+                    RoleRouter.openForcedPasswordChange(this)
+
+                    return
+                }
+
+                // Điều hướng bình thường theo vai trò.
                 if (RoleRouter.openHome(this, role)) {
 
                     Log.d(
@@ -74,8 +120,6 @@ class MainActivity : AppCompatActivity() {
 
                 } else {
 
-                    // ADMIN thuộc hệ thống Web.
-                    // Role không được hỗ trợ thì không mở Home.
                     tokenManager.clearSession()
 
                     renderSession(
@@ -83,16 +127,24 @@ class MainActivity : AppCompatActivity() {
                     )
 
                     binding.tvStatus.text =
-                        "Tài khoản này không hỗ trợ đăng nhập " +
-                                "trên ứng dụng Android. ADMIN sử dụng Web."
+                        "Không thể điều hướng tài khoản."
                 }
             }
 
             is ApiResult.Error -> {
 
-                if (result.exception.httpStatus == 401) {
+                val errorCode =
+                    result.exception.errorCode
 
-                    // JWT không thể xác thực hoặc refresh.
+                val httpStatus =
+                    result.exception.httpStatus
+
+                if (
+                    httpStatus == 401 ||
+                    errorCode == "TEMPORARY_PASSWORD_EXPIRED"
+                ) {
+
+                    // Xóa phiên đã hết hạn hoặc bị thu hồi.
                     tokenManager.clearSession()
 
                     renderSession(
@@ -100,12 +152,23 @@ class MainActivity : AppCompatActivity() {
                     )
 
                     binding.tvStatus.text =
-                        "Phiên đăng nhập không còn hợp lệ. " +
-                                "Vui lòng đăng nhập lại."
+                        if (
+                            errorCode ==
+                            "TEMPORARY_PASSWORD_EXPIRED"
+                        ) {
+
+                            "Mật khẩu tạm thời đã hết hạn. " +
+                                    "Vui lòng liên hệ quản trị viên."
+
+                        } else {
+
+                            "Phiên đăng nhập không còn hợp lệ. " +
+                                    "Vui lòng đăng nhập lại."
+                        }
 
                 } else {
 
-                    // Lỗi mạng hoặc backend: giữ session.
+                    // Không mở Home nếu chưa xác minh được phiên.
                     binding.tvStatus.text =
                         "Không thể xác minh phiên đăng nhập: " +
                                 result.exception.message

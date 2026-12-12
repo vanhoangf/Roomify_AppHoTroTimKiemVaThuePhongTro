@@ -752,6 +752,24 @@ public partial class RoomifyDbContext : DbContext
             entity.Property(e => e.SecurityVersion)
                 .HasDefaultValue(1)
                 .IsConcurrencyToken();
+            // ======================================================
+            // ADMIN PASSWORD RECOVERY
+            // ======================================================
+
+            entity.Property(e => e.MustChangePassword)
+                .HasDefaultValue(false);
+
+            entity.Property(e => e.TemporaryPasswordExpiresAt)
+                .HasColumnType("datetime2(7)");
+
+            entity.Property(e => e.PasswordResetAt)
+                .HasColumnType("datetime2(7)");
+
+            entity.HasOne(d => d.PasswordResetByUser)
+                .WithMany(p => p.InversePasswordResetByUser)
+                .HasForeignKey(d => d.PasswordResetByUserId)
+                .OnDelete(DeleteBehavior.NoAction)
+                .HasConstraintName("FK_Users_PasswordResetByUser");
             entity.HasKey(e => e.UserId).HasName("PK__Users__1788CCAC93D85EF0");
 
             entity.HasIndex(e => e.CreatedAt, "IX_Users_CreatedAt").IsDescending();

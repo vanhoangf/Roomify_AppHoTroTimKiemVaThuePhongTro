@@ -2,70 +2,119 @@ package com.roomify.app.ui.auth
 
 import android.graphics.Color
 import android.os.Bundle
-import android.util.Patterns
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.widget.doAfterTextChanged
+import androidx.core.view.isVisible
 import com.roomify.app.R
 import com.roomify.app.databinding.ActivityForgotPasswordBinding
 
-/** Màn hình yêu cầu khôi phục mật khẩu, chờ kết nối Backend. */
+/**
+ * Hướng dẫn người dùng khôi phục mật khẩu
+ * thông qua quản trị viên Roomify.
+ */
 class ForgotPasswordActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityForgotPasswordBinding
 
     companion object {
+
         const val EXTRA_EMAIL = "forgot_email"
     }
 
-    // 01. Khởi tạo giao diện
+    // ==================================================
+    // 01. KHỞI TẠO GIAO DIỆN
+    // ==================================================
+
     override fun onCreate(savedInstanceState: Bundle?) {
+
         setTheme(R.style.Theme_Roomify_Student)
+
         super.onCreate(savedInstanceState)
-        // Giữ biểu tượng hệ thống màu sáng trên nền Titanium Core,
-        // kể cả khi thiết bị đang sử dụng chế độ sáng.
+
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+            statusBarStyle =
+                SystemBarStyle.dark(Color.TRANSPARENT),
+
+            navigationBarStyle =
+                SystemBarStyle.dark(Color.TRANSPARENT)
         )
 
-        binding = ActivityForgotPasswordBinding.inflate(layoutInflater)
+        binding =
+            ActivityForgotPasswordBinding.inflate(layoutInflater)
+
         setContentView(binding.root)
 
         setupInsets()
-        binding.edtEmail.setText(intent.getStringExtra(EXTRA_EMAIL).orEmpty())
-        binding.edtEmail.doAfterTextChanged {
-            binding.tilEmail.error = null
-            binding.tvStatus.text = ""
-        }
-        binding.btnBack.setOnClickListener { finish() }
-        binding.btnSend.setOnClickListener { validateEmail() }
+        setupRecoveryInformation()
+        setupListeners()
     }
 
-    // 02. Xử lý vùng hệ thống và bàn phím
+    // ==================================================
+    // 02. THÔNG TIN KHÔI PHỤC TÀI KHOẢN
+    // ==================================================
+
+    private fun setupRecoveryInformation() {
+
+        // Nhận email từ màn hình đăng nhập.
+        val email = intent
+            .getStringExtra(EXTRA_EMAIL)
+            ?.trim()
+            .orEmpty()
+
+        // Chỉ hiển thị email khi người dùng đã nhập.
+        binding.tvRecoveryEmail.isVisible =
+            email.isNotBlank()
+
+        if (email.isNotBlank()) {
+
+            binding.tvRecoveryEmail.text =
+                "Email tài khoản: $email"
+        }
+    }
+
+    // ==================================================
+    // 03. XỬ LÝ SỰ KIỆN
+    // ==================================================
+
+    private fun setupListeners() {
+
+        binding.btnBack.setOnClickListener {
+
+            finish()
+        }
+    }
+
+    // ==================================================
+    // 04. XỬ LÝ VÙNG HIỂN THỊ HỆ THỐNG
+    // ==================================================
+
     private fun setupInsets() {
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
-            view.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
+
+        ViewCompat.setOnApplyWindowInsetsListener(
+            binding.root
+        ) { view, insets ->
+
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars()
+            )
+
+            val ime = insets.getInsets(
+                WindowInsetsCompat.Type.ime()
+            )
+
+            view.setPadding(
+                bars.left,
+                bars.top,
+                bars.right,
+                maxOf(bars.bottom, ime.bottom)
+            )
+
             insets
         }
+
         ViewCompat.requestApplyInsets(binding.root)
-    }
-
-    // 03. Kiểm tra email; không giả lập gửi thư thành công.
-    private fun validateEmail() {
-        val email = binding.edtEmail.text?.toString()?.trim().orEmpty()
-        if (email.length > 255 || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            binding.tilEmail.error = "Vui lòng nhập email hợp lệ."
-            binding.edtEmail.requestFocus()
-            return
-        }
-
-        binding.tvStatus.text = "Khôi phục mật khẩu đang được phát triển. Chưa có email nào được gửi."
-        // TODO: Kết nối API yêu cầu khôi phục mật khẩu khi Backend hỗ trợ.
     }
 }

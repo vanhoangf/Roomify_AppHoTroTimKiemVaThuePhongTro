@@ -444,6 +444,20 @@ public class AuthService : IAuthService
                 "Tài khoản hiện không hoạt động.");
         }
 
+        // Không gia hạn phiên đăng nhập nếu mật khẩu
+        // tạm thời đã hết hiệu lực.
+        if (user.MustChangePassword &&
+            (
+                !user.TemporaryPasswordExpiresAt.HasValue ||
+                user.TemporaryPasswordExpiresAt.Value <= DateTime.UtcNow
+            ))
+        {
+            throw new ForbiddenException(
+                "TEMPORARY_PASSWORD_EXPIRED",
+                "Mật khẩu tạm thời đã hết hạn. " +
+                "Vui lòng liên hệ quản trị viên.");
+        }
+
         if (user.Role is null)
         {
             throw new InvalidOperationException(
@@ -463,6 +477,23 @@ public class AuthService : IAuthService
 
         var now =
             DateTime.UtcNow;
+
+        // Kiểm tra thời hạn mật khẩu tạm thời.
+        if (user.MustChangePassword &&
+            (
+                !user.TemporaryPasswordExpiresAt.HasValue ||
+                user.TemporaryPasswordExpiresAt.Value <= now
+            ))
+        {
+            throw new ForbiddenException(
+                "TEMPORARY_PASSWORD_EXPIRED",
+                "Mật khẩu tạm thời đã hết hạn. " +
+                "Vui lòng liên hệ quản trị viên để được cấp lại.");
+        }
+
+        // Cập nhật LastLoginAt
+
+
 
         // Cập nhật LastLoginAt
         user.LastLoginAt =
@@ -516,6 +547,12 @@ public class AuthService : IAuthService
             User =
                 new AuthUserResponse
                 {
+                    MustChangePassword =
+                        user.MustChangePassword,
+
+                    TemporaryPasswordExpiresAt =
+                        user.TemporaryPasswordExpiresAt,
+
                     UserId =
                         user.UserId,
 
@@ -592,6 +629,20 @@ public class AuthService : IAuthService
                 "Tài khoản hiện không hoạt động.");
         }
 
+        // Kiểm tra thời hạn mật khẩu tạm thời
+        // trước khi cho phép đổi mật khẩu.
+        if (user.MustChangePassword &&
+            (
+                !user.TemporaryPasswordExpiresAt.HasValue ||
+                user.TemporaryPasswordExpiresAt.Value <= DateTime.UtcNow
+            ))
+        {
+            throw new ForbiddenException(
+                "TEMPORARY_PASSWORD_EXPIRED",
+                "Mật khẩu tạm thời đã hết hạn. " +
+                "Vui lòng liên hệ quản trị viên.");
+        }
+
         // Xác minh mật khẩu hiện tại.
         var passwordResult =
             _passwordHasher.VerifyHashedPassword(
@@ -627,6 +678,12 @@ public class AuthService : IAuthService
             _passwordHasher.HashPassword(
                 user,
                 request.NewPassword);
+
+        // Hoàn tất quá trình khôi phục mật khẩu.
+        user.MustChangePassword = false;
+
+        // Xóa thời hạn mật khẩu tạm thời.
+        user.TemporaryPasswordExpiresAt = null;
 
         // Tăng phiên bản bảo mật để vô hiệu hóa Access Token cũ.
         user.SecurityVersion = checked(user.SecurityVersion + 1);
@@ -835,6 +892,12 @@ public class AuthService : IAuthService
                 User =
                     new AuthUserResponse
                     {
+                        MustChangePassword =
+                            user.MustChangePassword,
+
+                        TemporaryPasswordExpiresAt =
+                            user.TemporaryPasswordExpiresAt,
+
                         UserId =
                             user.UserId,
 

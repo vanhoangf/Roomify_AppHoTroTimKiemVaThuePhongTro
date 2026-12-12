@@ -141,4 +141,31 @@ public class AdminUsersController : ControllerBase
 
         return Ok(result);
     }
+
+    // ============================================================
+    // RESET PASSWORD
+    // POST /api/admin/users/{userId}/reset-password
+    // ============================================================
+
+    [HttpPost("users/{userId:long}/reset-password")]
+    [ResponseCache(
+        NoStore = true,
+        Location = ResponseCacheLocation.None)]
+    public async Task<ActionResult<AdminResetPasswordResponse>> ResetPassword(
+        long userId,
+        [FromBody] AdminResetPasswordRequest request,
+        CancellationToken cancellationToken)
+    {
+        var adminUserId =
+            User.GetRequiredUserId();
+
+        var result =
+            await _adminUserService.ResetPasswordAsync(
+                adminUserId,
+                userId,
+                request,
+                cancellationToken);
+
+        return Ok(result);
+    }
 }

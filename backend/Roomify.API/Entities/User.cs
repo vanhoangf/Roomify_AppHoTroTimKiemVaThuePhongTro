@@ -25,6 +25,14 @@ public partial class User
 
     public int SecurityVersion { get; set; } = 1;
 
+    public bool MustChangePassword { get; set; }
+
+    public DateTime? TemporaryPasswordExpiresAt { get; set; }
+
+    public DateTime? PasswordResetAt { get; set; }
+
+    public long? PasswordResetByUserId { get; set; }
+
     public string? LockedReason { get; set; }
 
     public DateTime? LockedAt { get; set; }
@@ -45,6 +53,10 @@ public partial class User
 
     public virtual User? LockedByUser { get; set; }
 
+    public virtual User? PasswordResetByUser { get; set; }
+
+    public virtual ICollection<User> InversePasswordResetByUser { get; set; }
+        = new List<User>();
     public virtual ICollection<Message> Messages { get; set; } = new List<Message>();
 
     public virtual ICollection<Notification> Notifications { get; set; } = new List<Notification>();

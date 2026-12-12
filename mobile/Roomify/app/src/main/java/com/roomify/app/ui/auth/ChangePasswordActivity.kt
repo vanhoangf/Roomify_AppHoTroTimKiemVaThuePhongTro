@@ -26,8 +26,17 @@ import com.roomify.app.MainActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.Lifecycle
 import com.roomify.app.ui.common.feedback.TitaniumDialogHelper
+import androidx.core.view.isVisible
+
 
 class ChangePasswordActivity : AppCompatActivity() {
+    companion object {
+
+        const val EXTRA_FORCE_CHANGE_PASSWORD =
+            "force_change_password"
+    }
+
+    private var isForcedMode = false
 
     private lateinit var binding: ActivityChangePasswordBinding
 
@@ -37,14 +46,25 @@ class ChangePasswordActivity : AppCompatActivity() {
     private var isLoading = false
     private var passwordChanged = false
     override fun onCreate(savedInstanceState: Bundle?) {
+
         setTheme(R.style.Theme_Roomify_Student)
+
         super.onCreate(savedInstanceState)
 
-        binding = ActivityChangePasswordBinding.inflate(layoutInflater)
+        binding =
+            ActivityChangePasswordBinding.inflate(layoutInflater)
+
         setContentView(binding.root)
+
+        // Xác định chế độ đổi mật khẩu.
+        isForcedMode = intent.getBooleanExtra(
+            EXTRA_FORCE_CHANGE_PASSWORD,
+            false
+        )
 
         applyWindowInsets()
         setupRepository()
+        setupPasswordMode()
         setupListeners()
         setupPasswordStrength()
         setupBackNavigation()
@@ -57,14 +77,18 @@ class ChangePasswordActivity : AppCompatActivity() {
     private fun setupListeners() {
 
         binding.btnBack.setOnClickListener {
-            if (!isLoading) {
+
+            if (!isLoading &&
+                !passwordChanged &&
+                !isForcedMode
+            ) {
                 finish()
             }
         }
 
         binding.btnChangePassword.setOnClickListener {
 
-            if (isLoading) {
+            if (isLoading || passwordChanged) {
                 return@setOnClickListener
             }
 
@@ -73,6 +97,13 @@ class ChangePasswordActivity : AppCompatActivity() {
             }
 
             changePassword()
+        }
+
+        binding.btnForcedLogout.setOnClickListener {
+
+            if (!isLoading && !passwordChanged) {
+                confirmForcedLogout()
+            }
         }
     }
 
@@ -365,17 +396,15 @@ class ChangePasswordActivity : AppCompatActivity() {
 
         isLoading = loading
 
-        val canEdit = !loading && !passwordChanged
+        val canEdit =
+            !loading && !passwordChanged
 
         binding.btnChangePassword.isEnabled = canEdit
-
         binding.edtCurrentPassword.isEnabled = canEdit
-
         binding.edtNewPassword.isEnabled = canEdit
-
         binding.edtConfirmPassword.isEnabled = canEdit
-
         binding.btnBack.isEnabled = canEdit
+        binding.btnForcedLogout.isEnabled = canEdit
 
         binding.btnChangePassword.text = when {
 
@@ -384,6 +413,9 @@ class ChangePasswordActivity : AppCompatActivity() {
 
             loading ->
                 "ĐANG XỬ LÝ..."
+
+            isForcedMode ->
+                "THIẾT LẬP MẬT KHẨU MỚI"
 
             else ->
                 "XÁC NHẬN ĐỔI MẬT KHẨU"
@@ -530,20 +562,123 @@ class ChangePasswordActivity : AppCompatActivity() {
 
                         isLoading -> Unit
 
-                        passwordChanged && sessionCleared -> {
-
+                        passwordChanged && sessionCleared ->
                             navigateToLogin()
-                        }
 
-                        passwordChanged -> {
-
+                        passwordChanged ->
                             showSessionClearErrorDialog()
-                        }
 
-                        else -> finish()
+                        isForcedMode ->
+                            confirmForcedLogout()
+
+                        else ->
+                            finish()
                     }
                 }
             }
         )
+    }
+    // ==================================================
+// THIẾT LẬP CHẾ ĐỘ ĐỔI MẬT KHẨU
+// ==================================================
+
+    private fun setupPasswordMode() {
+
+        binding.forcedPasswordNotice.isVisible =
+            isForcedMode
+
+        binding.btnForcedLogout.isVisible =
+            isForcedMode
+
+        binding.btnBack.isVisible =
+            !isForcedMode
+
+        if (isForcedMode) {
+
+            binding.tvScreenTitle.text =
+                "THIẾT LẬP MẬT KHẨU"
+
+            binding.tvScreenSubtitle.text =
+                "MANDATORY SECURITY UPDATE"
+
+            binding.tilCurrentPassword.hint =
+                "Mật khẩu tạm thời"
+
+            binding.btnChangePassword.text =
+                "THIẾT LẬP MẬT KHẨU MỚI"
+        }
+    }
+
+    // ==================================================
+// ĐĂNG XUẤT TRONG CHẾ ĐỘ BẮT BUỘC
+// ==================================================
+
+    private fun confirmForcedLogout() {
+
+        TitaniumDialogHelper.confirm(
+            activity = this,
+            title = "Đăng xuất",
+            message = "Bạn chưa hoàn tất việc thiết lập mật khẩu mới. " +
+                    "Bạn có muốn đăng xuất không?",
+            confirmLabel = "Đăng xuất",
+            cancelLabel = "Tiếp tục",
+            type = TitaniumFeedbackHelper.Type.WARNING,
+            onConfirm = {
+
+                performForcedLogout()
+            }
+        )
+    }
+
+    private fun performForcedLogout() {
+
+        if (isLoading || passwordChanged) {
+            return
+        }
+
+        setLoading(true)
+
+        lifecycleScope.launch {
+
+            try {
+
+                // Thu hồi phiên trên Backend và xóa phiên cục bộ.
+                repository.logout()
+
+                val session =
+                    TokenManager(applicationContext).getSession()
+
+                val stillHasTokens =
+                    !session.accessToken.isNullOrBlank() ||
+                            !session.refreshToken.isNullOrBlank()
+
+                if (stillHasTokens) {
+
+                    TitaniumFeedbackHelper.error(
+                        this@ChangePasswordActivity,
+                        "Không thể xóa phiên đăng nhập. Vui lòng thử lại."
+                    )
+
+                    return@launch
+                }
+
+                navigateToLogin()
+
+            } catch (e: CancellationException) {
+
+                throw e
+
+            } catch (e: Exception) {
+
+                TitaniumFeedbackHelper.error(
+                    this@ChangePasswordActivity,
+                    "Không thể hoàn tất đăng xuất."
+                )
+
+            } finally {
+
+                setLoading(false)
+            }
+        }
     }
 }

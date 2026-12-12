@@ -59,4 +59,12 @@ public class AdminUserResponse
     public DateTime CreatedAt { get; set; }
 
     public DateTime UpdatedAt { get; set; }
+
+    public bool MustChangePassword { get; set; }
+
+    public DateTime? TemporaryPasswordExpiresAt { get; set; }
+
+    public DateTime? PasswordResetAt { get; set; }
+
+    public long? PasswordResetByUserId { get; set; }
 }

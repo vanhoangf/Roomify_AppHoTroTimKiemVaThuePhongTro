@@ -4,6 +4,8 @@ using Roomify.API.DTOs.Admin.Users;
 using Roomify.API.Entities;
 using Roomify.API.Exceptions;
 using Roomify.API.Services.Interfaces;
+using Microsoft.AspNetCore.Identity;
+using Roomify.API.Helpers;
 
 namespace Roomify.API.Services.Implementations;
 
@@ -11,6 +13,9 @@ public class AdminUserService : IAdminUserService
 {
     private readonly RoomifyDbContext _db;
 
+    private readonly IPasswordHasher<User> _passwordHasher;
+
+    private const int TemporaryPasswordLifetimeMinutes = 30;
     private static readonly HashSet<string> ValidRoles =
         new(StringComparer.OrdinalIgnoreCase)
         {
@@ -26,9 +31,12 @@ public class AdminUserService : IAdminUserService
             "LOCKED"
         };
 
-    public AdminUserService(RoomifyDbContext db)
+    public AdminUserService(
+    RoomifyDbContext db,
+    IPasswordHasher<User> passwordHasher)
     {
         _db = db;
+        _passwordHasher = passwordHasher;
     }
 
     // ============================================================
@@ -373,6 +381,15 @@ public class AdminUserService : IAdminUserService
             Status = x.Status,
             EmailVerified = x.EmailVerified,
 
+            MustChangePassword = x.MustChangePassword,
+
+            TemporaryPasswordExpiresAt =
+                x.TemporaryPasswordExpiresAt,
+
+            PasswordResetAt = x.PasswordResetAt,
+
+            PasswordResetByUserId = x.PasswordResetByUserId,
+
             LockedReason = x.LockedReason,
             LockedAt = x.LockedAt,
             LockedByUserId = x.LockedByUserId,
@@ -458,6 +475,153 @@ public class AdminUserService : IAdminUserService
             CreatedAt = x.CreatedAt,
             UpdatedAt = x.UpdatedAt
         });
+    }
+
+    // ============================================================
+    // RESET PASSWORD
+    // ============================================================
+
+    public async Task<AdminResetPasswordResponse> ResetPasswordAsync(
+        long adminUserId,
+        long userId,
+        AdminResetPasswordRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        // 1. Kiểm tra xác nhận danh tính.
+        if (request.IdentityConfirmed != true)
+        {
+            throw new BadRequestException(
+                "IDENTITY_CONFIRMATION_REQUIRED",
+                "Vui lòng xác minh danh tính chủ tài khoản.");
+        }
+
+        // 2. Không cho phép Admin tự cấp lại mật khẩu.
+        if (adminUserId == userId)
+        {
+            throw new ConflictException(
+                "CANNOT_RESET_SELF",
+                "Quản trị viên không thể tự cấp lại mật khẩu.");
+        }
+
+        // 3. Mở Transaction trước khi đọc dữ liệu tài khoản.
+        await using var transaction =
+            await _db.Database.BeginTransactionAsync(
+                System.Data.IsolationLevel.Serializable,
+                cancellationToken);
+
+        // 4. Kiểm tra quyền thực tế của quản trị viên.
+        var admin = await _db.Users
+            .AsNoTracking()
+            .Include(x => x.Role)
+            .SingleOrDefaultAsync(
+                x => x.UserId == adminUserId,
+                cancellationToken);
+
+        if (admin is null ||
+            admin.Status != "ACTIVE" ||
+            admin.Role?.RoleCode != "ADMIN")
+        {
+            throw new ForbiddenException(
+                "ADMIN_PERMISSION_REQUIRED",
+                "Bạn không có quyền cấp lại mật khẩu.");
+        }
+
+        // 5. Tìm tài khoản cần cấp lại mật khẩu.
+        var user = await _db.Users
+            .Include(x => x.Role)
+            .SingleOrDefaultAsync(
+                x => x.UserId == userId,
+                cancellationToken);
+
+        if (user is null)
+        {
+            throw new NotFoundException(
+                "USER_NOT_FOUND",
+                "Không tìm thấy người dùng.");
+        }
+
+        // 6. Chỉ hỗ trợ tài khoản Student và Landlord.
+        if (user.Role?.RoleCode != "STUDENT" &&
+            user.Role?.RoleCode != "LANDLORD")
+        {
+            throw new ForbiddenException(
+                "RESET_ROLE_NOT_ALLOWED",
+                "Không thể cấp lại mật khẩu cho tài khoản này.");
+        }
+
+        // 7. Không tự động mở khóa tài khoản.
+        if (user.Status != "ACTIVE")
+        {
+            throw new ConflictException(
+                "USER_ACCOUNT_NOT_ACTIVE",
+                "Tài khoản hiện không hoạt động.");
+        }
+
+        // 8. Sinh mật khẩu tạm thời.
+        var temporaryPassword =
+            TemporaryPasswordGenerator.Generate();
+
+        var now = DateTime.UtcNow;
+
+        var expiresAt = now.AddMinutes(
+            TemporaryPasswordLifetimeMinutes);
+
+        // 9. Hash mật khẩu trước khi lưu Database.
+        user.PasswordHash =
+            _passwordHasher.HashPassword(
+                user,
+                temporaryPassword);
+
+        // 10. Thiết lập trạng thái bắt buộc đổi mật khẩu.
+        user.MustChangePassword = true;
+
+        user.TemporaryPasswordExpiresAt = expiresAt;
+
+        // 11. Ghi nhận thông tin cấp lại mật khẩu.
+        user.PasswordResetAt = now;
+        user.PasswordResetByUserId = adminUserId;
+        user.UpdatedAt = now;
+
+        // 12. Vô hiệu hóa Access Token cũ.
+        user.SecurityVersion =
+            checked(user.SecurityVersion + 1);
+
+        // 13. Thu hồi toàn bộ Refresh Token chưa bị thu hồi.
+        var refreshTokens = await _db.RefreshTokens
+            .Where(x =>
+                x.UserId == userId &&
+                x.RevokedAt == null)
+            .ToListAsync(cancellationToken);
+
+        foreach (var token in refreshTokens)
+        {
+            token.RevokedAt = now;
+        }
+
+        // 14. Lưu toàn bộ thay đổi trong cùng Transaction.
+        await _db.SaveChangesAsync(cancellationToken);
+
+        await transaction.CommitAsync(cancellationToken);
+
+        // 15. Trả mật khẩu tạm thời cho Admin.
+        return new AdminResetPasswordResponse
+        {
+            UserId = user.UserId,
+
+            Email = user.Email,
+
+            TemporaryPassword = temporaryPassword,
+
+            TemporaryPasswordExpiresAt = expiresAt,
+
+            MustChangePassword = true,
+
+            PasswordResetAt = now,
+
+            PasswordResetByUserId = adminUserId,
+
+            Message = "Cấp lại mật khẩu thành công."
+        };
     }
 
     // ============================================================

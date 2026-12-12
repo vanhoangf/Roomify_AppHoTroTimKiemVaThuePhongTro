@@ -270,7 +270,9 @@ builder.Services
                     .Select(x => new
                     {
                         x.Status,
-                        x.SecurityVersion
+                        x.SecurityVersion,
+                        x.MustChangePassword,
+                        x.TemporaryPasswordExpiresAt
                     })
                     .SingleOrDefaultAsync(
                         context.HttpContext.RequestAborted);
@@ -297,6 +299,27 @@ builder.Services
 
                     return;
                 }
+
+                // Không chấp nhận phiên sử dụng mật khẩu tạm đã hết hạn.
+                if (user.MustChangePassword &&
+                    (
+                        !user.TemporaryPasswordExpiresAt.HasValue ||
+                        user.TemporaryPasswordExpiresAt.Value <= DateTime.UtcNow
+                    ))
+                {
+                    context.Fail(
+                        "Mật khẩu tạm thời đã hết hạn.");
+
+                    return;
+                }
+
+                // Lưu trạng thái bảo mật để kiểm tra quyền truy cập API.
+                context.HttpContext.Items["MustChangePassword"] =
+                    user.MustChangePassword;
+
+                // Lưu thời hạn mật khẩu tạm để sử dụng trong request hiện tại.
+                context.HttpContext.Items["TemporaryPasswordExpiresAt"] =
+                    user.TemporaryPasswordExpiresAt;
             },
             OnChallenge = async context =>
             {
@@ -392,6 +415,76 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthentication();
+
+// ======================================================
+// FORCED PASSWORD CHANGE SECURITY GATE
+// ======================================================
+
+app.Use(async (context, next) =>
+{
+    var isAuthenticated =
+        context.User.Identity?.IsAuthenticated == true;
+
+    var mustChangePassword =
+        context.Items.TryGetValue(
+            "MustChangePassword",
+            out var value)
+        && value is true;
+
+    if (isAuthenticated && mustChangePassword)
+    {
+        var path = context.Request.Path.Value?
+            .TrimEnd('/');
+
+        // Chỉ cho phép các API phục vụ đổi mật khẩu
+        // và quản lý phiên đăng nhập.
+        var isAllowedEndpoint =
+            (
+                HttpMethods.IsPost(context.Request.Method)
+                &&
+                (
+                    string.Equals(
+                        path,
+                        "/api/auth/change-password",
+                        StringComparison.OrdinalIgnoreCase)
+                    ||
+                    string.Equals(
+                        path,
+                        "/api/auth/logout",
+                        StringComparison.OrdinalIgnoreCase)
+                )
+            )
+            ||
+            (
+                HttpMethods.IsGet(context.Request.Method)
+                &&
+                string.Equals(
+                    path,
+                    "/api/auth/me",
+                    StringComparison.OrdinalIgnoreCase)
+            );
+
+        // Chặn toàn bộ API khác cho đến khi đổi mật khẩu.
+        if (!isAllowedEndpoint)
+        {
+            context.Response.StatusCode =
+                StatusCodes.Status403Forbidden;
+
+            await context.Response.WriteAsJsonAsync(new
+            {
+                errorCode = "PASSWORD_CHANGE_REQUIRED",
+
+                message =
+                    "Bạn cần đổi mật khẩu tạm thời " +
+                    "trước khi tiếp tục sử dụng ứng dụng."
+            });
+
+            return;
+        }
+    }
+
+    await next(context);
+});
 
 app.UseAuthorization();
 
