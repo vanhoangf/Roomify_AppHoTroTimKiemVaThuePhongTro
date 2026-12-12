@@ -195,6 +195,15 @@
                         android:singleLine="true"
                         style="@style/Widget.Roomify.Student.InputText.Hud" />
                 </com.google.android.material.textfield.TextInputLayout>
+                <!-- Bảng kiểm tra điều kiện mật khẩu theo thời gian thực -->
+                <include
+                    android:id="@+id/passwordStrength"
+                    layout="@layout/item_password_strength"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="12dp"
+                    android:visibility="visible" />
                 <!-- Xác nhận mật khẩu -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilConfirmPassword"
@@ -215,12 +224,6 @@
                         android:singleLine="true"
                         style="@style/Widget.Roomify.Student.InputText.Hud" />
                 </com.google.android.material.textfield.TextInputLayout>
-                <TextView
-                    style="@style/TextAppearance.Student.Caption"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Mật khẩu phải có ít nhất 8 ký tự." />
                 <!-- Trạng thái đăng ký -->
                 <TextView
                     android:id="@+id/tvStatus"

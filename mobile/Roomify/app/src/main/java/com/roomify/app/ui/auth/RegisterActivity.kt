@@ -28,6 +28,10 @@ import com.roomify.app.data.repository.AuthRepository
 import com.roomify.app.databinding.ActivityRegisterBinding
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import androidx.core.widget.doAfterTextChanged
+import com.roomify.app.helpers.PasswordStrengthHelper
+import com.roomify.app.extensions.isStrongPassword
+import com.roomify.app.extensions.getPasswordErrors
 
 class RegisterActivity : AppCompatActivity() {
 
@@ -112,6 +116,10 @@ class RegisterActivity : AppCompatActivity() {
             )
         )
 
+
+        // Khởi tạo hệ thống kiểm tra mật khẩu.
+        setupPasswordStrength()
+
         binding.rgRole.setOnCheckedChangeListener { _, checkedId ->
 
             binding.tvRoleDescription.text =
@@ -147,6 +155,61 @@ class RegisterActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Thiết lập kiểm tra điều kiện mật khẩu theo thời gian thực.
+     */
+    /**
+     * Kiểm tra mật khẩu và mật khẩu xác nhận
+     * theo thời gian thực.
+     */
+    private fun setupPasswordStrength() {
+
+        PasswordStrengthHelper.update(
+            binding.passwordStrength,
+            binding.edtPassword.text?.toString()
+        )
+
+        // Theo dõi thay đổi của mật khẩu.
+        binding.edtPassword.doAfterTextChanged { editable ->
+
+            PasswordStrengthHelper.update(
+                binding.passwordStrength,
+                editable?.toString()
+            )
+
+            binding.tilPassword.error = null
+
+            validatePasswordConfirmation()
+        }
+
+        // Theo dõi thay đổi của mật khẩu xác nhận.
+        binding.edtConfirmPassword.doAfterTextChanged {
+
+            validatePasswordConfirmation()
+        }
+    }
+
+    /**
+     * Kiểm tra mật khẩu xác nhận ngay khi nhập.
+     */
+    private fun validatePasswordConfirmation() {
+
+        val password =
+            binding.edtPassword.text?.toString().orEmpty()
+
+        val confirm =
+            binding.edtConfirmPassword.text?.toString().orEmpty()
+
+        binding.tilConfirmPassword.error = when {
+
+            confirm.isEmpty() -> null
+
+            confirm != password ->
+                "Mật khẩu nhập lại không khớp."
+
+            else -> null
+        }
+    }
     private fun applyWindowInsets() {
 
         val root = binding.root
@@ -217,9 +280,12 @@ class RegisterActivity : AppCompatActivity() {
             return null
         }
 
-        if (password.length !in 8..100) {
+        // Kiểm tra mật khẩu theo chính sách bảo mật Roomify.
+        if (!password.isStrongPassword()) {
             binding.tilPassword.error =
-                "Mật khẩu phải có từ 8 đến 100 ký tự."
+                password.getPasswordErrors().firstOrNull()
+                    ?: "Mật khẩu chưa đạt yêu cầu bảo mật."
+
             binding.edtPassword.requestFocus()
             return null
         }

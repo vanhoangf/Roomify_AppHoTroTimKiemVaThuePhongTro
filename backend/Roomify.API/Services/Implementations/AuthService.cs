@@ -40,6 +40,15 @@ public class AuthService : IAuthService
         RegisterStudentRequest request,
         CancellationToken cancellationToken = default)
     {
+        // Kiểm tra mật khẩu theo chính sách bảo mật Roomify.
+        if (!PasswordValidator.IsValid(request.Password))
+        {
+            throw new BadRequestException(
+                "WEAK_PASSWORD",
+                string.Join(
+                    " ",
+                    PasswordValidator.GetValidationErrors(request.Password)));
+        }
         var email =
             request.Email.Trim().ToLowerInvariant();
 
