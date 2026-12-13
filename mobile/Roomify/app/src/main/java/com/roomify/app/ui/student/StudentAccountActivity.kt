@@ -107,34 +107,78 @@ class StudentAccountActivity : AppCompatActivity() {
             if (enabled) StudentHapticHelper.tap(button)
         }
 
+        // Hướng dẫn ngắn gọn đúng với vòng đời tìm và thuê phòng của Student.
         binding.btnStudentGuide.setOnClickListener {
             showSupport("Hướng dẫn sử dụng", """
-                1. Tìm phòng theo giá, khu vực hoặc vị trí trường học.
-                2. Mở chi tiết phòng để lưu, liên hệ hoặc đặt lịch xem.
-                3. Gửi yêu cầu thuê và theo dõi trong Tài khoản.
-                4. Kiểm tra hợp đồng và gửi minh chứng thanh toán.
+                1. TÌM PHÒNG: Tại Trang chủ hoặc Tìm kiếm, nhập từ khóa, chọn bộ lọc và cách sắp xếp. Bạn có thể xem vị trí phòng trên bản đồ.
+
+                2. XEM PHÒNG: Mở chi tiết để xem ảnh, giá thuê, tiện ích và đánh giá. Nhấn biểu tượng trái tim để lưu phòng yêu thích.
+
+                3. ĐẶT LỊCH: Chọn Đặt lịch xem phòng, gửi thời gian phù hợp và theo dõi phản hồi trong Tài khoản → Lịch xem phòng.
+
+                4. THUÊ PHÒNG: Gửi yêu cầu thuê từ trang chi tiết phòng. Theo dõi kết quả ở Tài khoản → Yêu cầu thuê phòng.
+
+                5. HỢP ĐỒNG: Khi chủ trọ tạo hợp đồng, mở Tài khoản → Hợp đồng của tôi để đọc thông tin và lưu bản PDF.
+
+                6. THANH TOÁN: Vào Tài khoản → Thanh toán. Với chuyển khoản, đính kèm ảnh minh chứng và chờ chủ trọ xác nhận.
             """.trimIndent())
         }
         binding.btnStudentFaq.setOnClickListener {
             showSupport("Câu hỏi thường gặp", """
-                Xác minh sinh viên: lưu trường, MSSV và gửi ảnh thẻ trong Chỉnh sửa hồ sơ.
+                1. Làm sao biết lịch xem phòng được chấp nhận?
+                Mở Lịch xem phòng hoặc Thông báo để xem trạng thái và lịch được chủ trọ xác nhận hay đề xuất lại.
 
-                Thanh toán: gửi ảnh chuyển khoản và chờ chủ trọ xác nhận.
+                2. Gửi yêu cầu thuê rồi có được thuê ngay không?
+                Chưa. Bạn cần chờ chủ trọ chấp nhận và tạo hợp đồng thuê phòng.
 
-                Phòng có dấu hiệu vi phạm: dùng icon báo cáo tại Chi tiết phòng.
+                3. Làm sao xác minh tài khoản sinh viên?
+                Vào Chỉnh sửa hồ sơ, cập nhật trường, mã sinh viên và tải ảnh thẻ sinh viên. Quản trị viên sẽ xem xét hồ sơ.
+
+                4. Gửi ảnh chuyển khoản có nghĩa là đã thanh toán chưa?
+                Chưa. Khoản thanh toán chỉ chuyển sang Đã thanh toán khi chủ trọ xác nhận.
+
+                5. Tôi có thể tìm lại hợp đồng ở đâu?
+                Vào Tài khoản → Hợp đồng của tôi để xem và xuất PDF.
+
+                6. Gặp tin đăng không đúng sự thật thì làm gì?
+                Mở chi tiết phòng, chọn Báo cáo và nêu rõ lý do để quản trị viên xem xét.
             """.trimIndent())
         }
         binding.btnStudentSupport.setOnClickListener {
             showSupport("Trợ giúp và hỗ trợ", """
-                Vấn đề về phòng hoặc thanh toán: liên hệ chủ trọ qua Tin nhắn.
+                KHÔNG TẢI ĐƯỢC DỮ LIỆU
+                Kiểm tra kết nối mạng, thử tải lại màn hình hoặc đăng nhập lại nếu phiên đã hết hạn.
 
-                Vấn đề về phòng vi phạm: dùng chức năng Báo cáo phòng.
+                CẦN HỎI VỀ PHÒNG, LỊCH HẸN HAY HỢP ĐỒNG
+                Sử dụng Tin nhắn trong Roomify để trao đổi trực tiếp với chủ trọ liên quan.
 
-                Lỗi ứng dụng hoặc tài khoản: liên hệ nhóm quản trị Roomify qua kênh hỗ trợ của dự án. Không gửi mật khẩu hoặc mã xác thực.
+                THANH TOÁN CHƯA ĐƯỢC XÁC NHẬN
+                Kiểm tra trạng thái và minh chứng ở mục Thanh toán, sau đó liên hệ chủ trọ qua Tin nhắn để đối chiếu.
+
+                NGHI NGỜ TIN ĐĂNG VI PHẠM
+                Chọn Báo cáo tại Chi tiết phòng và mô tả vấn đề. Không gửi thông tin cá nhân nhạy cảm trong nội dung báo cáo.
+
+                VẤN ĐỀ TÀI KHOẢN
+                Kiểm tra thông tin hồ sơ và dùng Đổi mật khẩu khi cần. Không chia sẻ mật khẩu hoặc mã xác thực cho bất kỳ ai.
             """.trimIndent())
         }
         binding.btnStudentAbout.setOnClickListener {
-            showSupport("Giới thiệu Roomify", "Roomify • Phiên bản ${BuildConfig.VERSION_NAME}\n\nỨng dụng hỗ trợ sinh viên tìm kiếm và thuê phòng trọ, quản lý lịch hẹn, hợp đồng và thanh toán.")
+            showSupport(
+                "Giới thiệu Roomify",
+                """
+                    ROOMIFY — PHIÊN BẢN ${BuildConfig.VERSION_NAME}
+
+                    Roomify là ứng dụng hỗ trợ sinh viên tìm kiếm và thuê phòng trọ, giúp kết nối sinh viên với chủ trọ trên cùng một nền tảng.
+
+                    CHỨC NĂNG CHÍNH
+                    • Tìm kiếm, lọc, xem bản đồ và lưu phòng yêu thích.
+                    • Đặt lịch xem phòng, gửi và theo dõi yêu cầu thuê.
+                    • Xem hợp đồng, lưu PDF và theo dõi thanh toán.
+                    • Trao đổi với chủ trọ, nhận thông báo và báo cáo tin đăng.
+
+                    Roomify hỗ trợ quản lý thông tin thuê phòng; việc xem phòng, thỏa thuận và xác nhận giao dịch vẫn cần được thực hiện với chủ trọ.
+                """.trimIndent()
+            )
         }
 
         binding.btnRetry.setOnClickListener {
