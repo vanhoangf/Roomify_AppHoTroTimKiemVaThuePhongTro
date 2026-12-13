@@ -1,4 +1,3 @@
-﻿
 using Microsoft.EntityFrameworkCore;
 
 using Roomify.API.Data;
@@ -120,24 +119,34 @@ public class RoomDiscoveryService : IRoomDiscoveryService
             }
         }
 
-        // ----------------------------------------------
-        // UNIVERSITY LOCATION
-        // ----------------------------------------------
+        // ==================================================
+        // SEARCH LOCATION
+        // Tìm quanh trường đại học hoặc vị trí hiện tại.
+        // ==================================================
 
-        double universityLatitude = 0;
-        double universityLongitude = 0;
+        double centerLatitude = 0;
+        double centerLongitude = 0;
         double longitudeFactor = 0;
 
         var filterByUniversity = request.UniversityId.HasValue;
+
+        var filterByGps =
+            request.Latitude.HasValue &&
+            request.Longitude.HasValue;
+
+        var filterByLocation =
+            filterByUniversity || filterByGps;
+
         var radiusKm = request.RadiusKm ?? 5.0;
 
+        // Tìm kiếm quanh trường đại học.
         if (filterByUniversity)
         {
             var university = await _dbContext.Universities
                 .AsNoTracking()
-                .Where(
-                    x => x.UniversityId == request.UniversityId!.Value
-                        && x.IsActive)
+                .Where(x =>
+                    x.UniversityId == request.UniversityId!.Value &&
+                    x.IsActive)
                 .Select(x => new
                 {
                     x.Latitude,
@@ -160,13 +169,24 @@ public class RoomDiscoveryService : IRoomDiscoveryService
                     "Trường đại học chưa có tọa độ.");
             }
 
-            universityLatitude = (double)university.Latitude.Value;
-            universityLongitude = (double)university.Longitude.Value;
+            centerLatitude = (double)university.Latitude.Value;
+            centerLongitude = (double)university.Longitude.Value;
+        }
 
+        // Tìm kiếm quanh vị trí hiện tại.
+        else if (filterByGps)
+        {
+            centerLatitude = request.Latitude!.Value;
+            centerLongitude = request.Longitude!.Value;
+        }
+
+        // Tính hệ số khoảng cách theo vĩ độ.
+        if (filterByLocation)
+        {
             longitudeFactor = 111.32 * Math.Max(
                 0.01,
                 Math.Abs(
-                    Math.Cos(universityLatitude * Math.PI / 180.0)));
+                    Math.Cos(centerLatitude * Math.PI / 180.0)));
         }
 
         // ----------------------------------------------
@@ -286,23 +306,23 @@ public class RoomDiscoveryService : IRoomDiscoveryService
         }
 
         // ----------------------------------------------
-        // UNIVERSITY DISTANCE FILTER
-        // Approximate straight-line distance, in km.
+        // LOCATION DISTANCE FILTER
+        // Khoảng cách đường chim bay gần đúng (km).
         // ----------------------------------------------
 
-        if (filterByUniversity)
+        if (filterByLocation)
         {
             var minLatitude =
-                (decimal)(universityLatitude - radiusKm / 111.32);
+                (decimal)(centerLatitude - radiusKm / 111.32);
 
             var maxLatitude =
-                (decimal)(universityLatitude + radiusKm / 111.32);
+                (decimal)(centerLatitude + radiusKm / 111.32);
 
             var minLongitude =
-                (decimal)(universityLongitude - radiusKm / longitudeFactor);
+                (decimal)(centerLongitude - radiusKm / longitudeFactor);
 
             var maxLongitude =
-                (decimal)(universityLongitude + radiusKm / longitudeFactor);
+                (decimal)(centerLongitude + radiusKm / longitudeFactor);
 
             var radiusSquared = radiusKm * radiusKm;
 
@@ -319,12 +339,12 @@ public class RoomDiscoveryService : IRoomDiscoveryService
                 (
                     Math.Pow(
                         ((double)x.Property.Latitude.Value
-                            - universityLatitude) * 111.32,
+                            - centerLatitude) * 111.32,
                         2.0)
                     +
                     Math.Pow(
                         ((double)x.Property.Longitude.Value
-                            - universityLongitude) * longitudeFactor,
+                            - centerLongitude) * longitudeFactor,
                         2.0)
                 ) <= radiusSquared);
         }
@@ -379,12 +399,12 @@ public class RoomDiscoveryService : IRoomDiscoveryService
                     .OrderBy(x =>
                         Math.Pow(
                             ((double)x.Property.Latitude!.Value
-                                - universityLatitude) * 111.32,
+                                - centerLatitude) * 111.32,
                             2.0)
                         +
                         Math.Pow(
                             ((double)x.Property.Longitude!.Value
-                                - universityLongitude) * longitudeFactor,
+                                - centerLongitude) * longitudeFactor,
                             2.0))
                     .ThenBy(x => x.RoomId);
                 break;
@@ -464,8 +484,8 @@ public class RoomDiscoveryService : IRoomDiscoveryService
             })
             .ToListAsync(cancellationToken);
 
-        // DistanceKm is calculated only for the current page.
-        if (filterByUniversity)
+        // Chỉ tính DistanceKm cho các phòng thuộc trang hiện tại.
+        if (filterByLocation)
         {
             foreach (var item in items)
             {
@@ -477,11 +497,11 @@ public class RoomDiscoveryService : IRoomDiscoveryService
 
                 var latitudeDifference =
                     ((double)item.Latitude.Value -
-                        universityLatitude) * 111.32;
+                        centerLatitude) * 111.32;
 
                 var longitudeDifference =
                     ((double)item.Longitude.Value -
-                        universityLongitude) * longitudeFactor;
+                        centerLongitude) * longitudeFactor;
 
                 item.DistanceKm = Math.Round(
                     Math.Sqrt(
@@ -800,12 +820,50 @@ public class RoomDiscoveryService : IRoomDiscoveryService
                 "Kiểu sắp xếp không hợp lệ.");
         }
 
-        if (!request.UniversityId.HasValue &&
+        // Kiểm tra tọa độ GPS: phải cung cấp đầy đủ hai giá trị.
+        var hasLatitude = request.Latitude.HasValue;
+        var hasLongitude = request.Longitude.HasValue;
+
+        if (hasLatitude != hasLongitude)
+        {
+            throw new BadRequestException(
+                "LOCATION_REQUIRED",
+                "Phải cung cấp đầy đủ vĩ độ và kinh độ.");
+        }
+
+        var hasGps = hasLatitude && hasLongitude;
+
+        if (hasGps)
+        {
+            var latitude = request.Latitude!.Value;
+            var longitude = request.Longitude!.Value;
+
+            if (!double.IsFinite(latitude) ||
+                !double.IsFinite(longitude) ||
+                latitude < -90 || latitude > 90 ||
+                longitude < -180 || longitude > 180)
+            {
+                throw new BadRequestException(
+                    "INVALID_LOCATION",
+                    "Tọa độ vị trí không hợp lệ.");
+            }
+        }
+
+        // Chỉ sử dụng một tâm tìm kiếm.
+        if (request.UniversityId.HasValue && hasGps)
+        {
+            throw new BadRequestException(
+                "LOCATION_CONFLICT",
+                "Chỉ được chọn trường đại học hoặc vị trí hiện tại.");
+        }
+
+        // Giữ mã lỗi cũ để tương thích với ứng dụng hiện tại.
+        if (!request.UniversityId.HasValue && !hasGps &&
             (request.RadiusKm.HasValue || sortBy == "distance"))
         {
             throw new BadRequestException(
                 "UNIVERSITY_REQUIRED",
-                "Phải chọn trường đại học khi lọc hoặc sắp xếp theo khoảng cách.");
+                "Vui lòng chọn trường đại học hoặc vị trí hiện tại.");
         }
     }
 }

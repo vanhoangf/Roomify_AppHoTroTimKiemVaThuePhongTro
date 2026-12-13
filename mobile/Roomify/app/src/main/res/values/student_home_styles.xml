@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ====================================== -->
+    <!-- ROOMIFY STUDENT HOME - TYPOGRAPHY V.03 -->
+    <!-- ====================================== -->
+
+    <style name="TextAppearance.Student.HomeGreeting" parent="">
+        <item name="android:fontFamily">@font/student_be_vietnam_medium</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/student_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.Student.HomeSection" parent="">
+        <item name="android:fontFamily">@font/student_chakra_semibold</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/student_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.Student.HomeRoomStatus" parent="">
+        <item name="android:fontFamily">@font/student_chakra_semibold</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/student_text_secondary</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="TextAppearance.Student.HomeRoomTitle" parent="">
+        <item name="android:fontFamily">@font/student_be_vietnam_semibold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/student_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.Student.HomeRoomAddress" parent="">
+        <item name="android:fontFamily">@font/student_be_vietnam_regular</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/student_text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.Student.HomeRoomPrice" parent="">
+        <item name="android:fontFamily">@font/student_jetbrains_bold</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/student_primary</item>
+    </style>
+
+    <style name="TextAppearance.Student.HomeRoomPriceUnit" parent="">
+        <item name="android:fontFamily">@font/student_be_vietnam_regular</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/student_text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.Student.HomeMetaChip" parent="">
+        <item name="android:fontFamily">@font/student_be_vietnam_medium</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/student_secondary</item>
+    </style>
+
+</resources>

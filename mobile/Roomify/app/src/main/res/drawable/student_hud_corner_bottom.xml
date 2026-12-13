@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="24dp"
+    android:viewportWidth="64"
+    android:viewportHeight="24">
+
+    <!-- Đường giáp kỹ thuật góc dưới bên phải -->
+
+    <path
+        android:fillColor="@color/student_transparent"
+        android:strokeColor="@color/student_primary"
+        android:strokeWidth="2"
+        android:strokeLineJoin="miter"
+        android:pathData="M63,1 L63,12 L52,23 L20,23" />
+
+
+    <!-- Các đoạn kim loại trang trí -->
+
+    <path
+        android:fillColor="@color/student_transparent"
+        android:strokeColor="@color/student_secondary"
+        android:strokeWidth="1"
+        android:pathData="M10,23 L16,23 M1,23 L6,23" />
+
+</vector>

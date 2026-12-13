@@ -1,84 +1,65 @@
 package com.roomify.app.ui.student
 
-import android.content.Intent
 import android.app.DatePickerDialog
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.annotation.RequiresApi
-
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-
+import com.roomify.app.R
 import com.roomify.app.data.remote.api.RentalRequestApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.dto.rentals.CreateRentalRequestRequest
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.RentalRequestRepository
 import com.roomify.app.databinding.ActivityRentalRequestBinding
-
-import kotlinx.coroutines.launch
-
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import kotlinx.coroutines.launch
 
-class RentalRequestActivity :
-    AppCompatActivity() {
+/**
+ * Gửi yêu cầu thuê phòng với ngày chuyển vào và thời hạn dự kiến.
+ */
+class RentalRequestActivity : AppCompatActivity() {
 
     companion object {
 
-        const val EXTRA_ROOM_ID =
-            "extra_room_id"
+        const val EXTRA_ROOM_ID = "extra_room_id"
 
-        const val EXTRA_ROOM_TITLE =
-            "extra_room_title"
+        const val EXTRA_ROOM_TITLE = "extra_room_title"
 
-        const val EXTRA_PROPERTY_NAME =
-            "extra_property_name"
+        const val EXTRA_PROPERTY_NAME = "extra_property_name"
 
         @RequiresApi(Build.VERSION_CODES.O)
         private val APP_ZONE =
-            ZoneId.of(
-                "Asia/Ho_Chi_Minh"
-            )
+            ZoneId.of("Asia/Ho_Chi_Minh")
     }
 
-    private lateinit var binding:
-            ActivityRentalRequestBinding
-
-    private lateinit var repository:
-            RentalRequestRepository
-
-    private var roomId =
-        -1L
+    private lateinit var binding: ActivityRentalRequestBinding
+    private lateinit var repository: RentalRequestRepository
+    private var roomId = -1L
 
     private var selectedMoveInDate:
-            LocalDate? =
-        null
+            LocalDate? = null
 
-    private var isSubmitting =
-        false
+    private var isSubmitting = false
 
     @RequiresApi(Build.VERSION_CODES.O)
-    override fun onCreate(
-        savedInstanceState: Bundle?
-    ) {
-        super.onCreate(
-            savedInstanceState
-        )
+    override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_Roomify_Student)
+        super.onCreate(savedInstanceState)
 
         binding =
             ActivityRentalRequestBinding
-                .inflate(
-                    layoutInflater
-                )
+                .inflate(layoutInflater)
 
-        setContentView(
-            binding.root
-        )
+        setContentView(binding.root)
 
         readIntent()
         setupInsets()
@@ -107,18 +88,14 @@ class RentalRequestActivity :
         }
 
         binding.tvRoomTitle.text =
-            intent.getStringExtra(
-                EXTRA_ROOM_TITLE
-            )
+            intent.getStringExtra(EXTRA_ROOM_TITLE)
                 ?.takeIf {
                     it.isNotBlank()
                 }
                 ?: "Phòng Roomify"
 
         binding.tvPropertyName.text =
-            intent.getStringExtra(
-                EXTRA_PROPERTY_NAME
-            )
+            intent.getStringExtra(EXTRA_PROPERTY_NAME)
                 ?.takeIf {
                     it.isNotBlank()
                 }
@@ -127,13 +104,10 @@ class RentalRequestActivity :
 
     private fun setupInsets() {
 
-        val root =
-            binding.rentalRequestRoot
+        val root = binding.rentalRequestRoot
 
         ViewCompat
-            .setOnApplyWindowInsetsListener(
-                root
-            ) { view, insets ->
+            .setOnApplyWindowInsetsListener(root) { view, insets ->
 
                 val bars =
                     insets.getInsets(
@@ -141,11 +115,13 @@ class RentalRequestActivity :
                             .Type.systemBars()
                     )
 
+                val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+
                 view.setPadding(
                     bars.left,
                     bars.top,
                     bars.right,
-                    bars.bottom
+                    maxOf(bars.bottom, ime.bottom)
                 )
 
                 insets
@@ -154,9 +130,7 @@ class RentalRequestActivity :
 
     private fun setupRepository() {
 
-        RetrofitClient.initialize(
-            applicationContext
-        )
+        RetrofitClient.initialize(applicationContext)
 
         val api =
             RetrofitClient.createService(
@@ -164,9 +138,7 @@ class RentalRequestActivity :
             )
 
         repository =
-            RentalRequestRepository(
-                api
-            )
+            RentalRequestRepository(api)
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -206,9 +178,7 @@ class RentalRequestActivity :
     private fun openDatePicker() {
 
         val today =
-            LocalDate.now(
-                APP_ZONE
-            )
+            LocalDate.now(APP_ZONE)
 
         val initial =
             selectedMoveInDate
@@ -236,9 +206,7 @@ class RentalRequestActivity :
                         selectedMoveInDate!!
                             .format(
                                 DateTimeFormatter
-                                    .ofPattern(
-                                        "dd/MM/yyyy"
-                                    )
+                                    .ofPattern("dd/MM/yyyy")
                             )
                 },
                 initial.year,
@@ -248,9 +216,7 @@ class RentalRequestActivity :
 
         dialog.datePicker.minDate =
             today
-                .atStartOfDay(
-                    APP_ZONE
-                )
+                .atStartOfDay(APP_ZONE)
                 .toInstant()
                 .toEpochMilli()
 
@@ -267,16 +233,14 @@ class RentalRequestActivity :
         binding.tilDuration.error =
             null
 
-        val moveInDate =
-            selectedMoveInDate
+        val moveInDate = selectedMoveInDate
 
         if (moveInDate == null) {
 
-            Toast.makeText(
-                this,
-                "Vui lòng chọn ngày dự kiến chuyển vào.",
-                Toast.LENGTH_SHORT
-            ).show()
+            TitaniumFeedbackHelper.warning(
+                activity = this,
+                message = "Vui lòng chọn ngày dự kiến chuyển vào."
+            )
 
             return
         }
@@ -340,9 +304,7 @@ class RentalRequestActivity :
                     note
             )
 
-        createRentalRequest(
-            request
-        )
+        createRentalRequest(request)
     }
 
     private fun createRentalRequest(
@@ -375,17 +337,11 @@ class RentalRequestActivity :
 
                     is ApiResult.Success -> {
 
-                        Toast.makeText(
-                            this@RentalRequestActivity,
-                            "Đã gửi yêu cầu thuê phòng.",
-                            Toast.LENGTH_LONG
-                        ).show()
-
                         startActivity(
                             Intent(
                                 this@RentalRequestActivity,
                                 MyRentalRequestsActivity::class.java
-                            )
+                            ).putExtra("roomify.student.feedback.submitted", true)
                         )
 
                         finish()
@@ -393,11 +349,10 @@ class RentalRequestActivity :
 
                     is ApiResult.Error -> {
 
-                        Toast.makeText(
-                            this@RentalRequestActivity,
-                            result.exception.message,
-                            Toast.LENGTH_LONG
-                        ).show()
+                        TitaniumFeedbackHelper.error(
+                            activity = this@RentalRequestActivity,
+                            message = result.exception.message
+                        )
                     }
 
                     ApiResult.Loading -> Unit

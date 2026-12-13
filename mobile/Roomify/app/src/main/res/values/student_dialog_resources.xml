@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="student_dialog_confirm">XÁC NHẬN</string>
+    <string name="student_dialog_cancel">QUAY LẠI</string>
+    <item name="student_dialog_active" type="id" />
+</resources>

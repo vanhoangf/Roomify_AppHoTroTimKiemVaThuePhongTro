@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Logo Angular Roof Mark nằm trong vùng an toàn của Adaptive Icon. -->
+    <group
+        android:translateX="24.71"
+        android:translateY="25.29"
+        android:scaleX="0.29"
+        android:scaleY="0.29">
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M16,147 L16,79 L66,27 L129,27 L186,84 L154,116 L137,99 L162,84 L121,51 L77,51 L40,89 L40,123 Z" />
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M16,79 L66,27 L129,27 L121,36 L70,36 L16,91 Z" />
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M16,147 L16,112 L40,89 L40,123 Z" />
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M129,27 L186,84 L154,116 L137,99 L162,84 L121,51 Z" />
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M129,27 L186,84 L178,84 L125,35 Z" />
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M20,171 L86,82 L109,82 L184,171 L153,171 L97,104 L49,171 Z" />
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M20,171 L86,82 L109,82 L102,91 L91,91 L29,171 Z" />
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M97,104 L109,82 L184,171 L174,171 Z" />
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M82,131 L94,131 Q96,131 96,133 L96,145 Q96,147 94,147 L82,147 Q80,147 80,145 L80,133 Q80,131 82,131 Z" />
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M103,131 L115,131 Q117,131 117,133 L117,145 Q117,147 115,147 L103,147 Q101,147 101,145 L101,133 Q101,131 103,131 Z" />
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M82,152 L94,152 Q96,152 96,154 L96,166 Q96,168 94,168 L82,168 Q80,168 80,166 L80,154 Q80,152 82,152 Z" />
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M103,152 L115,152 Q117,152 117,154 L117,166 Q117,168 115,168 L103,168 Q101,168 101,166 L101,154 Q101,152 103,152 Z" />
+
+    </group>
+
+</vector>

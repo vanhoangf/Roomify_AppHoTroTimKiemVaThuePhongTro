@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Nền Titanium Core trên Android 7 đến Android 11. -->
+    <item android:drawable="@color/student_background" />
+
+    <!-- Logo Roomify ở giữa màn hình. -->
+    <item
+        android:width="112dp"
+        android:height="112dp"
+        android:gravity="center"
+        android:drawable="@drawable/student_logo" />
+
+</layer-list>

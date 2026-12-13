@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/student_background"
+    android:theme="@style/Theme.Roomify.Student"
+    tools:ignore="HardcodedText">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/student_screen_padding">
+        <!-- TIÊU ĐỀ KIỂM THỬ -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="INDUSTRIAL SOLID"
+            android:textAppearance="@style/TextAppearance.Student.Title" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_4"
+            android:text="ROOMIFY / ICON SYSTEM"
+            android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+        <!-- 01. NAVIGATION ICON -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_24"
+            android:text="01 / NAVIGATION"
+            android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Roomify.Student.Card.Armor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_8">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:paddingVertical="@dimen/student_space_16">
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:padding="10dp"
+                    android:contentDescription="Trang chủ"
+                    android:src="@drawable/student_ic_home"
+                    app:tint="@color/student_primary" />
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:padding="10dp"
+                    android:contentDescription="Yêu thích"
+                    android:src="@drawable/student_ic_heart"
+                    app:tint="@color/student_secondary" />
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:padding="10dp"
+                    android:contentDescription="Tìm kiếm"
+                    android:src="@drawable/student_ic_search"
+                    app:tint="@color/student_primary" />
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:padding="10dp"
+                    android:contentDescription="Tin nhắn"
+                    android:src="@drawable/student_ic_message"
+                    app:tint="@color/student_secondary" />
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:padding="10dp"
+                    android:contentDescription="Tài khoản"
+                    android:src="@drawable/student_ic_account"
+                    app:tint="@color/student_secondary" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <!-- 02. ROOM EXPLORATION ICON -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_24"
+            android:text="02 / ROOM EXPLORATION"
+            android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="@dimen/student_space_8"
+            android:gravity="center"
+            android:background="@color/student_surface"
+            android:paddingVertical="@dimen/student_space_12">
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:contentDescription="Bản đồ"
+                android:src="@drawable/student_ic_map" />
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:contentDescription="Vị trí"
+                android:src="@drawable/student_ic_location" />
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:contentDescription="Diện tích"
+                android:src="@drawable/student_ic_area" />
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:contentDescription="Sức chứa"
+                android:src="@drawable/student_ic_users" />
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:contentDescription="Thư viện ảnh"
+                android:src="@drawable/student_ic_gallery" />
+        </LinearLayout>
+        <!-- 03. STUDENT SERVICES ICON -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_24"
+            android:text="03 / STUDENT SERVICES"
+            android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="@dimen/student_space_8"
+            android:gravity="center"
+            android:background="@color/student_surface"
+            android:paddingVertical="@dimen/student_space_12">
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:contentDescription="Lịch hẹn"
+                android:src="@drawable/student_ic_calendar" />
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:contentDescription="Yêu cầu thuê"
+                android:src="@drawable/student_ic_rental_request" />
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:contentDescription="Hợp đồng"
+                android:src="@drawable/student_ic_contract" />
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:contentDescription="Thanh toán"
+                android:src="@drawable/student_ic_wallet" />
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:contentDescription="Thông báo"
+                android:src="@drawable/student_ic_bell" />
+        </LinearLayout>
+        <!-- 04. SYSTEM STATUS ICON -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_24"
+            android:text="04 / SYSTEM STATUS"
+            android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="@dimen/student_space_8"
+            android:gravity="center"
+            android:background="@color/student_surface"
+            android:paddingVertical="@dimen/student_space_12">
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:contentDescription="Không có dữ liệu"
+                android:src="@drawable/student_ic_empty"
+                app:tint="@color/student_secondary" />
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:contentDescription="Mất kết nối"
+                android:src="@drawable/student_ic_offline"
+                app:tint="@color/student_error" />
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:contentDescription="Cảnh báo"
+                android:src="@drawable/student_ic_warning"
+                app:tint="@color/student_warning" />
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:contentDescription="Thành công"
+                android:src="@drawable/student_ic_success"
+                app:tint="@color/student_success" />
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:contentDescription="Lỗi"
+                android:src="@drawable/student_ic_error"
+                app:tint="@color/student_error" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

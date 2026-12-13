@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TextAppearance.Student"
+        parent="@android:style/TextAppearance.Material" />
+    <!-- ======================================== -->
+    <!-- ROOMIFY - TITANIUM CORE                  -->
+    <!-- Hệ thống Typography dành riêng Student  -->
+    <!-- ======================================== -->
+
+
+    <!-- 01. BRAND TYPOGRAPHY -->
+
+    <!-- Tên thương hiệu Roomify -->
+    <style name="TextAppearance.Student.Brand">
+        <item name="android:fontFamily">
+            @font/student_chakra_bold
+        </item>
+        <item name="android:textSize">
+            @dimen/student_text_brand
+        </item>
+        <item name="android:textColor">
+            @color/student_text_primary
+        </item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+
+    <!-- 02. DISPLAY TYPOGRAPHY -->
+
+    <!-- Tiêu đề lớn tại các khu vực nổi bật -->
+    <style name="TextAppearance.Student.Display">
+        <item name="android:fontFamily">
+            @font/student_chakra_bold
+        </item>
+        <item name="android:textSize">
+            @dimen/student_text_display
+        </item>
+        <item name="android:textColor">
+            @color/student_text_primary
+        </item>
+    </style>
+
+
+    <!-- 03. SCREEN TITLE -->
+
+    <!-- Tiêu đề chính của màn hình -->
+    <style name="TextAppearance.Student.Title">
+        <item name="android:fontFamily">
+            @font/student_chakra_bold
+        </item>
+        <item name="android:textSize">
+            @dimen/student_text_title
+        </item>
+        <item name="android:textColor">
+            @color/student_text_primary
+        </item>
+    </style>
+
+
+    <!-- 04. SECTION TITLE -->
+
+    <!-- Tiêu đề các phân mục -->
+    <style name="TextAppearance.Student.Section">
+        <item name="android:fontFamily">
+            @font/student_chakra_semibold
+        </item>
+        <item name="android:textSize">
+            @dimen/student_text_section
+        </item>
+        <item name="android:textColor">
+            @color/student_text_primary
+        </item>
+    </style>
+
+
+    <!-- 05. CARD TITLE -->
+
+    <!-- Tên phòng và tiêu đề card -->
+    <style name="TextAppearance.Student.CardTitle">
+        <item name="android:fontFamily">
+            @font/student_be_vietnam_semibold
+        </item>
+        <item name="android:textSize">
+            @dimen/student_text_card_title
+        </item>
+        <item name="android:textColor">
+            @color/student_text_primary
+        </item>
+    </style>
+
+
+    <!-- 06. BODY TYPOGRAPHY -->
+
+    <!-- Nội dung văn bản thông thường -->
+    <style name="TextAppearance.Student.Body">
+        <item name="android:fontFamily">
+            @font/student_be_vietnam_regular
+        </item>
+        <item name="android:textSize">
+            @dimen/student_text_body
+        </item>
+        <item name="android:textColor">
+            @color/student_text_primary
+        </item>
+    </style>
+
+
+    <!-- Nội dung cần nhấn mạnh -->
+    <style name="TextAppearance.Student.BodyMedium"
+        parent="TextAppearance.Student.Body">
+
+        <item name="android:fontFamily">
+            @font/student_be_vietnam_medium
+        </item>
+    </style>
+
+
+    <!-- 07. SECONDARY TYPOGRAPHY -->
+
+    <!-- Địa chỉ, thông tin mô tả -->
+    <style name="TextAppearance.Student.Secondary">
+        <item name="android:fontFamily">
+            @font/student_be_vietnam_regular
+        </item>
+        <item name="android:textSize">
+            @dimen/student_text_secondary
+        </item>
+        <item name="android:textColor">
+            @color/student_text_secondary
+        </item>
+    </style>
+
+
+    <!-- 08. CAPTION TYPOGRAPHY -->
+
+    <!-- Chú thích và thông tin phụ -->
+    <style name="TextAppearance.Student.Caption">
+        <item name="android:fontFamily">
+            @font/student_be_vietnam_regular
+        </item>
+        <item name="android:textSize">
+            @dimen/student_text_caption
+        </item>
+        <item name="android:textColor">
+            @color/student_text_muted
+        </item>
+    </style>
+
+
+    <!-- 09. HUD TYPOGRAPHY -->
+
+    <!-- Nhãn kỹ thuật mang phong cách robot -->
+    <style name="TextAppearance.Student.HudLabel">
+        <item name="android:fontFamily">
+            @font/student_chakra_semibold
+        </item>
+        <item name="android:textSize">
+            @dimen/student_text_micro
+        </item>
+        <item name="android:textColor">
+            @color/student_primary
+        </item>
+        <item name="android:letterSpacing">0.10</item>
+    </style>
+
+
+    <!-- 10. BUTTON TYPOGRAPHY -->
+
+    <!-- Văn bản trên HUD Outline Button -->
+    <style name="TextAppearance.Student.Button">
+        <item name="android:fontFamily">
+            @font/student_be_vietnam_semibold
+        </item>
+        <item name="android:textSize">
+            @dimen/student_text_button
+        </item>
+        <item name="android:textColor">
+            @color/student_primary
+        </item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+
+    <!-- 11. NAVIGATION TYPOGRAPHY -->
+
+    <!-- Văn bản trên Bottom Navigation -->
+    <style name="TextAppearance.Student.Navigation">
+        <item name="android:fontFamily">
+            @font/student_be_vietnam_medium
+        </item>
+        <item name="android:textSize">
+            @dimen/student_text_navigation
+        </item>
+        <item name="android:textColor">
+            @color/student_secondary
+        </item>
+    </style>
+
+
+    <!-- 12. DATA TYPOGRAPHY -->
+
+    <!-- Thông số diện tích, số lượng và mã phòng -->
+    <style name="TextAppearance.Student.Data">
+        <item name="android:fontFamily">
+            @font/student_jetbrains_regular
+        </item>
+        <item name="android:textSize">
+            @dimen/student_text_secondary
+        </item>
+        <item name="android:textColor">
+            @color/student_secondary
+        </item>
+    </style>
+
+
+    <!-- 13. PRICE TYPOGRAPHY -->
+
+    <!-- Giá thuê trên thẻ phòng -->
+    <style name="TextAppearance.Student.Price">
+        <item name="android:fontFamily">
+            @font/student_jetbrains_bold
+        </item>
+        <item name="android:textSize">
+            @dimen/student_text_price
+        </item>
+        <item name="android:textColor">
+            @color/student_primary
+        </item>
+    </style>
+
+
+    <!-- Giá thuê tại màn hình chi tiết -->
+    <style name="TextAppearance.Student.PriceLarge"
+        parent="TextAppearance.Student.Price">
+
+        <item name="android:textSize">
+            @dimen/student_text_price_large
+        </item>
+    </style>
+
+
+    <!-- 14. STATUS TYPOGRAPHY -->
+
+    <!-- Nội dung trạng thái thành công -->
+    <style name="TextAppearance.Student.StatusSuccess">
+        <item name="android:fontFamily">
+            @font/student_be_vietnam_semibold
+        </item>
+        <item name="android:textSize">
+            @dimen/student_text_caption
+        </item>
+        <item name="android:textColor">
+            @color/student_success
+        </item>
+    </style>
+
+
+    <!-- Nội dung trạng thái đang chờ -->
+    <style name="TextAppearance.Student.StatusWarning"
+        parent="TextAppearance.Student.StatusSuccess">
+
+        <item name="android:textColor">
+            @color/student_warning
+        </item>
+    </style>
+
+
+    <!-- Nội dung trạng thái lỗi -->
+    <style name="TextAppearance.Student.StatusError"
+        parent="TextAppearance.Student.StatusSuccess">
+
+        <item name="android:textColor">
+            @color/student_error
+        </item>
+    </style>
+
+</resources>

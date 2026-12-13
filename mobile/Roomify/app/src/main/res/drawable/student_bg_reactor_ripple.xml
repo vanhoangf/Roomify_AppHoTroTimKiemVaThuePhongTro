@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/student_glass_border">
+
+    <!-- Giữ hình dáng Reactor khi tương tác -->
+
+    <item
+        android:drawable="@drawable/student_bg_reactor" />
+
+</ripple>

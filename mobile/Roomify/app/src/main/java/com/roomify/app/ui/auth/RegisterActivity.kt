@@ -1,21 +1,19 @@
 package com.roomify.app.ui.auth
 
-import android.content.Intent
-import androidx.core.widget.doAfterTextChanged
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.util.Patterns
 import android.view.View
-
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
-
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.roomify.app.BuildConfig
 import com.roomify.app.R
@@ -23,14 +21,17 @@ import com.roomify.app.data.local.TokenManager
 import com.roomify.app.data.local.TokenManagerSessionStore
 import com.roomify.app.data.remote.api.AuthApi
 import com.roomify.app.data.remote.common.ApiResult
-import com.roomify.app.data.remote.dto.auth.RegisterStudentRequest
 import com.roomify.app.data.remote.dto.auth.RegisterLandlordRequest
+import com.roomify.app.data.remote.dto.auth.RegisterStudentRequest
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.AuthRepository
 import com.roomify.app.databinding.ActivityRegisterBinding
-
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import androidx.core.widget.doAfterTextChanged
+import com.roomify.app.helpers.PasswordStrengthHelper
+import com.roomify.app.extensions.isStrongPassword
+import com.roomify.app.extensions.getPasswordErrors
 
 class RegisterActivity : AppCompatActivity() {
 
@@ -75,6 +76,8 @@ class RegisterActivity : AppCompatActivity() {
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Áp dụng Titanium Core riêng cho màn hình xác thực.
+        setTheme(R.style.Theme_Roomify_Student)
         super.onCreate(savedInstanceState)
 
         binding = ActivityRegisterBinding.inflate(layoutInflater)
@@ -100,7 +103,6 @@ class RegisterActivity : AppCompatActivity() {
             binding.tilConfirmPassword.error = null
         }
 
-
         applyWindowInsets()
 
         RetrofitClient.initialize(applicationContext)
@@ -113,6 +115,10 @@ class RegisterActivity : AppCompatActivity() {
                 TokenManager(applicationContext)
             )
         )
+
+
+        // Khởi tạo hệ thống kiểm tra mật khẩu.
+        setupPasswordStrength()
 
         binding.rgRole.setOnCheckedChangeListener { _, checkedId ->
 
@@ -136,11 +142,74 @@ class RegisterActivity : AppCompatActivity() {
             checkNetworkPermissionThenRegister(form)
         }
 
+        // Giữ lựa chọn vai trò; chưa gửi token hoặc tạo tài khoản Google.
+        binding.btnGoogleRegister.setOnClickListener {
+            if (isSubmitting || registered) return@setOnClickListener
+
+            val roleName = if (binding.rbLandlord.isChecked) "Chủ trọ" else "Sinh viên"
+            showStatus("Đăng ký Google ($roleName) đang được phát triển.")
+        }
+
         binding.btnBackToLogin.setOnClickListener {
             finish()
         }
     }
 
+    /**
+     * Thiết lập kiểm tra điều kiện mật khẩu theo thời gian thực.
+     */
+    /**
+     * Kiểm tra mật khẩu và mật khẩu xác nhận
+     * theo thời gian thực.
+     */
+    private fun setupPasswordStrength() {
+
+        PasswordStrengthHelper.update(
+            binding.passwordStrength,
+            binding.edtPassword.text?.toString()
+        )
+
+        // Theo dõi thay đổi của mật khẩu.
+        binding.edtPassword.doAfterTextChanged { editable ->
+
+            PasswordStrengthHelper.update(
+                binding.passwordStrength,
+                editable?.toString()
+            )
+
+            binding.tilPassword.error = null
+
+            validatePasswordConfirmation()
+        }
+
+        // Theo dõi thay đổi của mật khẩu xác nhận.
+        binding.edtConfirmPassword.doAfterTextChanged {
+
+            validatePasswordConfirmation()
+        }
+    }
+
+    /**
+     * Kiểm tra mật khẩu xác nhận ngay khi nhập.
+     */
+    private fun validatePasswordConfirmation() {
+
+        val password =
+            binding.edtPassword.text?.toString().orEmpty()
+
+        val confirm =
+            binding.edtConfirmPassword.text?.toString().orEmpty()
+
+        binding.tilConfirmPassword.error = when {
+
+            confirm.isEmpty() -> null
+
+            confirm != password ->
+                "Mật khẩu nhập lại không khớp."
+
+            else -> null
+        }
+    }
     private fun applyWindowInsets() {
 
         val root = binding.root
@@ -162,16 +231,14 @@ class RegisterActivity : AppCompatActivity() {
                 left + bars.left,
                 top + bars.top,
                 right + bars.right,
-                bottom + bars.bottom
+                bottom + maxOf(bars.bottom, insets.getInsets(WindowInsetsCompat.Type.ime()).bottom)
             )
 
             insets
         }
     }
 
-    // ========================================================
-    // VALIDATE
-    // ========================================================
+    // KIỂM TRA DỮ LIỆU
 
     private fun validateForm(): RegisterForm? {
 
@@ -213,9 +280,12 @@ class RegisterActivity : AppCompatActivity() {
             return null
         }
 
-        if (password.length !in 8..100) {
+        // Kiểm tra mật khẩu theo chính sách bảo mật Roomify.
+        if (!password.isStrongPassword()) {
             binding.tilPassword.error =
-                "Mật khẩu phải có từ 8 đến 100 ký tự."
+                password.getPasswordErrors().firstOrNull()
+                    ?: "Mật khẩu chưa đạt yêu cầu bảo mật."
+
             binding.edtPassword.requestFocus()
             return null
         }
@@ -259,9 +329,7 @@ class RegisterActivity : AppCompatActivity() {
         binding.tvStatus.text = ""
     }
 
-    // ========================================================
-    // LOCAL NETWORK PERMISSION
-    // ========================================================
+    // QUYỀN MẠNG CỤC BỘ
 
     private fun checkNetworkPermissionThenRegister(
         form: RegisterForm
@@ -288,9 +356,7 @@ class RegisterActivity : AppCompatActivity() {
         }
     }
 
-    // ========================================================
-    // CALL BACKEND
-    // ========================================================
+    // GỬI YÊU CẦU ĐẾN BACKEND
 
     private fun submitRegistration(form: RegisterForm) {
 
@@ -420,6 +486,7 @@ class RegisterActivity : AppCompatActivity() {
             !busy && !registered
 
         binding.btnBackToLogin.isEnabled = !busy
+        binding.btnGoogleRegister.isEnabled = !busy && !registered
 
         binding.btnRegister.text =
             if (busy) "Đang đăng ký..." else "Tạo tài khoản"

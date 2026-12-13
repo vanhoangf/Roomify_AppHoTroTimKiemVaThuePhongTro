@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Ánh sáng năng lượng tại các khu vực nổi bật -->
+
+    <gradient
+        android:type="radial"
+        android:centerX="0.85"
+        android:centerY="0.35"
+        android:gradientRadius="160dp"
+        android:startColor="@color/student_glow_medium"
+        android:endColor="@color/student_transparent" />
+
+</shape>

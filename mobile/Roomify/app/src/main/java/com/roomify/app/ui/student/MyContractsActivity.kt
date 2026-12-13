@@ -2,43 +2,33 @@ package com.roomify.app.ui.student
 
 import android.content.Intent
 import android.os.Bundle
-
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-
+import com.roomify.app.R
 import com.roomify.app.data.remote.api.RentalContractApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.RentalContractRepository
 import com.roomify.app.databinding.ActivityMyContractsBinding
-
 import kotlinx.coroutines.launch
 
-class MyContractsActivity :
-    AppCompatActivity() {
+class MyContractsActivity : AppCompatActivity() {
 
-    private lateinit var binding:
-            ActivityMyContractsBinding
+    private lateinit var binding: ActivityMyContractsBinding
 
-    private lateinit var repository:
-            RentalContractRepository
+    private lateinit var repository: RentalContractRepository
 
-    private lateinit var adapter:
-            MyContractsAdapter
+    private lateinit var adapter: MyContractsAdapter
 
-    override fun onCreate(
-        savedInstanceState: Bundle?
-    ) {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_Roomify_Student)
         super.onCreate(savedInstanceState)
 
-        binding =
-            ActivityMyContractsBinding.inflate(
-                layoutInflater
-            )
+        binding = ActivityMyContractsBinding.inflate(layoutInflater)
 
         setContentView(binding.root)
 
@@ -62,11 +52,8 @@ class MyContractsActivity :
     }
 
     private fun setupInsets() {
-
         ViewCompat
-            .setOnApplyWindowInsetsListener(
-                binding.myContractsRoot
-            ) { view, insets ->
+            .setOnApplyWindowInsetsListener(binding.myContractsRoot) { view, insets ->
 
                 val bars =
                     insets.getInsets(
@@ -86,21 +73,15 @@ class MyContractsActivity :
     }
 
     private fun setupRepository() {
-
-        RetrofitClient.initialize(
-            applicationContext
-        )
+        RetrofitClient.initialize(applicationContext)
 
         repository =
             RentalContractRepository(
-                RetrofitClient.createService(
-                    RentalContractApi::class.java
-                )
+                RetrofitClient.createService(RentalContractApi::class.java)
             )
     }
 
     private fun setupRecyclerView() {
-
         adapter =
             MyContractsAdapter {
 
@@ -126,13 +107,11 @@ class MyContractsActivity :
                     this@MyContractsActivity
                 )
 
-            adapter =
-                this@MyContractsActivity.adapter
+            adapter = this@MyContractsActivity.adapter
         }
     }
 
     private fun setupListeners() {
-
         binding.btnBack
             .setOnClickListener {
                 finish()
@@ -145,7 +124,6 @@ class MyContractsActivity :
     }
 
     private fun loadContracts() {
-
         binding.progressContracts
             .isVisible = true
 
@@ -158,17 +136,14 @@ class MyContractsActivity :
         lifecycleScope.launch {
 
             when (
-                val result =
-                    repository.getMyContracts()
+                val result = repository.getMyContracts()
             ) {
 
                 is ApiResult.Success -> {
 
-                    val data =
-                        result.data
+                    val data = result.data
 
-                    val items =
-                        data?.items.orEmpty()
+                    val items = data?.items.orEmpty()
 
                     binding.progressContracts
                         .isVisible = false

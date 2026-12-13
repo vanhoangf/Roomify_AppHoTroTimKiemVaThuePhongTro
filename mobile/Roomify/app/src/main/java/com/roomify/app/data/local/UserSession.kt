@@ -14,7 +14,12 @@ data class UserSession(
     val email: String? = null,
     val fullName: String? = null,
     val role: String? = null,
-    val status: String? = null
+    val status: String? = null,
+
+// Trạng thái bảo mật của phiên đăng nhập.
+    val mustChangePassword: Boolean = false,
+
+    val temporaryPasswordExpiresAt: String? = null
 ) {
 
     val hasStoredSession: Boolean

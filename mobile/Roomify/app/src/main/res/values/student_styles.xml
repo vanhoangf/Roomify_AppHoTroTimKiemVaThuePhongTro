@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ======================================== -->
+    <!-- ROOMIFY - TITANIUM CORE                  -->
+    <!-- Style System dành riêng cho Student      -->
+    <!-- ======================================== -->
+
+
+    <!-- 01. SCREEN CONTAINER -->
+
+    <!-- Bố cục nền của màn hình Student -->
+
+    <style name="Widget.Roomify.Student.Screen"
+        parent="">
+
+        <item name="android:layout_width">
+            match_parent
+        </item>
+
+        <item name="android:layout_height">
+            match_parent
+        </item>
+
+        <item name="android:background">
+            @color/student_background
+        </item>
+
+    </style>
+
+
+    <!-- 02. CONTENT CONTAINER -->
+
+    <!-- Khu vực chứa nội dung chính -->
+
+    <style name="Widget.Roomify.Student.Content"
+        parent="">
+
+        <item name="android:layout_width">
+            match_parent
+        </item>
+
+        <item name="android:layout_height">
+            wrap_content
+        </item>
+
+        <item name="android:orientation">
+            vertical
+        </item>
+
+        <item name="android:paddingStart">
+            @dimen/student_screen_padding
+        </item>
+
+        <item name="android:paddingEnd">
+            @dimen/student_screen_padding
+        </item>
+
+        <item name="android:paddingTop">
+            @dimen/student_screen_padding_top
+        </item>
+
+    </style>
+
+
+    <!-- 03. CARD BASE -->
+
+    <!-- Style nền tảng cho Material CardView -->
+
+    <style name="Widget.Roomify.Student.Card"
+        parent="Widget.Material3.CardView.Outlined">
+
+        <item name="cardBackgroundColor">
+            @color/student_surface
+        </item>
+
+        <item name="strokeColor">
+            @color/student_border
+        </item>
+
+        <item name="strokeWidth">
+            @dimen/student_stroke_thin
+        </item>
+
+        <item name="cardElevation">
+            @dimen/student_card_elevation
+        </item>
+
+        <item name="cardUseCompatPadding">
+            false
+        </item>
+
+    </style>
+
+
+    <!-- 04. BUTTON BASE -->
+
+    <!-- Style nền tảng cho HUD Outline Button -->
+
+    <style name="Widget.Roomify.Student.Button"
+        parent="Widget.Material3.Button.OutlinedButton">
+
+        <item name="android:minHeight">
+            @dimen/student_button_height
+        </item>
+
+        <item name="android:textAppearance">
+            @style/TextAppearance.Student.Button
+        </item>
+
+        <item name="android:textColor">
+            @color/student_primary
+        </item>
+
+        <item name="android:textAllCaps">
+            false
+        </item>
+
+        <item name="android:paddingStart">
+            @dimen/student_button_padding_horizontal
+        </item>
+
+        <item name="android:paddingEnd">
+            @dimen/student_button_padding_horizontal
+        </item>
+
+        <item name="strokeColor">
+            @color/student_primary
+        </item>
+
+        <item name="strokeWidth">
+            @dimen/student_stroke_thin
+        </item>
+
+        <item name="backgroundTint">
+            @color/student_glow_subtle
+        </item>
+
+        <item name="rippleColor">
+            @color/student_ripple
+        </item>
+
+        <item name="iconTint">
+            @color/student_primary
+        </item>
+
+    </style>
+
+
+    <!-- 05. SECONDARY BUTTON -->
+
+    <!-- Nút hành động phụ -->
+
+    <style name="Widget.Roomify.Student.Button.Secondary"
+        parent="Widget.Roomify.Student.Button">
+
+        <item name="android:textColor">
+            @color/student_secondary
+        </item>
+
+        <item name="strokeColor">
+            @color/student_border_highlight
+        </item>
+
+        <item name="backgroundTint">
+            @color/student_surface
+        </item>
+
+        <item name="iconTint">
+            @color/student_secondary
+        </item>
+
+    </style>
+
+
+    <!-- 06. DANGER BUTTON -->
+
+    <!-- Nút hủy yêu cầu, đăng xuất hoặc xóa -->
+
+    <style name="Widget.Roomify.Student.Button.Danger"
+        parent="Widget.Roomify.Student.Button">
+
+        <item name="android:textColor">
+            @color/student_error
+        </item>
+
+        <item name="strokeColor">
+            @color/student_error
+        </item>
+
+        <item name="backgroundTint">
+            @color/student_error_bg
+        </item>
+
+        <item name="iconTint">
+            @color/student_error
+        </item>
+
+    </style>
+
+
+    <!-- 07. INPUT CONTAINER -->
+
+    <!-- Khung nhập liệu dành cho Student -->
+
+    <style name="Widget.Roomify.Student.Input"
+        parent="Widget.Material3.TextInputLayout.OutlinedBox">
+
+        <item name="boxBackgroundColor">
+            @color/student_background_secondary
+        </item>
+
+        <item name="boxStrokeColor">
+            @color/student_primary
+        </item>
+
+        <item name="boxStrokeWidth">
+            @dimen/student_stroke_thin
+        </item>
+
+        <item name="boxStrokeWidthFocused">
+            @dimen/student_stroke_bold
+        </item>
+
+        <item name="hintTextColor">
+            @color/student_text_secondary
+        </item>
+
+        <item name="startIconTint">
+            @color/student_secondary
+        </item>
+
+        <item name="endIconTint">
+            @color/student_secondary
+        </item>
+
+        <item name="errorTextColor">
+            @color/student_error
+        </item>
+
+    </style>
+
+
+    <!-- 08. INPUT TEXT -->
+
+    <!-- Văn bản bên trong TextInputLayout -->
+
+    <style name="Widget.Roomify.Student.InputText"
+        parent="Widget.Material3.TextInputEditText.OutlinedBox">
+
+        <item name="android:minHeight">
+            @dimen/student_input_min_height
+        </item>
+
+        <item name="android:textAppearance">
+            @style/TextAppearance.Student.Body
+        </item>
+
+        <item name="android:textColor">
+            @color/student_text_primary
+        </item>
+
+        <item name="android:textColorHint">
+            @color/student_text_muted
+        </item>
+
+    </style>
+
+
+    <!-- 09. ICON BUTTON -->
+
+    <!-- Nút biểu tượng có vùng chạm tối thiểu 48dp -->
+
+    <style name="Widget.Roomify.Student.IconButton"
+        parent="">
+
+        <item name="android:layout_width">
+            @dimen/student_icon_button_size
+        </item>
+
+        <item name="android:layout_height">
+            @dimen/student_icon_button_size
+        </item>
+
+        <item name="android:padding">
+            @dimen/student_space_12
+        </item>
+
+        <item name="android:scaleType">
+            centerInside
+        </item>
+
+        <item name="android:background">
+            ?attr/selectableItemBackgroundBorderless
+        </item>
+
+        <item name="android:tint">
+            @color/student_secondary
+        </item>
+
+    </style>
+
+
+    <!-- 10. SECTION TITLE -->
+
+    <!-- Tiêu đề các phân mục -->
+
+    <style name="Widget.Roomify.Student.SectionTitle"
+        parent="">
+
+        <item name="android:textAppearance">
+            @style/TextAppearance.Student.Section
+        </item>
+
+        <item name="android:layout_width">
+            wrap_content
+        </item>
+
+        <item name="android:layout_height">
+            wrap_content
+        </item>
+
+    </style>
+
+
+    <!-- 11. DIVIDER -->
+
+    <!-- Đường phân chia các khu vực nội dung -->
+
+    <style name="Widget.Roomify.Student.Divider"
+        parent="">
+
+        <item name="android:layout_width">
+            match_parent
+        </item>
+
+        <item name="android:layout_height">
+            @dimen/student_stroke_thin
+        </item>
+
+        <item name="android:background">
+            @color/student_border_subtle
+        </item>
+
+    </style>
+
+
+    <!-- 12. HUD LABEL -->
+
+    <!-- Nhãn kỹ thuật trang trí -->
+
+    <style name="Widget.Roomify.Student.HudLabel"
+        parent="">
+
+        <item name="android:layout_width">
+            wrap_content
+        </item>
+
+        <item name="android:layout_height">
+            wrap_content
+        </item>
+
+        <item name="android:textAppearance">
+            @style/TextAppearance.Student.HudLabel
+        </item>
+
+    </style>
+
+</resources>

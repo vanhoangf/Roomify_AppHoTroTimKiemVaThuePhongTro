@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/student_background"
+    android:theme="@style/Theme.Roomify.Student"
+    tools:ignore="HardcodedText">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <!-- Tiêu đề kiểm thử -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/student_screen_padding"
+            android:text="TACTICAL HEADER"
+            android:textAppearance="@style/TextAppearance.Student.Title" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/student_screen_padding"
+            android:paddingEnd="@dimen/student_screen_padding"
+            android:text="ROOMIFY / HEADER SYSTEM"
+            android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+        <!-- 01. COMMAND HEADER -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_32"
+            android:layout_marginBottom="@dimen/student_space_12"
+            android:paddingStart="@dimen/student_screen_padding"
+            android:text="01 / COMMAND HEADER"
+            android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+        <include
+            android:id="@+id/previewCommandHeader"
+            layout="@layout/view_student_header_command"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+        <!-- 02. MODULE HEADER -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_32"
+            android:layout_marginBottom="@dimen/student_space_12"
+            android:paddingStart="@dimen/student_screen_padding"
+            android:text="02 / MODULE HEADER"
+            android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+        <include
+            android:id="@+id/previewModuleHeader"
+            layout="@layout/view_student_header_module"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+        <!-- 03. DETAIL HEADER -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/student_space_32"
+            android:layout_marginBottom="@dimen/student_space_12"
+            android:paddingStart="@dimen/student_screen_padding"
+            android:text="03 / DETAIL HEADER"
+            android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+        <include
+            android:id="@+id/previewDetailHeader"
+            layout="@layout/view_student_header_detail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+        <!-- Khoảng trống cuối màn hình -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/student_space_32" />
+    </LinearLayout>
+</ScrollView>

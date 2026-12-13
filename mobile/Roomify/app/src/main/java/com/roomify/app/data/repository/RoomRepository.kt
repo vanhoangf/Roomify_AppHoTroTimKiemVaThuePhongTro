@@ -56,7 +56,12 @@ class RoomRepository(
         amenityIds: List<Int>? = null,
 
         page: Int = 1,
-        pageSize: Int = 20
+        pageSize: Int = 20,
+        sortBy: String = "newest",
+        universityId: Long? = null,
+        radiusKm: Double? = null,
+        latitude: Double? = null,
+        longitude: Double? = null
     ): ApiResult<PagedResponse<RoomCardResponse>> {
 
         require(page >= 1)
@@ -101,10 +106,13 @@ class RoomRepository(
                             it.isNotEmpty()
                         },
 
-                sortBy = "newest",
-
+                sortBy = sortBy,
                 page = page,
-                pageSize = pageSize
+                pageSize = pageSize,
+                universityId = universityId,
+                radiusKm = radiusKm,
+                latitude = latitude,
+                longitude = longitude
             )
         }
     }

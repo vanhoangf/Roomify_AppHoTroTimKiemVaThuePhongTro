@@ -1,55 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/galleryRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/black">
-
-    <!-- GALLERY -->
+    android:background="@color/student_background_deep"
+    android:orientation="vertical">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/student_background">
+        <LinearLayout
+            style="@style/Widget.Roomify.Student.Header.Content">
+            <ImageButton
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/student_ic_back"
+                android:padding="12dp"
+                android:tint="@color/student_primary"
+                android:background="@drawable/student_bg_header_action_ripple"
+                android:contentDescription="Quay lại"
+                android:id="@+id/btnBack" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+                <TextView
+                    android:text="Hình ảnh phòng"
+                    style="@style/Widget.Roomify.Student.Header.Title" />
+                <TextView
+                    android:text="VISUAL EXPLORER"
+                    style="@style/Widget.Roomify.Student.Header.Label" />
+            </LinearLayout>
+        </LinearLayout>
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/student_bg_header_edge"
+            android:importantForAccessibility="no" />
+    </LinearLayout>
+    <!-- THƯ VIỆN ẢNH -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvGallery"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
         android:overScrollMode="never"
-        android:scrollbars="none" />
-
+        android:scrollbars="none"
+        android:layout_weight="1" />
     <!-- BACK -->
-    <ImageButton
-        android:id="@+id/btnBack"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_gravity="top|start"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:padding="12dp"
-        android:background="@drawable/bg_detail_icon_button"
-        android:src="@drawable/ic_arrow_back"
-        app:tint="@color/text_primary"
-        android:contentDescription="Quay lại" />
-
     <!-- COUNTER -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="top|end"
-        android:layout_marginTop="20dp"
-        android:layout_marginEnd="16dp"
-        app:cardBackgroundColor="#CC0B1C30"
-        app:cardCornerRadius="18dp"
-        app:cardElevation="0dp">
-
+        android:layout_gravity="center_horizontal"
+        app:cardBackgroundColor="@color/student_surface"
+        app:cardElevation="0dp"
+        style="@style/Widget.Roomify.Student.Card.Armor"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Roomify.Student.Armor"
+        android:layout_margin="12dp">
         <TextView
             android:id="@+id/tvImageCounter"
-            style="@style/TextAppearance.Roomify.Secondary"
+            style="@style/TextAppearance.Student.Data"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:paddingHorizontal="14dp"
             android:paddingVertical="8dp"
             android:text="1 / 1"
             android:textColor="@android:color/white" />
-
     </com.google.android.material.card.MaterialCardView>
-
-</FrameLayout>
+</LinearLayout>

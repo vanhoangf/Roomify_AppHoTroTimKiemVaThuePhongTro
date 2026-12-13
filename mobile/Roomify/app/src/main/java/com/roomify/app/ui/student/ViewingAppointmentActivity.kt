@@ -7,59 +7,48 @@ import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.annotation.RequiresApi
-
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-
+import com.roomify.app.R
 import com.roomify.app.data.remote.api.ViewingAppointmentApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.dto.appointments.CreateViewingAppointmentRequest
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.ViewingAppointmentRepository
 import com.roomify.app.databinding.ActivityViewingAppointmentBinding
-
-import kotlinx.coroutines.launch
-
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
+import kotlinx.coroutines.launch
 
-class ViewingAppointmentActivity :
-    AppCompatActivity() {
+/**
+ * Đặt lịch xem phòng và kiểm tra thông tin trước khi gửi.
+ */
+class ViewingAppointmentActivity : AppCompatActivity() {
 
     companion object {
 
-        const val EXTRA_ROOM_ID =
-            "extra_room_id"
+        const val EXTRA_ROOM_ID = "extra_room_id"
 
-        const val EXTRA_ROOM_TITLE =
-            "extra_room_title"
+        const val EXTRA_ROOM_TITLE = "extra_room_title"
 
-        const val EXTRA_PROPERTY_NAME =
-            "extra_property_name"
+        const val EXTRA_PROPERTY_NAME = "extra_property_name"
 
-        const val EXTRA_APPOINTMENT_ID =
-            "extra_appointment_id"
+        const val EXTRA_APPOINTMENT_ID = "extra_appointment_id"
 
         @RequiresApi(Build.VERSION_CODES.O)
         private val APP_ZONE =
-            ZoneId.of(
-                "Asia/Ho_Chi_Minh"
-            )
+            ZoneId.of("Asia/Ho_Chi_Minh")
     }
 
-    private lateinit var binding:
-            ActivityViewingAppointmentBinding
-
-    private lateinit var repository:
-            ViewingAppointmentRepository
-
-    private var roomId =
-        -1L
+    private lateinit var binding: ActivityViewingAppointmentBinding
+    private lateinit var repository: ViewingAppointmentRepository
+    private var roomId = -1L
 
     private var selectedDate:
             LocalDate? = null
@@ -67,26 +56,18 @@ class ViewingAppointmentActivity :
     private var selectedTime:
             LocalTime? = null
 
-    private var isSubmitting =
-        false
+    private var isSubmitting = false
 
     @RequiresApi(Build.VERSION_CODES.O)
-    override fun onCreate(
-        savedInstanceState: Bundle?
-    ) {
-        super.onCreate(
-            savedInstanceState
-        )
+    override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_Roomify_Student)
+        super.onCreate(savedInstanceState)
 
         binding =
             ActivityViewingAppointmentBinding
-                .inflate(
-                    layoutInflater
-                )
+                .inflate(layoutInflater)
 
-        setContentView(
-            binding.root
-        )
+        setContentView(binding.root)
 
         readIntent()
         setupWindowInsets()
@@ -95,9 +76,7 @@ class ViewingAppointmentActivity :
         setupListeners()
     }
 
-    // ========================================================
-    // INTENT
-    // ========================================================
+    // NHẬN THÔNG TIN PHÒNG
 
     private fun readIntent() {
 
@@ -121,49 +100,36 @@ class ViewingAppointmentActivity :
         }
 
         binding.tvRoomTitle.text =
-            intent.getStringExtra(
-                EXTRA_ROOM_TITLE
-            )
+            intent.getStringExtra(EXTRA_ROOM_TITLE)
                 ?.takeIf {
                     it.isNotBlank()
                 }
                 ?: "Phòng Roomify"
 
         binding.tvPropertyName.text =
-            intent.getStringExtra(
-                EXTRA_PROPERTY_NAME
-            )
+            intent.getStringExtra(EXTRA_PROPERTY_NAME)
                 ?.takeIf {
                     it.isNotBlank()
                 }
                 ?: "Thông tin khu trọ"
     }
 
-    // ========================================================
-    // INSETS
-    // ========================================================
+    // VÙNG HIỂN THỊ AN TOÀN
 
     private fun setupWindowInsets() {
 
-        val root =
-            binding.viewingAppointmentRoot
+        val root = binding.viewingAppointmentRoot
 
-        val left =
-            root.paddingLeft
+        val left = root.paddingLeft
 
-        val top =
-            root.paddingTop
+        val top = root.paddingTop
 
-        val right =
-            root.paddingRight
+        val right = root.paddingRight
 
-        val bottom =
-            root.paddingBottom
+        val bottom = root.paddingBottom
 
         ViewCompat
-            .setOnApplyWindowInsetsListener(
-                root
-            ) { view, insets ->
+            .setOnApplyWindowInsetsListener(root) { view, insets ->
 
                 val bars =
                     insets.getInsets(
@@ -171,26 +137,24 @@ class ViewingAppointmentActivity :
                             .Type.systemBars()
                     )
 
+                val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+
                 view.setPadding(
                     left + bars.left,
                     top + bars.top,
                     right + bars.right,
-                    bottom + bars.bottom
+                    bottom + maxOf(bars.bottom, ime.bottom)
                 )
 
                 insets
             }
     }
 
-    // ========================================================
-    // REPOSITORY
-    // ========================================================
+    // KHỞI TẠO REPOSITORY
 
     private fun setupRepository() {
 
-        RetrofitClient.initialize(
-            applicationContext
-        )
+        RetrofitClient.initialize(applicationContext)
 
         val api =
             RetrofitClient.createService(
@@ -198,14 +162,10 @@ class ViewingAppointmentActivity :
             )
 
         repository =
-            ViewingAppointmentRepository(
-                api
-            )
+            ViewingAppointmentRepository(api)
     }
 
-    // ========================================================
-    // TIME SLOTS
-    // ========================================================
+    // DANH SÁCH KHUNG GIỜ
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun setupTimeSlots() {
@@ -226,24 +186,18 @@ class ViewingAppointmentActivity :
             )
 
         while (
-            !time.isAfter(
-                last
-            )
+            !time.isAfter(last)
         ) {
 
             labels.add(
                 time.format(
                     DateTimeFormatter
-                        .ofPattern(
-                            "HH:mm"
-                        )
+                        .ofPattern("HH:mm")
                 )
             )
 
             time =
-                time.plusMinutes(
-                    30
-                )
+                time.plusMinutes(30)
         }
 
         val adapter =
@@ -255,9 +209,7 @@ class ViewingAppointmentActivity :
             )
 
         binding.actTime
-            .setAdapter(
-                adapter
-            )
+            .setAdapter(adapter)
 
         binding.actTime
             .setOnItemClickListener { _, _, position, _ ->
@@ -266,9 +218,7 @@ class ViewingAppointmentActivity :
                     LocalTime.parse(
                         labels[position],
                         DateTimeFormatter
-                            .ofPattern(
-                                "HH:mm"
-                            )
+                            .ofPattern("HH:mm")
                     )
 
                 binding.tilTime.error =
@@ -276,9 +226,7 @@ class ViewingAppointmentActivity :
             }
     }
 
-    // ========================================================
-    // LISTENERS
-    // ========================================================
+    // XỬ LÝ TƯƠNG TÁC
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun setupListeners() {
@@ -312,17 +260,13 @@ class ViewingAppointmentActivity :
             }
     }
 
-    // ========================================================
-    // DATE PICKER
-    // ========================================================
+    // CHỌN NGÀY
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun openDatePicker() {
 
         val today =
-            ZonedDateTime.now(
-                APP_ZONE
-            )
+            ZonedDateTime.now(APP_ZONE)
                 .toLocalDate()
 
         val initial =
@@ -348,9 +292,7 @@ class ViewingAppointmentActivity :
                         selectedDate!!
                             .format(
                                 DateTimeFormatter
-                                    .ofPattern(
-                                        "dd/MM/yyyy"
-                                    )
+                                    .ofPattern("dd/MM/yyyy")
                             )
                 },
                 initial.year,
@@ -360,29 +302,21 @@ class ViewingAppointmentActivity :
 
         dialog.datePicker.minDate =
             today
-                .atStartOfDay(
-                    APP_ZONE
-                )
+                .atStartOfDay(APP_ZONE)
                 .toInstant()
                 .toEpochMilli()
 
         dialog.datePicker.maxDate =
             today
-                .plusDays(
-                    30
-                )
-                .atStartOfDay(
-                    APP_ZONE
-                )
+                .plusDays(30)
+                .atStartOfDay(APP_ZONE)
                 .toInstant()
                 .toEpochMilli()
 
         dialog.show()
     }
 
-    // ========================================================
-    // SUBMIT
-    // ========================================================
+    // KIỂM TRA VÀ GỬI YÊU CẦU
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun submitAppointment() {
@@ -391,19 +325,16 @@ class ViewingAppointmentActivity :
             return
         }
 
-        val date =
-            selectedDate
+        val date = selectedDate
 
-        val time =
-            selectedTime
+        val time = selectedTime
 
         if (date == null) {
 
-            Toast.makeText(
-                this,
-                "Vui lòng chọn ngày xem phòng.",
-                Toast.LENGTH_SHORT
-            ).show()
+            TitaniumFeedbackHelper.warning(
+                activity = this,
+                message = "Vui lòng chọn ngày xem phòng."
+            )
 
             return
         }
@@ -424,40 +355,32 @@ class ViewingAppointmentActivity :
             )
 
         val now =
-            ZonedDateTime.now(
-                APP_ZONE
-            )
+            ZonedDateTime.now(APP_ZONE)
 
         if (
             scheduled.isBefore(
-                now.plusHours(
-                    2
-                )
+                now.plusHours(2)
             )
         ) {
 
-            Toast.makeText(
-                this,
-                "Lịch xem phải cách hiện tại ít nhất 2 giờ.",
-                Toast.LENGTH_LONG
-            ).show()
+            TitaniumFeedbackHelper.warning(
+                activity = this,
+                message = "Lịch xem phải cách hiện tại ít nhất 2 giờ."
+            )
 
             return
         }
 
         if (
             scheduled.isAfter(
-                now.plusDays(
-                    30
-                )
+                now.plusDays(30)
             )
         ) {
 
-            Toast.makeText(
-                this,
-                "Chỉ được đặt lịch trong 30 ngày tới.",
-                Toast.LENGTH_LONG
-            ).show()
+            TitaniumFeedbackHelper.warning(
+                activity = this,
+                message = "Chỉ được đặt lịch trong 30 ngày tới."
+            )
 
             return
         }
@@ -484,9 +407,7 @@ class ViewingAppointmentActivity :
                 note = note
             )
 
-        createAppointment(
-            request
-        )
+        createAppointment(request)
     }
 
     private fun createAppointment(
@@ -515,29 +436,20 @@ class ViewingAppointmentActivity :
 
                     is ApiResult.Success -> {
 
-                        val appointment =
-                            result.data
+                        val appointment = result.data
 
                         if (appointment == null) {
 
-                            showSubmitError(
-                                "Không nhận được thông tin lịch hẹn."
-                            )
+                            showSubmitError("Không nhận được thông tin lịch hẹn.")
 
                             return@launch
                         }
-
-                        Toast.makeText(
-                            this@ViewingAppointmentActivity,
-                            "Đã gửi yêu cầu đặt lịch xem phòng.",
-                            Toast.LENGTH_LONG
-                        ).show()
 
                         startActivity(
                             Intent(
                                 this@ViewingAppointmentActivity,
                                 MyAppointmentsActivity::class.java
-                            )
+                            ).putExtra("roomify.student.feedback.submitted", true)
                         )
 
                         finish()
@@ -545,9 +457,7 @@ class ViewingAppointmentActivity :
 
                     is ApiResult.Error -> {
 
-                        showSubmitError(
-                            result.exception.message
-                        )
+                        showSubmitError(result.exception.message)
                     }
 
                     ApiResult.Loading -> {
@@ -571,10 +481,9 @@ class ViewingAppointmentActivity :
         message: String
     ) {
 
-        Toast.makeText(
-            this,
-            message,
-            Toast.LENGTH_LONG
-        ).show()
+        TitaniumFeedbackHelper.error(
+            activity = this,
+            message = message
+        )
     }
 }

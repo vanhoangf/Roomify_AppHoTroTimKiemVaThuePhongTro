@@ -4,14 +4,11 @@ import android.graphics.Typeface
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-
 import com.roomify.app.data.remote.dto.notifications.NotificationResponse
 import com.roomify.app.databinding.ItemNotificationBinding
-
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
@@ -34,20 +31,16 @@ class NotificationsAdapter(
         ItemNotificationBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
+        // Ánh xạ dữ liệu vào giao diện từng phần tử.
         fun bind(
             item: NotificationResponse
         ) {
 
-            binding.tvTitle.text =
-                item.title
+            binding.tvTitle.text = item.title
 
-            binding.tvMessage.text =
-                item.message
+            binding.tvMessage.text = item.message
 
-            binding.tvTime.text =
-                formatDateTime(
-                    item.createdAt
-                )
+            binding.tvTime.text = formatDateTime(item.createdAt)
 
             binding.chipUnread.visibility =
                 if (item.isRead) {
@@ -57,7 +50,7 @@ class NotificationsAdapter(
                 }
 
             binding.tvTitle.setTypeface(
-                null,
+                binding.tvTitle.typeface,
                 if (item.isRead) {
                     Typeface.NORMAL
                 } else {
@@ -73,10 +66,7 @@ class NotificationsAdapter(
         }
     }
 
-    private fun formatDateTime(
-        value: String
-    ): String {
-
+    private fun formatDateTime(value: String): String {
         val formatter =
             DateTimeFormatter.ofPattern(
                 "dd/MM/yyyy • HH:mm"
@@ -107,6 +97,7 @@ class NotificationsAdapter(
         }
     }
 
+    // 01. Vòng đời và khởi tạo giao diện
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -114,9 +105,7 @@ class NotificationsAdapter(
 
         return ViewHolder(
             ItemNotificationBinding.inflate(
-                LayoutInflater.from(
-                    parent.context
-                ),
+                LayoutInflater.from(parent.context),
                 parent,
                 false
             )

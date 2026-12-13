@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ======================================== -->
+    <!-- ROOMIFY - TITANIUM CORE                  -->
+    <!-- Thông số hệ thống chuyển động Student    -->
+    <!-- ======================================== -->
+
+
+    <!-- 01. MECHANICAL PRESS -->
+
+    <!-- Thời gian co nút khi nhấn -->
+    <integer name="student_motion_press">90</integer>
+
+    <!-- Thời gian phục hồi khi thả -->
+    <integer name="student_motion_release">140</integer>
+
+
+    <!-- 02. REACTOR PULSE -->
+
+    <!-- Thời gian phát xung năng lượng -->
+    <integer name="student_motion_pulse">220</integer>
+
+
+    <!-- 03. HUD REVEAL -->
+
+    <!-- Thời gian xuất hiện nội dung -->
+    <integer name="student_motion_reveal">240</integer>
+
+    <!-- Khoảng dịch chuyển khi xuất hiện -->
+    <dimen name="student_motion_reveal_distance">12dp</dimen>
+
+
+    <!-- 04. SCREEN TRANSITION -->
+
+    <!-- Chuyển sang màn hình chi tiết -->
+    <integer name="student_motion_slide">240</integer>
+
+    <!-- Chuyển đổi nhẹ giữa các màn hình -->
+    <integer name="student_motion_fade">160</integer>
+
+
+    <!-- 05. DIALOG TRANSITION -->
+
+    <integer name="student_motion_dialog_enter">200</integer>
+
+    <integer name="student_motion_dialog_exit">140</integer>
+
+
+    <!-- 06. HUD SHUTTER -->
+
+    <!-- Hiệu ứng mở bảng điều khiển -->
+    <integer name="student_motion_shutter">260</integer>
+
+</resources>

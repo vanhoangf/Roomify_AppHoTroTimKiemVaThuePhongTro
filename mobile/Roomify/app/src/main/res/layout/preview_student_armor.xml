@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/student_background"
+    android:orientation="vertical"
+    android:padding="@dimen/student_screen_padding"
+    android:theme="@style/Theme.Roomify.Student"
+    tools:ignore="HardcodedText">
+    <!-- TIÊU ĐỀ KIỂM THỬ -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ANGULAR ARMOR"
+        android:textAppearance="@style/TextAppearance.Student.Title" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/student_space_4"
+        android:text="ROOMIFY / COMPONENT SYSTEM"
+        android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+    <!-- 01. STANDARD ARMOR CARD -->
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.Roomify.Student.Card.Armor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/student_space_24">
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <!-- Nội dung chính -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/student_space_20">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Thông tin phòng trọ"
+                    android:textAppearance="@style/TextAppearance.Student.Section" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/student_space_8"
+                    android:text="Studio gần trường đại học"
+                    android:textAppearance="@style/TextAppearance.Student.Body" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/student_space_12"
+                    android:text="2.500.000 ₫"
+                    android:textAppearance="@style/TextAppearance.Student.Price" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/student_space_4"
+                    android:text="25 m² / 2 người"
+                    android:textAppearance="@style/TextAppearance.Student.Data" />
+            </LinearLayout>
+            <!-- Chi tiết HUD góc trên -->
+            <ImageView
+                android:layout_width="64dp"
+                android:layout_height="24dp"
+                android:layout_gravity="top|start"
+                android:importantForAccessibility="no"
+                android:src="@drawable/student_hud_corner_top" />
+            <!-- Chi tiết HUD góc dưới -->
+            <ImageView
+                android:layout_width="64dp"
+                android:layout_height="24dp"
+                android:layout_gravity="bottom|end"
+                android:importantForAccessibility="no"
+                android:src="@drawable/student_hud_corner_bottom" />
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <!-- 02. ENERGY ARMOR CARD -->
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.Roomify.Student.Card.Energy"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/student_space_16">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/student_space_20">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="01 / ROOM SCANNER"
+                android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/student_space_8"
+                android:text="Khám phá phòng trọ"
+                android:textAppearance="@style/TextAppearance.Student.Title" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/student_space_8"
+                android:text="Tìm không gian phù hợp với bạn."
+                android:textAppearance="@style/TextAppearance.Student.Secondary" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <!-- 03. GLASS ARMOR CARD -->
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.Roomify.Student.Card.Glass"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/student_space_16">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/student_card_padding">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="QUICK ACCESS"
+                android:textAppearance="@style/TextAppearance.Student.HudLabel" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/student_space_4"
+                android:text="Hợp đồng của tôi"
+                android:textAppearance="@style/TextAppearance.Student.CardTitle" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/student_space_4"
+                android:text="Quản lý thông tin thuê phòng"
+                android:textAppearance="@style/TextAppearance.Student.Secondary" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

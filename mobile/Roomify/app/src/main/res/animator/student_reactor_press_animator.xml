@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Reactor bị vô hiệu hóa -->
+
+    <item android:state_enabled="false">
+
+        <set android:ordering="together">
+
+            <objectAnimator
+                android:propertyName="scaleX"
+                android:valueTo="1.0"
+                android:valueType="floatType"
+                android:duration="0" />
+
+            <objectAnimator
+                android:propertyName="scaleY"
+                android:valueTo="1.0"
+                android:valueType="floatType"
+                android:duration="0" />
+
+        </set>
+
+    </item>
+
+
+    <!-- Phản hồi khi nhấn Reactor -->
+
+    <item
+        android:state_enabled="true"
+        android:state_pressed="true">
+
+        <set android:ordering="together">
+
+            <objectAnimator
+                android:propertyName="scaleX"
+                android:valueTo="0.90"
+                android:valueType="floatType"
+                android:duration="@integer/student_motion_press" />
+
+            <objectAnimator
+                android:propertyName="scaleY"
+                android:valueTo="0.90"
+                android:valueType="floatType"
+                android:duration="@integer/student_motion_press" />
+
+        </set>
+
+    </item>
+
+
+    <!-- Phục hồi năng lượng khi thả -->
+
+    <item>
+
+        <set android:ordering="together">
+
+            <objectAnimator
+                android:propertyName="scaleX"
+                android:valueTo="1.0"
+                android:valueType="floatType"
+                android:duration="@integer/student_motion_pulse"
+                android:interpolator="@android:interpolator/overshoot" />
+
+            <objectAnimator
+                android:propertyName="scaleY"
+                android:valueTo="1.0"
+                android:valueType="floatType"
+                android:duration="@integer/student_motion_pulse"
+                android:interpolator="@android:interpolator/overshoot" />
+
+        </set>
+
+    </item>
+
+</selector>

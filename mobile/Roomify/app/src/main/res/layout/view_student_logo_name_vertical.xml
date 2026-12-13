@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center">
+    <!-- Biểu tượng thương hiệu -->
+    <ImageView
+        android:id="@+id/imgStudentVerticalLogo"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:contentDescription="@null"
+        android:scaleType="fitCenter"
+        android:src="@drawable/student_logo" />
+    <!-- Tên thương hiệu -->
+    <TextView
+        android:id="@+id/txtStudentVerticalBrandName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/student_space_8"
+        android:includeFontPadding="false"
+        android:gravity="center"
+        android:text="@string/student_brand_name"
+        android:textAppearance="@style/TextAppearance.Student.Brand"
+        android:textSize="@dimen/student_text_display" />
+    <!-- Đường nhấn năng lượng -->
+    <View
+        android:layout_width="120dp"
+        android:layout_height="@dimen/student_stroke_bold"
+        android:layout_marginTop="@dimen/student_space_8"
+        android:background="@drawable/student_bg_brand_accent" />
+</LinearLayout>

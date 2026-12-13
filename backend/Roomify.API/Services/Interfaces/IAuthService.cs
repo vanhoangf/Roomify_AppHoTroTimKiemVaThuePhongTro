@@ -13,14 +13,20 @@ public interface IAuthService
         CancellationToken cancellationToken = default);
 
     Task<LoginResponse> LoginAsync(
-    LoginRequest request,
-    CancellationToken cancellationToken = default);
+        LoginRequest request,
+        CancellationToken cancellationToken = default);
 
     Task<LoginResponse> RefreshTokenAsync(
-    RefreshTokenRequest request,
-    CancellationToken cancellationToken = default);
+        RefreshTokenRequest request,
+        CancellationToken cancellationToken = default);
 
     Task LogoutAsync(
         LogoutRequest request,
+        CancellationToken cancellationToken = default);
+
+    // Đổi mật khẩu của tài khoản đang đăng nhập.
+    Task ChangePasswordAsync(
+        long userId,
+        ChangePasswordRequest request,
         CancellationToken cancellationToken = default);
 }

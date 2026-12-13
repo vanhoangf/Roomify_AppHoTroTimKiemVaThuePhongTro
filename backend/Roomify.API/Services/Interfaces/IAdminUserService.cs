@@ -31,4 +31,10 @@ public interface IAdminUserService
     Task<AdminUserResponse> VerifyLandlordAsync(
         long adminUserId,
         long landlordId);
+    // Cấp lại mật khẩu tạm thời cho người dùng.
+    Task<AdminResetPasswordResponse> ResetPasswordAsync(
+        long adminUserId,
+        long userId,
+        AdminResetPasswordRequest request,
+        CancellationToken cancellationToken = default);
 }

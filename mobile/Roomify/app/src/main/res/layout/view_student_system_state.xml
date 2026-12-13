@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.Roomify.Student.State.Container"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:visibility="gone"
+    tools:visibility="visible">
+    <!-- ======================================== -->
+    <!-- ROOMIFY - SYSTEM DIAGNOSTICS             -->
+    <!-- Layout trạng thái dùng chung Student     -->
+    <!-- ======================================== -->
+    <!-- 01. KHU VỰC BIỂU TƯỢNG -->
+    <FrameLayout
+        android:layout_width="112dp"
+        android:layout_height="112dp">
+        <!-- Khung HUD công nghiệp -->
+        <ImageView
+            android:id="@+id/imgStudentStateFrame"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/student_bg_state_frame"
+            android:importantForAccessibility="no" />
+        <!-- Biểu tượng trạng thái -->
+        <ImageView
+            android:id="@+id/imgStudentStateIcon"
+            style="@style/Widget.Roomify.Student.State.Icon"
+            android:src="@drawable/student_ic_empty"
+            android:visibility="gone"
+            tools:visibility="visible" />
+        <!-- ProgressBar khi đang tải -->
+        <ProgressBar
+            android:id="@+id/progressStudentState"
+            style="?android:attr/progressBarStyle"
+            android:layout_width="@dimen/student_loading_size"
+            android:layout_height="@dimen/student_loading_size"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/student_primary"
+            android:contentDescription="@string/student_state_loading_title"
+            android:visibility="gone" />
+    </FrameLayout>
+    <!-- 02. NHÃN KỸ THUẬT -->
+    <TextView
+        android:id="@+id/txtStudentStateLabel"
+        style="@style/Widget.Roomify.Student.State.Label"
+        tools:text="NO SIGNAL FOUND" />
+    <!-- 03. TIÊU ĐỀ TRẠNG THÁI -->
+    <TextView
+        android:id="@+id/txtStudentStateTitle"
+        style="@style/Widget.Roomify.Student.State.Title"
+        android:accessibilityLiveRegion="polite"
+        tools:text="Không tìm thấy phòng" />
+    <!-- 04. NỘI DUNG TRẠNG THÁI -->
+    <TextView
+        android:id="@+id/txtStudentStateDescription"
+        style="@style/Widget.Roomify.Student.State.Description"
+        tools:text="Hãy thử thay đổi từ khóa hoặc bộ lọc tìm kiếm." />
+    <!-- 05. NÚT HÀNH ĐỘNG -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnStudentStateAction"
+        style="@style/Widget.Roomify.Student.State.Action"
+        android:visibility="gone"
+        app:icon="@drawable/student_ic_refresh"
+        app:iconGravity="textStart"
+        tools:text="Thử lại"
+        tools:visibility="visible" />
+</LinearLayout>

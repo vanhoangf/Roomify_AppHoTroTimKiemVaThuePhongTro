@@ -1,4 +1,4 @@
-﻿using System.Data;
+using System.Data;
 using Microsoft.EntityFrameworkCore;
 using Roomify.API.Data;
 using Roomify.API.DTOs.Contracts;
@@ -34,6 +34,8 @@ public class RentalContractService : IRentalContractService
         long rentalRequestId,
         CreateRentalContractRequest request)
     {
+        await using var notificationTx = await _db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+
         var landlord = await _db.LandlordProfiles
             .FirstOrDefaultAsync(x => x.UserId == userId)
             ?? throw new NotFoundException(
@@ -158,6 +160,11 @@ public class RentalContractService : IRentalContractService
                 "RENTAL_CONTRACT_ALREADY_EXISTS",
                 "Không thể tạo hợp đồng vì yêu cầu thuê này đã có hợp đồng.");
         }
+
+        StudentNotificationEvents.Add(_db, rentalRequest.Student.UserId, "RENTAL_CONTRACT", contract.ContractId,
+            "Hợp đồng mới", "Bạn có hợp đồng thuê phòng mới.");
+        await _db.SaveChangesAsync();
+        await notificationTx.CommitAsync();
 
         return await GetLandlordContractByIdAsync(
             userId,

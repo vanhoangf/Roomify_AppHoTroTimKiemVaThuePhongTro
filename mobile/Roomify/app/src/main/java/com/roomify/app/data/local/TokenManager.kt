@@ -19,6 +19,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 import java.io.IOException
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.MutablePreferences
 
 // ============================================================
 // DATASTORE SINGLETON
@@ -31,9 +33,89 @@ private val Context.roomifySessionDataStore:
 
 class TokenManager(context: Context) {
 
+
+
     private val appContext = context.applicationContext
 
     private val dataStore = appContext.roomifySessionDataStore
+
+    /**
+     * Chỉ xóa phiên nếu token hiện tại vẫn khớp
+     * với phiên cần thu hồi.
+     *
+     * Kiểm tra và xóa trong cùng transaction DataStore.
+     */
+    suspend fun clearSessionIfUnchanged(
+        expectedAccessToken: String,
+        expectedRefreshToken: String
+    ): Boolean {
+
+        var cleared = false
+
+        dataStore.edit { preferences ->
+
+            val currentAccessToken =
+                preferences[Keys.ACCESS_TOKEN]
+
+            val currentRefreshToken =
+                preferences[Keys.REFRESH_TOKEN]
+
+            if (
+                currentAccessToken == expectedAccessToken &&
+                currentRefreshToken == expectedRefreshToken
+            ) {
+
+                preferences.clear()
+
+                cleared = true
+            }
+        }
+
+        return cleared
+    }
+
+    /**
+     * Chỉ cập nhật token nếu phiên đăng nhập
+     * chưa thay đổi trong quá trình refresh.
+     *
+     * Không khôi phục phiên đã bị đăng xuất.
+     */
+    suspend fun updateSessionIfUnchanged(
+        expectedAccessToken: String,
+        expectedRefreshToken: String,
+        response: LoginResponse
+    ): Boolean {
+
+        var updated = false
+
+        dataStore.edit { preferences ->
+
+            val currentAccessToken =
+                preferences[Keys.ACCESS_TOKEN]
+
+            val currentRefreshToken =
+                preferences[Keys.REFRESH_TOKEN]
+
+            val currentUserId =
+                preferences[Keys.USER_ID]
+
+            if (
+                currentAccessToken == expectedAccessToken &&
+                currentRefreshToken == expectedRefreshToken &&
+                currentUserId == response.user.userId
+            ) {
+
+                writeSession(
+                    preferences,
+                    response
+                )
+
+                updated = true
+            }
+        }
+
+        return updated
+    }
 
     // ============================================================
     // PREFERENCE KEYS
@@ -41,6 +123,13 @@ class TokenManager(context: Context) {
 
     private object Keys {
 
+        // Trạng thái bắt buộc đổi mật khẩu.
+        val MUST_CHANGE_PASSWORD =
+            booleanPreferencesKey("must_change_password")
+
+        // Thời điểm hết hạn mật khẩu tạm thời.
+        val TEMPORARY_PASSWORD_EXPIRES_AT =
+            stringPreferencesKey("temporary_password_expires_at")
         val ACCESS_TOKEN =
             stringPreferencesKey("access_token")
 
@@ -119,53 +208,101 @@ class TokenManager(context: Context) {
                         preferences[Keys.ROLE],
 
                     status =
-                        preferences[Keys.STATUS]
+                        preferences[Keys.STATUS],
+
+                    mustChangePassword =
+                        preferences[Keys.MUST_CHANGE_PASSWORD] ?: false,
+
+                    temporaryPasswordExpiresAt =
+                        preferences[Keys.TEMPORARY_PASSWORD_EXPIRES_AT]
                 )
             }
 
-    // ============================================================
-    // SAVE LOGIN SESSION
-    // ============================================================
-
+    /**
+     * Lưu phiên đăng nhập trong một transaction.
+     */
     suspend fun saveSession(
         response: LoginResponse
     ) {
 
         dataStore.edit { preferences ->
 
-            // TOKENS
+            writeSession(
+                preferences,
+                response
+            )
+        }
+    }
 
-            preferences[Keys.ACCESS_TOKEN] =
-                response.accessToken
+    /**
+     * Ghi thông tin phiên vào DataStore.
+     *
+     * Hàm dùng chung cho đăng nhập và cập nhật token.
+     * Phải được gọi bên trong dataStore.edit.
+     */
+    private fun writeSession(
+        preferences: MutablePreferences,
+        response: LoginResponse
+    ) {
 
-            preferences[Keys.REFRESH_TOKEN] =
-                response.refreshToken
+        // ==================================================
+        // 01. THÔNG TIN TOKEN
+        // ==================================================
 
-            preferences[Keys.TOKEN_TYPE] =
-                response.tokenType
+        preferences[Keys.ACCESS_TOKEN] =
+            response.accessToken
 
-            preferences[Keys.ACCESS_TOKEN_EXPIRES_AT] =
-                response.accessTokenExpiresAt
+        preferences[Keys.REFRESH_TOKEN] =
+            response.refreshToken
 
-            preferences[Keys.REFRESH_TOKEN_EXPIRES_AT] =
-                response.refreshTokenExpiresAt
+        preferences[Keys.TOKEN_TYPE] =
+            response.tokenType
 
-            // USER
+        preferences[Keys.ACCESS_TOKEN_EXPIRES_AT] =
+            response.accessTokenExpiresAt
 
-            preferences[Keys.USER_ID] =
-                response.user.userId
+        preferences[Keys.REFRESH_TOKEN_EXPIRES_AT] =
+            response.refreshTokenExpiresAt
 
-            preferences[Keys.EMAIL] =
-                response.user.email
+        // ==================================================
+        // 02. THÔNG TIN NGƯỜI DÙNG
+        // ==================================================
 
-            preferences[Keys.FULL_NAME] =
-                response.user.fullName
+        preferences[Keys.USER_ID] =
+            response.user.userId
 
-            preferences[Keys.ROLE] =
-                response.user.role
+        preferences[Keys.EMAIL] =
+            response.user.email
 
-            preferences[Keys.STATUS] =
-                response.user.status
+        preferences[Keys.FULL_NAME] =
+            response.user.fullName
+
+        preferences[Keys.ROLE] =
+            response.user.role
+
+        preferences[Keys.STATUS] =
+            response.user.status
+
+        // ==================================================
+        // 03. TRẠNG THÁI BẢO MẬT
+        // ==================================================
+
+        preferences[Keys.MUST_CHANGE_PASSWORD] =
+            response.user.mustChangePassword
+
+        val expiresAt =
+            response.user.temporaryPasswordExpiresAt
+
+        if (expiresAt.isNullOrBlank()) {
+
+            preferences.remove(
+                Keys.TEMPORARY_PASSWORD_EXPIRES_AT
+            )
+
+        } else {
+
+            preferences[Keys.TEMPORARY_PASSWORD_EXPIRES_AT] =
+                expiresAt
         }
     }
 

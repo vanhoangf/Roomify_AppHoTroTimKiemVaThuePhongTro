@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Industrial Solid - logout / Student -->
+    <path
+        android:fillColor="@color/student_secondary"
+        android:fillType="evenOdd"
+        android:pathData="M2,2 H13 V6 H6 V18 H13 V22 H2 Z M16,5 L23,12 L16,19 L13,16 L15,14 H9 V10 H15 L13,8 Z" />
+
+</vector>

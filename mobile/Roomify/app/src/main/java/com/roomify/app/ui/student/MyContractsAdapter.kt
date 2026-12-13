@@ -2,16 +2,13 @@ package com.roomify.app.ui.student
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-
 import com.roomify.app.R
 import com.roomify.app.data.remote.dto.contracts.RentalContractResponse
 import com.roomify.app.databinding.ItemRentalContractBinding
-
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -55,10 +52,7 @@ class MyContractsAdapter(
             binding.tvMonthlyRent.text =
                 "${money.format(item.monthlyRent)}/tháng"
 
-            val status =
-                item.status.uppercase(
-                    Locale.ROOT
-                )
+            val status = item.status.uppercase(Locale.ROOT)
 
             binding.chipStatus.text =
                 when (status) {
@@ -84,13 +78,13 @@ class MyContractsAdapter(
 
                     "ACTIVE",
                     "COMPLETED" ->
-                        R.color.status_success
+                        R.color.student_success
 
                     "CANCELLED" ->
-                        R.color.status_error
+                        R.color.student_error
 
                     else ->
-                        R.color.primary_blue
+                        R.color.student_warning
                 }
 
             binding.chipStatus.setTextColor(
@@ -114,10 +108,7 @@ class MyContractsAdapter(
         }
     }
 
-    private fun formatDate(
-        value: String?
-    ): String {
-
+    private fun formatDate(value: String?): String {
         if (value.isNullOrBlank()) {
             return "Chưa xác định"
         }
@@ -144,9 +135,7 @@ class MyContractsAdapter(
 
         return ContractViewHolder(
             ItemRentalContractBinding.inflate(
-                LayoutInflater.from(
-                    parent.context
-                ),
+                LayoutInflater.from(parent.context),
                 parent,
                 false
             )

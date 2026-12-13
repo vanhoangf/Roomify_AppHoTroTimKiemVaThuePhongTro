@@ -66,5 +66,11 @@ data class RoomCardResponse(
     val distanceKm: Double?,
 
     @SerializedName("publishedAt")
-    val publishedAt: String?
+    val publishedAt: String?,
+
+    @SerializedName("latitude")
+    val latitude: Double? = null,
+
+    @SerializedName("longitude")
+    val longitude: Double? = null
 )

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:interpolator/fast_out_slow_in">
+
+    <!-- Dịch chuyển màn hình mới từ bên phải -->
+
+    <translate
+        android:fromXDelta="100%p"
+        android:toXDelta="0"
+        android:duration="@integer/student_motion_slide" />
+
+    <alpha
+        android:fromAlpha="0.85"
+        android:toAlpha="1.0"
+        android:duration="@integer/student_motion_slide" />
+
+</set>

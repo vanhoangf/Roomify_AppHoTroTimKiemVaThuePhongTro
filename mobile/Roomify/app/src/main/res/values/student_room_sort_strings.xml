@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="student_sort_title">Sắp xếp theo</string>
+    <string name="student_sort_newest">Mới nhất đăng tải</string>
+    <string name="student_sort_price_asc">Giá thấp đến cao</string>
+    <string name="student_sort_price_desc">Giá cao đến thấp</string>
+    <string name="student_sort_distance">Khoảng cách gần nhất</string>
+    <string name="student_sort_area_desc">Diện tích rộng nhất</string>
+    <string name="student_sort_button">Sắp xếp: %1$s</string>
+    <string name="student_sort_location_summary">Quanh %1$s · 5 km</string>
+    <string name="student_sort_distance_note">Chọn trường đại học làm tâm tìm kiếm. Chỉ hiển thị phòng trong bán kính 5 km; các bộ lọc hiện tại vẫn được giữ nguyên.</string>
+    <string name="student_sort_choose_university">Chọn trường đại học</string>
+    <string name="student_sort_no_university">Chưa có trường đại học trong danh mục.</string>
+    <string name="student_sort_university_error">Không thể tải danh mục trường. Vui lòng thử lại.</string>
+    <string name="student_sort_retry">Thử lại</string>
+    <string name="student_sort_cancel">Quay lại</string>
+    <string name="student_sort_apply">Áp dụng</string>
+    <string name="student_sort_applied">Sắp xếp: %1$s</string>
+</resources>

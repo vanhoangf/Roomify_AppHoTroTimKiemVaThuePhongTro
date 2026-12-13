@@ -1,4 +1,3 @@
-﻿
 using System.Data;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -401,6 +400,22 @@ public class ViewingAppointmentService : IViewingAppointmentService
             oldAt,
             newEventAt,
             normalizedNote);
+
+        // Chỉ thông báo các quyết định của chủ trọ, lưu cùng lịch hẹn.
+        if (asLandlord)
+        {
+            var title = action switch
+            {
+                "CONFIRM" => "Lịch xem phòng đã được xác nhận",
+                "PROPOSE" => "Chủ trọ đề xuất lịch xem mới",
+                "REJECT" => "Lịch xem phòng bị từ chối",
+                _ => null
+            };
+            if (title is not null)
+                StudentNotificationEvents.Add(_db, appt.Student.UserId,
+                    "VIEWING_APPOINTMENT", appt.AppointmentId, title,
+                    "Vui lòng mở lịch xem phòng để kiểm tra thông tin mới nhất.");
+        }
 
         try
         {

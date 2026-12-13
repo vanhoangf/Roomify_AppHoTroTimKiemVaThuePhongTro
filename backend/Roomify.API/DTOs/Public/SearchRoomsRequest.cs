@@ -10,6 +10,11 @@ public class SearchRoomsRequest
 
     public long? UniversityId { get; set; }
 
+    // Tọa độ vị trí hiện tại của sinh viên.
+    public double? Latitude { get; set; }
+
+    public double? Longitude { get; set; }
+
     public double? RadiusKm { get; set; }
 
     public int? PropertyTypeId { get; set; }

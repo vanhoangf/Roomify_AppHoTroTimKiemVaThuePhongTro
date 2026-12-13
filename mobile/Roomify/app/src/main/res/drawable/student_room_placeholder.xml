@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Lớp nền tối -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:startColor="@color/student_surface_elevated"
+                android:endColor="@color/student_background_secondary" />
+            <stroke
+                android:width="1dp"
+                android:color="@color/student_border_subtle" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+
+    <!-- Khung kỹ thuật -->
+    <item
+        android:left="8dp"
+        android:top="8dp"
+        android:right="8dp"
+        android:bottom="8dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/student_transparent" />
+            <stroke
+                android:width="1dp"
+                android:color="@color/student_glass_border" />
+            <corners android:radius="6dp" />
+        </shape>
+    </item>
+
+    <!-- Thanh HUD nhỏ phía trên -->
+    <item
+        android:left="12dp"
+        android:top="12dp"
+        android:right="44dp"
+        android:bottom="64dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/student_glow_subtle" />
+            <corners android:radius="2dp" />
+        </shape>
+    </item>
+
+    <!-- Icon gallery ở giữa -->
+    <item
+        android:width="30dp"
+        android:height="30dp"
+        android:gravity="center"
+        android:drawable="@drawable/student_ic_gallery" />
+
+</layer-list>

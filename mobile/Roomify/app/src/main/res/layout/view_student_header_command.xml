@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.Roomify.Student.Header">
+    <!-- ======================================== -->
+    <!-- COMMAND HEADER                          -->
+    <!-- Thanh tiêu đề chính của Student Home    -->
+    <!-- ======================================== -->
+    <LinearLayout
+        style="@style/Widget.Roomify.Student.Header.Content">
+        <!-- Khu vực nhận diện thương hiệu -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <!-- Sử dụng Logo & Name từ bước 5 -->
+            <include
+                android:id="@+id/studentHeaderBrand"
+                layout="@layout/view_student_logo_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+            <!-- Nhãn kỹ thuật bên dưới thương hiệu -->
+            <TextView
+                android:id="@+id/txtStudentCommandLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="44dp"
+                android:layout_marginTop="@dimen/student_space_2"
+                android:text="@string/student_header_command"
+                android:textAppearance="@style/TextAppearance.Student.HudLabel"
+                android:textColor="@color/student_secondary" />
+        </LinearLayout>
+        <!-- Khu vực thông báo -->
+        <FrameLayout
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginStart="@dimen/student_space_8">
+            <!-- Nút mở màn hình thông báo -->
+            <ImageButton
+                android:id="@+id/btnStudentHeaderNotification"
+                style="@style/Widget.Roomify.Student.Header.Action"
+                android:layout_gravity="center"
+                android:src="@drawable/student_ic_bell"
+                android:contentDescription="@string/student_action_notifications" />
+            <!-- Số lượng thông báo chưa đọc -->
+            <TextView
+                android:id="@+id/txtStudentHeaderNotificationCount"
+                style="@style/Widget.Roomify.Student.Header.Badge"
+                android:layout_gravity="top|end"
+                android:visibility="gone"
+                android:importantForAccessibility="no"
+                tools:text="3"
+                tools:visibility="visible" />
+        </FrameLayout>
+    </LinearLayout>
+    <!-- Đường giáp dưới Header -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="12dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/student_bg_header_edge"
+        android:importantForAccessibility="no" />
+</LinearLayout>

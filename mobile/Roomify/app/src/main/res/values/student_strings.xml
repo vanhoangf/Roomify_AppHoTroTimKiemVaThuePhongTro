@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tên thương hiệu dành cho Student -->
+
+    <string name="student_brand_name"
+        translatable="false">ROOMIFY</string>
+
+    <!-- ======================================== -->
+    <!-- TACTICAL HEADER                         -->
+    <!-- ======================================== -->
+
+    <string name="student_header_command"
+        translatable="false">STUDENT COMMAND</string>
+
+    <string name="student_header_search">
+    Tìm kiếm phòng
+    </string>
+
+    <string name="student_header_saved">
+    Phòng yêu thích
+    </string>
+
+    <string name="student_header_messages">
+    Tin nhắn
+    </string>
+
+    <string name="student_header_account">
+    Tài khoản
+    </string>
+
+    <string name="student_header_room_detail">
+    Chi tiết phòng
+    </string>
+
+    <string name="student_hud_room_scanner"
+        translatable="false">ROOM SCANNER / 02</string>
+
+    <string name="student_hud_saved"
+        translatable="false">SAVED ROOMS / 03</string>
+
+    <string name="student_hud_messages"
+        translatable="false">COMMUNICATION / 04</string>
+
+    <string name="student_hud_account"
+        translatable="false">PERSONAL PROFILE / 05</string>
+
+    <string name="student_hud_room_detail"
+        translatable="false">ROOM INFORMATION</string>
+
+    <string name="student_action_back">
+    Quay lại
+    </string>
+
+    <string name="student_action_notifications">
+    Thông báo
+    </string>
+
+    <string name="student_action_filter">
+    Bộ lọc tìm kiếm
+    </string>
+
+    <string name="student_action_favorite">
+    Yêu thích
+    </string>
+
+    <string name="student_action_edit_profile">
+    Chỉnh sửa hồ sơ
+    </string>
+
+    <string name="student_header_unread_count">
+    %1$d thông báo chưa đọc
+    </string>
+    <!-- ======================================== -->
+    <!-- CENTRAL REACTOR NAVIGATION               -->
+    <!-- ======================================== -->
+
+    <string name="student_nav_home">Trang chủ</string>
+
+    <string name="student_nav_saved">Yêu thích</string>
+
+    <string name="student_nav_search">Tìm phòng</string>
+
+    <string name="student_nav_messages">Tin nhắn</string>
+
+    <string name="student_nav_account">Tài khoản</string>
+
+    <!-- ======================================== -->
+    <!-- SYSTEM DIAGNOSTICS                       -->
+    <!-- ======================================== -->
+
+
+    <!-- 01. Loading State -->
+
+    <string name="student_state_loading_label"
+        translatable="false">SYSTEM SCANNING</string>
+
+    <string name="student_state_loading_title">
+    Đang tải dữ liệu
+    </string>
+
+    <string name="student_state_loading_description">
+    Đang tải thông tin, vui lòng chờ trong giây lát.
+    </string>
+
+
+    <!-- 02. Empty State -->
+
+    <string name="student_state_empty_label"
+        translatable="false">NO SIGNAL FOUND</string>
+
+    <string name="student_state_empty_title">
+    Chưa có dữ liệu
+    </string>
+
+    <string name="student_state_empty_description">
+    Nội dung sẽ xuất hiện tại đây khi có dữ liệu mới.
+    </string>
+
+
+    <!-- 03. Offline State -->
+
+    <string name="student_state_offline_label"
+        translatable="false">CONNECTION LOST</string>
+
+    <string name="student_state_offline_title">
+    Mất kết nối
+    </string>
+
+    <string name="student_state_offline_description">
+    Không thể kết nối đến hệ thống. Vui lòng kiểm tra kết nối mạng.
+    </string>
+
+
+    <!-- 04. Error State -->
+
+    <string name="student_state_error_label"
+        translatable="false">SYSTEM ERROR</string>
+
+    <string name="student_state_error_title">
+    Đã xảy ra lỗi
+    </string>
+
+    <string name="student_state_error_description">
+    Không thể tải dữ liệu. Vui lòng thử lại.
+    </string>
+
+
+    <!-- 05. Các hành động -->
+
+    <string name="student_state_retry">
+    Thử lại
+    </string>
+
+    <string name="student_state_explore">
+    Khám phá phòng trọ
+    </string>
+
+    <string name="student_state_clear_filter">
+    Xóa bộ lọc
+    </string>
+
+
+    <!-- 06. Trạng thái riêng cho từng chức năng -->
+
+    <string name="student_empty_rooms_title">
+    Không tìm thấy phòng
+    </string>
+
+    <string name="student_empty_rooms_description">
+    Hãy thử thay đổi từ khóa hoặc điều chỉnh bộ lọc tìm kiếm.
+    </string>
+
+    <string name="student_empty_saved_title">
+    Chưa có phòng yêu thích
+    </string>
+
+    <string name="student_empty_saved_description">
+    Lưu những phòng bạn quan tâm để dễ dàng xem lại sau này.
+    </string>
+
+    <string name="student_empty_messages_title">
+    Chưa có cuộc trò chuyện
+    </string>
+
+    <string name="student_empty_messages_description">
+    Tin nhắn giữa bạn và chủ trọ sẽ xuất hiện tại đây.
+    </string>
+
+    <string name="student_empty_appointments_title">
+    Chưa có lịch xem phòng
+    </string>
+
+    <string name="student_empty_appointments_description">
+    Khám phá phòng trọ và đặt lịch xem khi tìm được phòng phù hợp.
+    </string>
+
+    <string name="student_empty_rental_requests_title">
+    Chưa có yêu cầu thuê phòng
+    </string>
+
+    <string name="student_empty_rental_requests_description">
+    Các yêu cầu thuê phòng của bạn sẽ được hiển thị tại đây.
+    </string>
+
+    <string name="student_empty_contracts_title">
+    Chưa có hợp đồng
+    </string>
+
+    <string name="student_empty_contracts_description">
+    Thông tin hợp đồng thuê phòng sẽ xuất hiện tại đây.
+    </string>
+
+    <string name="student_empty_payments_title">
+    Chưa có giao dịch
+    </string>
+
+    <string name="student_empty_payments_description">
+    Thông tin thanh toán của bạn sẽ được hiển thị tại đây.
+    </string>
+
+    <string name="student_empty_notifications_title">
+    Chưa có thông báo
+    </string>
+
+    <string name="student_empty_notifications_description">
+    Bạn sẽ nhận được thông báo khi có cập nhật mới.
+    </string>
+</resources>

@@ -2,118 +2,111 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
-    app:cardBackgroundColor="@color/surface_white"
-    app:cardCornerRadius="16dp"
+    app:cardBackgroundColor="@color/student_surface"
     app:cardElevation="0dp"
-    app:strokeColor="@color/stroke_border"
-    app:strokeWidth="1dp">
-
+    app:strokeColor="@color/student_border"
+    app:strokeWidth="1dp"
+    style="@style/Widget.Roomify.Student.Card.Armor"
+    app:shapeAppearanceOverlay="@style/ShapeAppearance.Roomify.Student.Armor">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="16dp">
-
-        <!-- ROOM + STATUS -->
+        <!-- 01. PHÒNG VÀ TRẠNG THÁI -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal">
-
             <TextView
                 android:id="@+id/tvRoomTitle"
-                style="@style/TextAppearance.Roomify.CardTitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:maxLines="2"
-                android:text="Tên phòng" />
-
+                android:text="Tên phòng"
+                android:textAppearance="@style/TextAppearance.Student.CardTitle" />
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Chờ xác nhận"
                 android:textSize="11sp"
-                app:chipBackgroundColor="@color/chip_bg"
-                app:ensureMinTouchTargetSize="false" />
-
+                app:chipBackgroundColor="@color/student_background_secondary"
+                app:ensureMinTouchTargetSize="false"
+                android:textColor="@color/student_warning"
+                android:fontFamily="@font/student_be_vietnam_semibold"
+                app:chipStrokeColor="@color/student_border"
+                app:chipStrokeWidth="1dp"
+                android:clickable="false"
+                android:focusable="false" />
         </LinearLayout>
-
         <TextView
             android:id="@+id/tvPropertyName"
-            style="@style/TextAppearance.Roomify.Secondary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Tên khu trọ" />
-
-        <!-- SCHEDULE -->
+            android:text="Tên khu trọ"
+            android:textAppearance="@style/TextAppearance.Student.Secondary" />
+        <!-- 02. LỊCH ĐÃ CHỌN -->
         <TextView
-            style="@style/TextAppearance.Roomify.Caption"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="LỊCH ĐÃ CHỌN" />
-
+            android:text="LỊCH ĐÃ CHỌN"
+            android:textAppearance="@style/TextAppearance.Student.Caption" />
         <TextView
             android:id="@+id/tvScheduledAt"
-            style="@style/TextAppearance.Roomify.CardTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="19/11/2026 • 10:00" />
-
-        <!-- PROPOSED TIME -->
+            android:text="19/11/2026 • 10:00"
+            android:textAppearance="@style/TextAppearance.Student.CardTitle" />
+        <!-- 03. GIỜ CHỦ TRỌ ĐỀ XUẤT -->
         <LinearLayout
             android:id="@+id/proposedContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:background="@color/surface_light"
+            android:background="@color/student_surface_elevated"
             android:orientation="vertical"
             android:padding="12dp"
             android:visibility="gone">
-
             <TextView
-                style="@style/TextAppearance.Roomify.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="CHỦ TRỌ ĐỀ XUẤT GIỜ MỚI"
-                android:textColor="@color/primary_blue" />
-
+                android:textColor="@color/student_primary"
+                android:textAppearance="@style/TextAppearance.Student.Caption" />
             <TextView
                 android:id="@+id/tvProposedAt"
-                style="@style/TextAppearance.Roomify.CardTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp" />
-
+                android:layout_marginTop="4dp"
+                android:textAppearance="@style/TextAppearance.Student.CardTitle" />
         </LinearLayout>
-
-        <!-- STUDENT NOTE -->
+        <!-- GHI CHÚ SINH VIÊN -->
         <TextView
             android:id="@+id/tvNote"
-            style="@style/TextAppearance.Roomify.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:visibility="gone" />
-
-        <!-- LANDLORD NOTE -->
+            android:visibility="gone"
+            android:textAppearance="@style/TextAppearance.Student.Body" />
+        <!-- PHẢN HỒI CHỦ TRỌ -->
         <TextView
             android:id="@+id/tvLandlordNote"
-            style="@style/TextAppearance.Roomify.Secondary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:visibility="gone" />
-
-        <!-- ACTIONS -->
+            android:visibility="gone"
+            android:textAppearance="@style/TextAppearance.Student.Secondary" />
+        <!-- THANH HÀNH ĐỘNG -->
         <LinearLayout
             android:id="@+id/actionContainer"
             android:layout_width="match_parent"
@@ -121,28 +114,25 @@
             android:layout_marginTop="16dp"
             android:gravity="end"
             android:orientation="horizontal">
-
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCancel"
-                style="@style/Widget.Material3.Button.TextButton"
+                style="@style/Widget.Roomify.Student.Button.Hud.Danger"
                 android:layout_width="wrap_content"
-                android:layout_height="44dp"
+                android:layout_height="wrap_content"
                 android:text="Hủy lịch"
                 android:textAllCaps="false"
-                android:textColor="@color/status_error" />
-
+                android:textColor="@color/student_error"
+                android:minHeight="48dp" />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAcceptProposal"
-                style="@style/Widget.Roomify.Button.Primary"
+                style="@style/Widget.Roomify.Student.Button.Hud"
                 android:layout_width="wrap_content"
-                android:layout_height="44dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:text="Chấp nhận giờ mới"
                 android:textAllCaps="false"
-                android:visibility="gone" />
-
+                android:visibility="gone"
+                android:minHeight="48dp" />
         </LinearLayout>
-
     </LinearLayout>
-
 </com.google.android.material.card.MaterialCardView>

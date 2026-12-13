@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Industrial Solid - heart_outline / Student -->
+    <path
+        android:fillColor="@color/student_secondary"
+        android:fillType="evenOdd"
+        android:pathData="M12,22 L2,12 C-3,3 7,-1 12,6 C17,-1 27,3 22,12 Z M12,18 L4,10 C1,4 8,2 12,9 C16,2 23,4 20,10 Z" />
+
+</vector>

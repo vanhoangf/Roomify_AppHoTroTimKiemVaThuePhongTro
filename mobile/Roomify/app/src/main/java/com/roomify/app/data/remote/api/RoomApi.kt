@@ -53,7 +53,21 @@ interface RoomApi {
         page: Int = 1,
 
         @Query("PageSize")
-        pageSize: Int = 6
+        pageSize: Int = 6,
+
+        @Query("UniversityId")
+        universityId: Long? = null,
+
+        @Query("RadiusKm")
+        radiusKm: Double? = null,
+
+        @Query("Latitude")
+        latitude: Double? = null,
+
+        @Query("Longitude")
+        longitude: Double? = null
+
+
 
     ): Response<PagedResponse<RoomCardResponse>>
 

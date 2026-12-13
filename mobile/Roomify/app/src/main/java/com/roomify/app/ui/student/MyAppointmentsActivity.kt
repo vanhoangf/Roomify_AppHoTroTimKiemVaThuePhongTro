@@ -1,56 +1,42 @@
 package com.roomify.app.ui.student
 
 import android.os.Bundle
-import android.widget.Toast
-
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.roomify.app.R
 import com.roomify.app.data.remote.api.ViewingAppointmentApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.dto.appointments.ViewingAppointmentResponse
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.ViewingAppointmentRepository
 import com.roomify.app.databinding.ActivityMyAppointmentsBinding
-
+import com.roomify.app.ui.common.feedback.TitaniumDialogHelper
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import kotlinx.coroutines.launch
 
-class MyAppointmentsActivity :
-    AppCompatActivity() {
+/**
+ * Hiển thị lịch xem, hủy lịch và chấp nhận giờ đề xuất.
+ */
+class MyAppointmentsActivity : AppCompatActivity() {
 
-    private lateinit var binding:
-            ActivityMyAppointmentsBinding
+    private lateinit var binding: ActivityMyAppointmentsBinding
+    private lateinit var repository: ViewingAppointmentRepository
+    private lateinit var adapter: MyAppointmentsAdapter
+    private var actionRunning = false
 
-    private lateinit var repository:
-            ViewingAppointmentRepository
-
-    private lateinit var adapter:
-            MyAppointmentsAdapter
-
-    private var actionRunning =
-        false
-
-    override fun onCreate(
-        savedInstanceState: Bundle?
-    ) {
-        super.onCreate(
-            savedInstanceState
-        )
+    override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_Roomify_Student)
+        super.onCreate(savedInstanceState)
 
         binding =
             ActivityMyAppointmentsBinding
-                .inflate(
-                    layoutInflater
-                )
+                .inflate(layoutInflater)
 
-        setContentView(
-            binding.root
-        )
+        setContentView(binding.root)
 
         setupInsets()
         setupRepository()
@@ -60,15 +46,21 @@ class MyAppointmentsActivity :
         loadAppointments()
     }
 
+    // Chỉ hiển thị phản hồi một lần sau khi màn hình đích đã sẵn sàng.
+    override fun onResume() {
+        super.onResume()
+        if (intent.getBooleanExtra("roomify.student.feedback.submitted", false)) {
+            intent.removeExtra("roomify.student.feedback.submitted")
+            TitaniumFeedbackHelper.success(this, "Đã gửi yêu cầu đặt lịch xem phòng.")
+        }
+    }
+
     private fun setupInsets() {
 
-        val root =
-            binding.myAppointmentsRoot
+        val root = binding.myAppointmentsRoot
 
         ViewCompat
-            .setOnApplyWindowInsetsListener(
-                root
-            ) { view, insets ->
+            .setOnApplyWindowInsetsListener(root) { view, insets ->
 
                 val bars =
                     insets.getInsets(
@@ -89,9 +81,7 @@ class MyAppointmentsActivity :
 
     private fun setupRepository() {
 
-        RetrofitClient.initialize(
-            applicationContext
-        )
+        RetrofitClient.initialize(applicationContext)
 
         val api =
             RetrofitClient.createService(
@@ -99,9 +89,7 @@ class MyAppointmentsActivity :
             )
 
         repository =
-            ViewingAppointmentRepository(
-                api
-            )
+            ViewingAppointmentRepository(api)
     }
 
     private fun setupRecyclerView() {
@@ -110,15 +98,11 @@ class MyAppointmentsActivity :
             MyAppointmentsAdapter(
 
                 onCancel = {
-                    confirmCancel(
-                        it
-                    )
+                    confirmCancel(it)
                 },
 
                 onAcceptProposal = {
-                    confirmAcceptProposal(
-                        it
-                    )
+                    confirmAcceptProposal(it)
                 }
             )
 
@@ -167,16 +151,13 @@ class MyAppointmentsActivity :
 
                 is ApiResult.Success -> {
 
-                    val data =
-                        result.data
+                    val data = result.data
 
                     val items =
                         data?.items
                             .orEmpty()
 
-                    adapter.submitList(
-                        items
-                    )
+                    adapter.submitList(items)
 
                     binding.progressAppointments
                         .isVisible =
@@ -205,9 +186,7 @@ class MyAppointmentsActivity :
 
                 is ApiResult.Error -> {
 
-                    showError(
-                        result.exception.message
-                    )
+                    showError(result.exception.message)
                 }
 
                 ApiResult.Loading ->
@@ -220,30 +199,17 @@ class MyAppointmentsActivity :
         item: ViewingAppointmentResponse
     ) {
 
-        MaterialAlertDialogBuilder(
-            this
+        TitaniumDialogHelper.confirm(
+            activity = this,
+            title = "Hủy lịch xem phòng?",
+            message = "Bạn có chắc muốn hủy lịch xem \"${item.roomTitle}\"?",
+            confirmLabel = "Hủy lịch",
+            cancelLabel = "Không",
+            type = TitaniumFeedbackHelper.Type.WARNING,
+            onConfirm = {
+                cancelAppointment(item.appointmentId)
+            }
         )
-            .setTitle(
-                "Hủy lịch xem phòng?"
-            )
-            .setMessage(
-                "Bạn có chắc muốn hủy lịch xem \"${item.roomTitle}\"?"
-            )
-            .setNegativeButton(
-                "Không"
-            ) { dialog, _ ->
-
-                dialog.dismiss()
-            }
-            .setPositiveButton(
-                "Hủy lịch"
-            ) { _, _ ->
-
-                cancelAppointment(
-                    item.appointmentId
-                )
-            }
-            .show()
     }
 
     private fun cancelAppointment(
@@ -263,18 +229,15 @@ class MyAppointmentsActivity :
 
             when (
                 val result =
-                    repository.cancel(
-                        appointmentId
-                    )
+                    repository.cancel(appointmentId)
             ) {
 
                 is ApiResult.Success -> {
 
-                    Toast.makeText(
-                        this@MyAppointmentsActivity,
-                        "Đã hủy lịch xem phòng.",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    TitaniumFeedbackHelper.success(
+                        activity = this@MyAppointmentsActivity,
+                        message = "Đã hủy lịch xem phòng."
+                    )
 
                     actionRunning =
                         false
@@ -290,9 +253,7 @@ class MyAppointmentsActivity :
                     binding.progressAppointments
                         .isVisible = false
 
-                    showToast(
-                        result.exception.message
-                    )
+                    showToast(result.exception.message)
                 }
 
                 ApiResult.Loading ->
@@ -305,28 +266,17 @@ class MyAppointmentsActivity :
         item: ViewingAppointmentResponse
     ) {
 
-        MaterialAlertDialogBuilder(
-            this
-        )
-            .setTitle(
-                "Chấp nhận giờ mới?"
-            )
-            .setMessage(
-                "Xác nhận sử dụng thời gian mới do chủ trọ đề xuất?"
-            )
-            .setNegativeButton(
-                "Để sau",
-                null
-            )
-            .setPositiveButton(
-                "Chấp nhận"
-            ) { _, _ ->
-
-                acceptProposal(
-                    item.appointmentId
-                )
+        TitaniumDialogHelper.confirm(
+            activity = this,
+            title = "Chấp nhận giờ mới?",
+            message = "Xác nhận sử dụng thời gian mới do chủ trọ đề xuất?",
+            confirmLabel = "Chấp nhận",
+            cancelLabel = "Để sau",
+            type = TitaniumFeedbackHelper.Type.INFORMATION,
+            onConfirm = {
+                acceptProposal(item.appointmentId)
             }
-            .show()
+        )
     }
 
     private fun acceptProposal(
@@ -347,18 +297,15 @@ class MyAppointmentsActivity :
             when (
                 val result =
                     repository
-                        .acceptProposal(
-                            appointmentId
-                        )
+                        .acceptProposal(appointmentId)
             ) {
 
                 is ApiResult.Success -> {
 
-                    Toast.makeText(
-                        this@MyAppointmentsActivity,
-                        "Đã chấp nhận giờ xem mới.",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    TitaniumFeedbackHelper.success(
+                        activity = this@MyAppointmentsActivity,
+                        message = "Đã chấp nhận giờ xem mới."
+                    )
 
                     actionRunning =
                         false
@@ -374,9 +321,7 @@ class MyAppointmentsActivity :
                     binding.progressAppointments
                         .isVisible = false
 
-                    showToast(
-                        result.exception.message
-                    )
+                    showToast(result.exception.message)
                 }
 
                 ApiResult.Loading ->
@@ -456,10 +401,9 @@ class MyAppointmentsActivity :
         message: String
     ) {
 
-        Toast.makeText(
-            this,
-            message,
-            Toast.LENGTH_LONG
-        ).show()
+        TitaniumFeedbackHelper.error(
+            activity = this,
+            message = message
+        )
     }
 }

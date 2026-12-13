@@ -1,60 +1,37 @@
 package com.roomify.app.ui.student
 
 import android.os.Bundle
-
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.PagerSnapHelper
 import androidx.recyclerview.widget.RecyclerView
-
+import com.roomify.app.R
 import com.roomify.app.databinding.ActivityRoomGalleryBinding
 
-class RoomGalleryActivity :
-    AppCompatActivity() {
-
+class RoomGalleryActivity : AppCompatActivity() {
     companion object {
+        const val EXTRA_IMAGE_URLS = "extra_image_urls"
 
-        const val EXTRA_IMAGE_URLS =
-            "extra_image_urls"
-
-        const val EXTRA_START_POSITION =
-            "extra_start_position"
+        const val EXTRA_START_POSITION = "extra_start_position"
     }
 
-    private lateinit var binding:
-            ActivityRoomGalleryBinding
+    private lateinit var binding: ActivityRoomGalleryBinding
+    private lateinit var layoutManager: LinearLayoutManager
+    private val snapHelper = PagerSnapHelper()
+    private var imageUrls: List<String> = emptyList()
 
-    private lateinit var layoutManager:
-            LinearLayoutManager
+    private var startPosition = 0
 
-    private val snapHelper =
-        PagerSnapHelper()
+    override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_Roomify_Student)
+        super.onCreate(savedInstanceState)
 
-    private var imageUrls:
-            List<String> =
-        emptyList()
+        binding = ActivityRoomGalleryBinding
+            .inflate(layoutInflater)
 
-    private var startPosition =
-        0
-
-    override fun onCreate(
-        savedInstanceState: Bundle?
-    ) {
-        super.onCreate(
-            savedInstanceState
-        )
-
-        binding =
-            ActivityRoomGalleryBinding
-                .inflate(
-                    layoutInflater
-                )
-
-        setContentView(
-            binding.root
-        )
+        setContentView(binding.root)
 
         readIntent()
         setupWindowInsets()
@@ -62,52 +39,34 @@ class RoomGalleryActivity :
         setupListeners()
     }
 
-    // ========================================================
-    // INTENT
-    // ========================================================
+    // 01. DỮ LIỆU INTENT
 
     private fun readIntent() {
+        imageUrls = intent.getStringArrayListExtra(EXTRA_IMAGE_URLS) ?: arrayListOf()
 
-        imageUrls =
-            intent.getStringArrayListExtra(
-                EXTRA_IMAGE_URLS
-            ) ?: arrayListOf()
-
-        startPosition =
-            intent.getIntExtra(
-                EXTRA_START_POSITION,
-                0
-            )
+        startPosition = intent.getIntExtra(
+            EXTRA_START_POSITION,
+            0
+        )
 
         if (imageUrls.isEmpty()) {
-
             finish()
 
             return
         }
 
-        startPosition =
-            startPosition.coerceIn(
-                imageUrls.indices
-            )
+        startPosition = startPosition.coerceIn(imageUrls.indices)
     }
 
-    // ========================================================
-    // WINDOW INSETS
-    // ========================================================
+    // 02. VÙNG HIỂN THỊ AN TOÀN
 
     private fun setupWindowInsets() {
-
         ViewCompat
-            .setOnApplyWindowInsetsListener(
-                binding.galleryRoot
-            ) { view, insets ->
-
-                val bars =
-                    insets.getInsets(
-                        WindowInsetsCompat
-                            .Type.systemBars()
-                    )
+            .setOnApplyWindowInsetsListener(binding.galleryRoot) { view, insets ->
+                val bars = insets.getInsets(
+                    WindowInsetsCompat
+                        .Type.systemBars()
+                )
 
                 view.setPadding(
                     bars.left,
@@ -120,54 +79,36 @@ class RoomGalleryActivity :
             }
     }
 
-    // ========================================================
-    // GALLERY
-    // ========================================================
+    // 03. THƯ VIỆN ẢNH
 
     private fun setupGallery() {
-
         if (imageUrls.isEmpty()) {
             return
         }
 
-        layoutManager =
-            LinearLayoutManager(
-                this,
-                LinearLayoutManager.HORIZONTAL,
-                false
-            )
-
-        binding.rvGallery.layoutManager =
-            layoutManager
-
-        binding.rvGallery.adapter =
-            RoomGalleryAdapter(
-                imageUrls
-            )
-
-        snapHelper.attachToRecyclerView(
-            binding.rvGallery
+        layoutManager = LinearLayoutManager(
+            this,
+            LinearLayoutManager.HORIZONTAL,
+            false
         )
 
-        binding.rvGallery.scrollToPosition(
-            startPosition
-        )
+        binding.rvGallery.layoutManager = layoutManager
 
-        updateCounter(
-            startPosition
-        )
+        binding.rvGallery.adapter = RoomGalleryAdapter(imageUrls)
+
+        snapHelper.attachToRecyclerView(binding.rvGallery)
+
+        binding.rvGallery.scrollToPosition(startPosition)
+
+        updateCounter(startPosition)
 
         binding.rvGallery
             .addOnScrollListener(
-                object :
-                    RecyclerView.OnScrollListener() {
-
+                object: RecyclerView.OnScrollListener() {
                     override fun onScrollStateChanged(
-                        recyclerView:
-                        RecyclerView,
+                        recyclerView: RecyclerView,
                         newState: Int
                     ) {
-
                         super
                             .onScrollStateChanged(
                                 recyclerView,
@@ -176,10 +117,9 @@ class RoomGalleryActivity :
 
                         if (
                             newState ==
-                            RecyclerView
-                                .SCROLL_STATE_IDLE
+                                RecyclerView
+                                    .SCROLL_STATE_IDLE
                         ) {
-
                             updateCurrentPosition()
                         }
                     }
@@ -188,46 +128,28 @@ class RoomGalleryActivity :
     }
 
     private fun updateCurrentPosition() {
+        val snappedView = snapHelper.findSnapView(layoutManager) ?: return
 
-        val snappedView =
-            snapHelper.findSnapView(
-                layoutManager
-            ) ?: return
-
-        val position =
-            layoutManager
-                .getPosition(
-                    snappedView
-                )
+        val position = layoutManager
+            .getPosition(snappedView)
 
         if (
             position !=
-            RecyclerView.NO_POSITION
+                RecyclerView.NO_POSITION
         ) {
-
-            updateCounter(
-                position
-            )
+            updateCounter(position)
         }
     }
 
-    private fun updateCounter(
-        position: Int
-    ) {
-
-        binding.tvImageCounter.text =
-            "${position + 1} / ${imageUrls.size}"
+    private fun updateCounter(position: Int) {
+        binding.tvImageCounter.text = "${position + 1} / ${imageUrls.size}"
     }
 
-    // ========================================================
-    // LISTENER
-    // ========================================================
+    // 04. XỬ LÝ SỰ KIỆN
 
     private fun setupListeners() {
-
         binding.btnBack
             .setOnClickListener {
-
                 finish()
             }
     }

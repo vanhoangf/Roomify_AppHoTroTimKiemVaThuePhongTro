@@ -22,6 +22,8 @@ import com.roomify.app.data.remote.dto.auth.RegisterLandlordRequest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
+import com.roomify.app.data.remote.dto.auth.ChangePasswordRequest
+import com.roomify.app.data.remote.dto.auth.ChangePasswordResponse
 
 class AuthRepository(
     private val authApi: AuthApi,
@@ -83,14 +85,19 @@ class AuthRepository(
     // ============================================================
     // 4. REFRESH SESSION
     // ============================================================
-
     suspend fun refreshSession(): ApiResult<LoginResponse> {
 
-        val refreshToken = try {
-            sessionStore.getRefreshToken()
+        // Đọc phiên hiện tại trước khi gửi yêu cầu refresh.
+        val session = try {
+
+            sessionStore.getSession()
+
         } catch (e: CancellationException) {
+
             throw e
+
         } catch (e: Exception) {
+
             return ApiResult.Error(
                 ApiException(
                     httpStatus = null,
@@ -101,28 +108,120 @@ class AuthRepository(
             )
         }
 
-        if (refreshToken.isNullOrBlank()) {
+        val accessToken = session.accessToken
+        val refreshToken = session.refreshToken
+
+        // Kiểm tra phiên đăng nhập hợp lệ.
+        if (
+            accessToken.isNullOrBlank() ||
+            refreshToken.isNullOrBlank()
+        ) {
+
             return ApiResult.Error(
                 ApiException(
                     httpStatus = null,
                     errorCode = "NO_REFRESH_TOKEN",
-                    message = "Không có refresh token để gia hạn phiên."
+                    message = "Không có phiên để gia hạn."
                 )
             )
         }
 
+        // Gửi yêu cầu refresh lên Backend.
         val result = safeApiCall {
+
             authApi.refreshToken(
                 RefreshTokenRequest(refreshToken)
             )
         }
 
-        return persistLoginResponse(
-            result = result,
-            save = { response ->
-                sessionStore.updateTokens(response)
+        // Chỉ xóa đúng phiên bị Backend từ chối.
+        if (result is ApiResult.Error) {
+
+            val status = result.exception.httpStatus
+
+            if (status == 401 || status == 403) {
+
+                try {
+
+                    sessionStore.clearSessionIfUnchanged(
+                        expectedAccessToken = accessToken,
+                        expectedRefreshToken = refreshToken
+                    )
+
+                } catch (e: CancellationException) {
+
+                    throw e
+
+                } catch (_: Exception) {
+
+                    // Không xóa nhầm phiên đăng nhập khác.
+                }
             }
-        )
+
+            return result
+        }
+
+        if (result !is ApiResult.Success) {
+            return result
+        }
+
+        val response = result.data
+
+        // Kiểm tra dữ liệu Backend trả về.
+        if (
+            response == null ||
+            response.accessToken.isNullOrBlank() ||
+            response.refreshToken.isNullOrBlank()
+        ) {
+
+            return ApiResult.Error(
+                ApiException(
+                    httpStatus = result.statusCode,
+                    errorCode = "INVALID_AUTH_RESPONSE",
+                    message = "Máy chủ không trả về token hợp lệ."
+                )
+            )
+        }
+
+        return try {
+
+            // Kiểm tra và cập nhật trong cùng transaction.
+            val updated = sessionStore.updateSessionIfUnchanged(
+                expectedAccessToken = accessToken,
+                expectedRefreshToken = refreshToken,
+                response = response
+            )
+
+            if (updated) {
+
+                result
+
+            } else {
+
+                ApiResult.Error(
+                    ApiException(
+                        httpStatus = null,
+                        errorCode = "SESSION_CHANGED",
+                        message = "Phiên đăng nhập đã thay đổi."
+                    )
+                )
+            }
+
+        } catch (e: CancellationException) {
+
+            throw e
+
+        } catch (e: Exception) {
+
+            ApiResult.Error(
+                ApiException(
+                    httpStatus = null,
+                    errorCode = "SESSION_SAVE_FAILED",
+                    message = "Không thể cập nhật phiên đăng nhập.",
+                    cause = e
+                )
+            )
+        }
     }
 
     // ============================================================
@@ -133,6 +232,35 @@ class AuthRepository(
 
         return safeApiCall {
             authApi.getMe()
+        }
+    }
+
+    // ============================================================
+// CHANGE PASSWORD
+// ============================================================
+
+    /**
+     * Gửi yêu cầu đổi mật khẩu lên Backend.
+     */
+    suspend fun changePassword(
+        request: ChangePasswordRequest
+    ): ApiResult<ChangePasswordResponse> {
+
+        return safeApiCall {
+            authApi.changePassword(request)
+        }
+    }
+
+    /**
+     * Xóa phiên đăng nhập trên thiết bị.
+     *
+     * Sử dụng sau khi đổi mật khẩu thành công,
+     * không gọi lại API Logout vì Backend đã thu hồi token.
+     */
+    suspend fun clearLocalSession() {
+
+        withContext(NonCancellable) {
+            sessionStore.clearSession()
         }
     }
 

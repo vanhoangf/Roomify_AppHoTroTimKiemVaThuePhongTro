@@ -1,4 +1,5 @@
-﻿using Roomify.API.DTOs.Payments;
+using Microsoft.AspNetCore.Http;
+using Roomify.API.DTOs.Payments;
 
 namespace Roomify.API.Services.Interfaces;
 
@@ -72,4 +73,9 @@ public interface IPaymentService
     Task<PaymentResponse> CancelByStudentAsync(
         long userId,
         long paymentId);
+    Task<PaymentResponse> SubmitEvidenceAsync(long userId, long paymentId,
+        SubmitPaymentRequest request, IFormFile? file, CancellationToken cancellationToken = default);
+
+    Task<(byte[] Bytes, string ContentType)> GetEvidenceAsync(long userId, bool isAdmin,
+        long paymentId, string fileName, CancellationToken cancellationToken = default);
 }

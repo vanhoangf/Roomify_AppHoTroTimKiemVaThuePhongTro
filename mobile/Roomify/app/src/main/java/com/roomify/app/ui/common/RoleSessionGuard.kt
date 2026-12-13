@@ -59,7 +59,41 @@ object RoleSessionGuard {
 
                     is ApiResult.Success -> {
 
-                        val actualRole = result.data?.role
+                        val user = result.data
+
+                        // Backend phải cung cấp đầy đủ trạng thái bảo mật.
+                        if (
+                            user == null ||
+                            user.mustChangePassword == null
+                        ) {
+
+                            RoleRouter.openLogin(activity)
+
+                            return@launch
+                        }
+
+                        val actualRole = user.role
+
+                        // Không cho phép tài khoản sử dụng mật khẩu tạm
+                        // tiếp tục truy cập màn hình nghiệp vụ.
+                        if (user.mustChangePassword == true) {
+
+                            if (
+                                actualRole.equals("STUDENT", ignoreCase = true) ||
+                                actualRole.equals("LANDLORD", ignoreCase = true)
+                            ) {
+
+                                RoleRouter.openForcedPasswordChange(activity)
+
+                            } else {
+
+                                tokenManager.clearSession()
+
+                                RoleRouter.openLogin(activity)
+                            }
+
+                            return@launch
+                        }
 
                         if (!actualRole.equals(
                                 expectedRole,
@@ -84,7 +118,11 @@ object RoleSessionGuard {
 
                     is ApiResult.Error -> {
 
-                        if (result.exception.httpStatus == 401) {
+                        if (
+                            result.exception.httpStatus == 401 ||
+                            result.exception.errorCode ==
+                            "TEMPORARY_PASSWORD_EXPIRED"
+                        ) {
 
                             // Session hết hạn hoặc không hợp lệ.
                             tokenManager.clearSession()

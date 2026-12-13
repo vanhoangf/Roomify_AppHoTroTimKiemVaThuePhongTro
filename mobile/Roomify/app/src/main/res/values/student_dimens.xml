@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ======================================== -->
+    <!-- ROOMIFY - TITANIUM CORE                  -->
+    <!-- Hệ thống kích thước dành riêng Student   -->
+    <!-- ======================================== -->
+
+
+    <!-- 01. HỆ THỐNG KHOẢNG CÁCH -->
+
+    <dimen name="student_space_2">2dp</dimen>
+    <dimen name="student_space_4">4dp</dimen>
+    <dimen name="student_space_8">8dp</dimen>
+    <dimen name="student_space_12">12dp</dimen>
+    <dimen name="student_space_16">16dp</dimen>
+    <dimen name="student_space_20">20dp</dimen>
+    <dimen name="student_space_24">24dp</dimen>
+    <dimen name="student_space_32">32dp</dimen>
+    <dimen name="student_space_40">40dp</dimen>
+    <dimen name="student_space_48">48dp</dimen>
+
+
+    <!-- 02. BỐ CỤC MÀN HÌNH -->
+
+    <!-- Lề ngang mặc định -->
+    <dimen name="student_screen_padding">16dp</dimen>
+
+    <!-- Khoảng cách phía trên nội dung -->
+    <dimen name="student_screen_padding_top">12dp</dimen>
+
+    <!-- Khoảng cách giữa các phân mục -->
+    <dimen name="student_section_spacing">16dp</dimen>
+
+    <!-- Khoảng cách giữa các thành phần -->
+    <dimen name="student_item_spacing">8dp</dimen>
+
+
+    <!-- 03. ANGULAR ARMOR SYSTEM -->
+
+    <!-- Các mức góc cắt cơ khí -->
+    <dimen name="student_cut_small">4dp</dimen>
+    <dimen name="student_cut_medium">8dp</dimen>
+    <dimen name="student_cut_large">12dp</dimen>
+    <dimen name="student_cut_extra_large">16dp</dimen>
+
+    <!-- Các mức độ bo góc thông thường -->
+    <dimen name="student_radius_small">4dp</dimen>
+    <dimen name="student_radius_medium">8dp</dimen>
+    <dimen name="student_radius_large">12dp</dimen>
+
+    <!-- Độ dày đường viền -->
+    <dimen name="student_stroke_thin">1dp</dimen>
+    <dimen name="student_stroke_medium">1.5dp</dimen>
+    <dimen name="student_stroke_bold">2dp</dimen>
+
+    <!-- Thanh nhấn trang trí HUD -->
+    <dimen name="student_hud_accent_width">3dp</dimen>
+
+
+    <!-- 04. CARD SYSTEM -->
+
+    <!-- Khoảng cách bên trong card -->
+    <dimen name="student_card_padding">12dp</dimen>
+
+    <!-- Khoảng cách giữa các card -->
+    <dimen name="student_card_spacing">8dp</dimen>
+
+    <!-- Độ nổi của card -->
+    <dimen name="student_card_elevation">2dp</dimen>
+
+    <!-- Thẻ phòng dạng ngang -->
+    <dimen name="student_room_card_min_height">120dp</dimen>
+
+    <!-- Kích thước hình ảnh trong thẻ phòng -->
+    <dimen name="student_room_image_width">104dp</dimen>
+    <dimen name="student_room_image_height">112dp</dimen>
+
+    <!-- Ảnh phòng trong màn hình chi tiết -->
+    <dimen name="student_room_detail_image_height">240dp</dimen>
+
+
+    <!-- 05. BUTTON SYSTEM -->
+
+    <!-- Nút hành động chính -->
+    <dimen name="student_button_height">48dp</dimen>
+
+    <!-- Nút hành động kích thước lớn -->
+    <dimen name="student_button_large_height">56dp</dimen>
+
+    <!-- Padding ngang của button -->
+    <dimen name="student_button_padding_horizontal">16dp</dimen>
+
+    <!-- Vùng tương tác tối thiểu -->
+    <dimen name="student_touch_target">48dp</dimen>
+
+    <!-- Kích thước nút icon -->
+    <dimen name="student_icon_button_size">48dp</dimen>
+
+
+    <!-- 06. INPUT SYSTEM -->
+
+    <!-- Ô tìm kiếm -->
+    <dimen name="student_search_height">48dp</dimen>
+
+    <!-- Ô nhập liệu biểu mẫu -->
+    <dimen name="student_input_min_height">52dp</dimen>
+
+    <!-- Khoảng cách trong input -->
+    <dimen name="student_input_padding">12dp</dimen>
+
+    <!-- Khoảng cách giữa các trường nhập liệu -->
+    <dimen name="student_input_spacing">12dp</dimen>
+
+
+    <!-- 07. INDUSTRIAL SOLID ICON SYSTEM -->
+
+    <dimen name="student_icon_small">16dp</dimen>
+    <dimen name="student_icon_medium">20dp</dimen>
+    <dimen name="student_icon_default">24dp</dimen>
+    <dimen name="student_icon_large">32dp</dimen>
+    <dimen name="student_icon_extra_large">48dp</dimen>
+
+
+    <!-- 08. TACTICAL HEADER -->
+
+    <!-- Chiều cao tối thiểu của thanh tiêu đề -->
+    <dimen name="student_header_height">56dp</dimen>
+
+    <!-- Kích thước logo trên Header -->
+    <dimen name="student_header_logo_size">36dp</dimen>
+
+    <!-- Padding ngang Header -->
+    <dimen name="student_header_padding">16dp</dimen>
+
+    <!-- Đường nhấn bên dưới Header -->
+    <dimen name="student_header_accent_height">2dp</dimen>
+
+
+    <!-- 09. CENTRAL REACTOR NAVIGATION -->
+
+    <!-- Chiều cao thân thanh điều hướng -->
+    <dimen name="student_navigation_height">64dp</dimen>
+
+    <!-- Kích thước nút tìm phòng trung tâm -->
+    <dimen name="student_reactor_size">56dp</dimen>
+
+    <!-- Kích thước icon bên trong Reactor -->
+    <dimen name="student_reactor_icon_size">28dp</dimen>
+
+    <!-- Mức nhô lên khỏi thanh điều hướng -->
+    <dimen name="student_reactor_offset">16dp</dimen>
+
+    <!-- Kích thước icon điều hướng -->
+    <dimen name="student_navigation_icon_size">24dp</dimen>
+
+    <!-- Chỉ báo tab đang được chọn -->
+    <dimen name="student_navigation_indicator_width">20dp</dimen>
+    <dimen name="student_navigation_indicator_height">2dp</dimen>
+
+
+    <!-- 10. CHIP VÀ STATUS BADGE -->
+
+    <dimen name="student_chip_min_height">32dp</dimen>
+
+    <dimen name="student_chip_padding_horizontal">10dp</dimen>
+
+    <dimen name="student_badge_padding_horizontal">8dp</dimen>
+
+    <dimen name="student_badge_padding_vertical">4dp</dimen>
+
+    <dimen name="student_status_dot_size">6dp</dimen>
+
+
+    <!-- 11. TYPOGRAPHY SYSTEM -->
+
+    <!-- Nhận diện thương hiệu -->
+    <dimen name="student_text_brand">24sp</dimen>
+
+    <!-- Tiêu đề lớn -->
+    <dimen name="student_text_display">28sp</dimen>
+
+    <!-- Tiêu đề màn hình -->
+    <dimen name="student_text_title">22sp</dimen>
+
+    <!-- Tiêu đề phân mục -->
+    <dimen name="student_text_section">18sp</dimen>
+
+    <!-- Tiêu đề card -->
+    <dimen name="student_text_card_title">16sp</dimen>
+
+    <!-- Nội dung chính -->
+    <dimen name="student_text_body">14sp</dimen>
+
+    <!-- Nội dung phụ -->
+    <dimen name="student_text_secondary">13sp</dimen>
+
+    <!-- Chú thích -->
+    <dimen name="student_text_caption">12sp</dimen>
+
+    <!-- Nhãn kỹ thuật HUD -->
+    <dimen name="student_text_micro">10sp</dimen>
+
+    <!-- Văn bản trên button -->
+    <dimen name="student_text_button">14sp</dimen>
+
+    <!-- Văn bản điều hướng -->
+    <dimen name="student_text_navigation">11sp</dimen>
+
+    <!-- Giá thuê phòng -->
+    <dimen name="student_text_price">20sp</dimen>
+
+    <!-- Giá tiền nổi bật -->
+    <dimen name="student_text_price_large">28sp</dimen>
+
+
+    <!-- 12. AVATAR SYSTEM -->
+
+    <dimen name="student_avatar_small">32dp</dimen>
+    <dimen name="student_avatar_medium">48dp</dimen>
+    <dimen name="student_avatar_large">64dp</dimen>
+    <dimen name="student_avatar_profile">88dp</dimen>
+
+
+    <!-- 13. DIALOG VÀ BOTTOM SHEET -->
+
+    <dimen name="student_dialog_padding">20dp</dimen>
+
+    <dimen name="student_bottom_sheet_padding">16dp</dimen>
+
+    <dimen name="student_sheet_handle_width">40dp</dimen>
+
+    <dimen name="student_sheet_handle_height">4dp</dimen>
+
+
+    <!-- 14. LOADING VÀ EMPTY STATE -->
+
+    <dimen name="student_loading_size">48dp</dimen>
+
+    <dimen name="student_empty_icon_size">64dp</dimen>
+
+    <dimen name="student_error_icon_size">64dp</dimen>
+
+    <dimen name="student_state_padding">24dp</dimen>
+
+    <dimen name="student_state_spacing">12dp</dimen>
+
+</resources>

@@ -1,14 +1,12 @@
 package com.roomify.app.ui.student
 
-import android.graphics.Color
+import androidx.core.content.ContextCompat
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.ViewGroup
-
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-
 import com.roomify.app.R
 import com.roomify.app.data.remote.dto.messaging.MessageResponse
 import com.roomify.app.databinding.ItemChatMessageBinding
@@ -24,6 +22,7 @@ class ChatMessagesAdapter :
         ItemChatMessageBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
+        // Ánh xạ dữ liệu vào giao diện từng phần tử.
         fun bind(
             item: MessageResponse
         ) {
@@ -40,40 +39,34 @@ class ChatMessagesAdapter :
                     item.content.orEmpty()
                 }
 
-            binding.tvTime.text =
-                item.sentAt
+            binding.tvTime.text = item.sentAt
                     .take(16)
                     .replace("T", " ")
 
             if (item.isMine) {
 
-                binding.messageRoot.gravity =
-                    Gravity.END
+                binding.messageRoot.gravity = Gravity.END
 
-                binding.tvMessage.setBackgroundResource(
-                    R.drawable.bg_message_mine
-                )
+                binding.tvMessage.setBackgroundResource(R.drawable.student_bg_message_mine)
 
                 binding.tvMessage.setTextColor(
-                    Color.WHITE
+                    ContextCompat.getColor(binding.root.context, R.color.student_text_primary)
                 )
 
             } else {
 
-                binding.messageRoot.gravity =
-                    Gravity.START
+                binding.messageRoot.gravity = Gravity.START
 
-                binding.tvMessage.setBackgroundResource(
-                    R.drawable.bg_message_other
-                )
+                binding.tvMessage.setBackgroundResource(R.drawable.student_bg_message_other)
 
                 binding.tvMessage.setTextColor(
-                    Color.BLACK
+                    ContextCompat.getColor(binding.root.context, R.color.student_text_primary)
                 )
             }
         }
     }
 
+    // 01. Vòng đời và khởi tạo giao diện
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -81,9 +74,7 @@ class ChatMessagesAdapter :
 
         return ViewHolder(
             ItemChatMessageBinding.inflate(
-                LayoutInflater.from(
-                    parent.context
-                ),
+                LayoutInflater.from(parent.context),
                 parent,
                 false
             )

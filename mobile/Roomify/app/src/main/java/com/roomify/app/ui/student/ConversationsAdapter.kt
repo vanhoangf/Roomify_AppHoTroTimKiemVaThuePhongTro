@@ -4,14 +4,11 @@ import android.graphics.Typeface
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-
 import com.roomify.app.data.remote.dto.messaging.ConversationResponse
 import com.roomify.app.databinding.ItemConversationBinding
-
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
@@ -34,18 +31,16 @@ class ConversationsAdapter(
         ItemConversationBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
+        // Ánh xạ dữ liệu vào giao diện từng phần tử.
         fun bind(
             item: ConversationResponse
         ) {
 
-            binding.tvLandlordName.text =
-                item.landlordName
+            binding.tvLandlordName.text = item.landlordName
 
-            binding.tvRoomTitle.text =
-                item.roomTitle
+            binding.tvRoomTitle.text = item.roomTitle
 
-            binding.tvLastMessage.text =
-                item.lastMessage
+            binding.tvLastMessage.text = item.lastMessage
                     ?.takeIf {
                         it.isNotBlank()
                     }
@@ -57,8 +52,7 @@ class ConversationsAdapter(
                         ?: item.createdAt
                 )
 
-            val hasUnread =
-                item.unreadCount > 0
+            val hasUnread = item.unreadCount > 0
 
             binding.tvUnreadCount.visibility =
                 if (hasUnread) {
@@ -75,7 +69,7 @@ class ConversationsAdapter(
                 }
 
             binding.tvLandlordName.setTypeface(
-                null,
+                binding.tvLandlordName.typeface,
                 if (hasUnread) {
                     Typeface.BOLD
                 } else {
@@ -84,7 +78,7 @@ class ConversationsAdapter(
             )
 
             binding.tvLastMessage.setTypeface(
-                null,
+                binding.tvLastMessage.typeface,
                 if (hasUnread) {
                     Typeface.BOLD
                 } else {
@@ -100,10 +94,7 @@ class ConversationsAdapter(
         }
     }
 
-    private fun formatTime(
-        value: String?
-    ): String {
-
+    private fun formatTime(value: String?): String {
         if (value.isNullOrBlank()) {
             return ""
         }
@@ -127,9 +118,7 @@ class ConversationsAdapter(
             }.recoverCatching {
 
                 OffsetDateTime.parse(value)
-                    .atZoneSameInstant(
-                        vietnamZone
-                    )
+                    .atZoneSameInstant(vietnamZone)
 
             }.recoverCatching {
 
@@ -137,17 +126,14 @@ class ConversationsAdapter(
                     .atZone(
                         ZoneId.of("UTC")
                     )
-                    .withZoneSameInstant(
-                        vietnamZone
-                    )
+                    .withZoneSameInstant(vietnamZone)
 
             }.getOrNull()
                 ?: return value
                     .take(16)
                     .replace("T", " ")
 
-        val today =
-            java.time.ZonedDateTime
+        val today = java.time.ZonedDateTime
                 .now(vietnamZone)
                 .toLocalDate()
 
@@ -156,18 +142,15 @@ class ConversationsAdapter(
             today
         ) {
 
-            dateTime.format(
-                formatterToday
-            )
+            dateTime.format(formatterToday)
 
         } else {
 
-            dateTime.format(
-                formatterDate
-            )
+            dateTime.format(formatterDate)
         }
     }
 
+    // 01. Vòng đời và khởi tạo giao diện
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -175,9 +158,7 @@ class ConversationsAdapter(
 
         return ViewHolder(
             ItemConversationBinding.inflate(
-                LayoutInflater.from(
-                    parent.context
-                ),
+                LayoutInflater.from(parent.context),
                 parent,
                 false
             )

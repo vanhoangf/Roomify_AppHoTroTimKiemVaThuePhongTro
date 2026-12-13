@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="6dp"
+    android:height="20dp"
+    android:viewportWidth="6"
+    android:viewportHeight="20">
+
+    <!-- Thanh nhấn nghiêng kiểu robot công nghiệp -->
+
+    <path
+        android:fillColor="@color/student_primary"
+        android:pathData="M2,0 L6,0 L4,20 L0,20 Z" />
+
+</vector>

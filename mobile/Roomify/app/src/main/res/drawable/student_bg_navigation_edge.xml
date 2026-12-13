@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="16dp"
+    android:viewportWidth="360"
+    android:viewportHeight="16">
+
+    <!-- Phần giáp nhô lên ở vị trí Reactor -->
+
+    <path
+        android:fillColor="@color/student_surface_elevated"
+        android:pathData="
+            M0,16
+            L0,12
+            L126,12
+            L138,0
+            L222,0
+            L234,12
+            L360,12
+            L360,16
+            Z" />
+
+
+    <!-- Đường viền kim loại -->
+
+    <path
+        android:fillColor="@color/student_transparent"
+        android:strokeColor="@color/student_border_highlight"
+        android:strokeWidth="1"
+        android:pathData="
+            M0,12
+            L126,12
+            L138,1
+            L222,1
+            L234,12
+            L360,12" />
+
+
+    <!-- Viền năng lượng bên trái -->
+
+    <path
+        android:fillColor="@color/student_transparent"
+        android:strokeColor="@color/student_primary"
+        android:strokeWidth="1.5"
+        android:pathData="
+            M98,12
+            L126,12
+            L138,1
+            L151,1" />
+
+
+    <!-- Viền năng lượng bên phải -->
+
+    <path
+        android:fillColor="@color/student_transparent"
+        android:strokeColor="@color/student_primary"
+        android:strokeWidth="1.5"
+        android:pathData="
+            M209,1
+            L222,1
+            L234,12
+            L262,12" />
+
+</vector>

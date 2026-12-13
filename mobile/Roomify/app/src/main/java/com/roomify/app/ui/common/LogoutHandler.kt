@@ -23,7 +23,8 @@ object LogoutHandler {
 
     fun logout(
         activity: AppCompatActivity,
-        logoutButton: View
+        logoutButton: View,
+        onErrorFeedback: ((String) -> Unit)? = null
     ) {
 
         // Ngăn nhấn Đăng xuất liên tiếp
@@ -70,12 +71,8 @@ object LogoutHandler {
 
                 if (stillHasTokens) {
 
-                    Toast.makeText(
-                        activity,
-                        "Không thể xóa phiên đăng nhập. " +
-                                "Vui lòng thử lại.",
-                        Toast.LENGTH_LONG
-                    ).show()
+                    showError(activity, "Không thể xóa phiên đăng nhập. " +
+                                "Vui lòng thử lại.", onErrorFeedback)
 
                     return@launch
                 }
@@ -88,11 +85,7 @@ object LogoutHandler {
 
                     if (errorCode == "SESSION_CLEAR_FAILED") {
 
-                        Toast.makeText(
-                            activity,
-                            "Không thể hoàn tất đăng xuất.",
-                            Toast.LENGTH_LONG
-                        ).show()
+                        showError(activity, "Không thể hoàn tất đăng xuất.", onErrorFeedback)
 
                         return@launch
                     }
@@ -128,11 +121,7 @@ object LogoutHandler {
 
             } catch (e: Exception) {
 
-                Toast.makeText(
-                    activity,
-                    "Lỗi đăng xuất: ${e.message}",
-                    Toast.LENGTH_LONG
-                ).show()
+                showError(activity, "Lỗi đăng xuất: ${e.message}", onErrorFeedback)
 
             } finally {
 
@@ -143,6 +132,18 @@ object LogoutHandler {
                     logoutButton.isEnabled = true
                 }
             }
+        }
+    }
+    // Mặc định giữ nguyên Toast cho Landlord; Student truyền callback riêng.
+    private fun showError(
+        activity: AppCompatActivity,
+        message: String,
+        feedback: ((String) -> Unit)?
+    ) {
+        if (feedback != null) {
+            feedback(message)
+        } else {
+            Toast.makeText(activity, message, Toast.LENGTH_LONG).show()
         }
     }
 }

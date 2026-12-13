@@ -4,6 +4,12 @@ import com.roomify.app.data.remote.dto.payments.PaymentListResponse
 import com.roomify.app.data.remote.dto.payments.PaymentResponse
 import com.roomify.app.data.remote.dto.payments.SubmitPaymentRequest
 
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
+import okhttp3.ResponseBody
+import retrofit2.http.Multipart
+import retrofit2.http.POST
+import retrofit2.http.Part
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -48,4 +54,19 @@ interface PaymentApi {
         @Path("paymentId")
         paymentId: Long
     ): Response<PaymentResponse>
+    @Multipart
+    @POST("api/student/payments/{paymentId}/submit-evidence")
+    suspend fun submitEvidence(
+        @Path("paymentId") paymentId: Long,
+        @Part("paymentMethod") method: RequestBody,
+        @Part("transactionReference") reference: RequestBody?,
+        @Part("note") note: RequestBody?,
+        @Part file: MultipartBody.Part?
+    ): Response<PaymentResponse>
+
+    @GET("api/payments/{paymentId}/evidence/{fileName}")
+    suspend fun getEvidence(
+        @Path("paymentId") paymentId: Long,
+        @Path("fileName") fileName: String
+    ): Response<ResponseBody>
 }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Splash Screen hệ thống trên Android 12 trở lên. -->
+    <style
+        name="Theme.Roomify.Starting"
+        parent="Theme.Roomify.Student">
+        <item name="android:windowBackground">@color/student_background</item>
+        <item name="android:windowSplashScreenBackground">@color/student_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/auth_ic_splash_logo</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+</resources>

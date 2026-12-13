@@ -238,6 +238,123 @@ builder.Services
 
         options.Events = new JwtBearerEvents
         {
+            // Kiểm tra trạng thái và phiên bản bảo mật của tài khoản.
+            OnTokenValidated = async context =>
+            {
+                // ==================================================
+                // 01. KIỂM TRA JWT CLAIMS
+                // ==================================================
+
+                var userIdValue =
+                    context.Principal?.FindFirst("sub")?.Value;
+
+                var securityVersionValue =
+                    context.Principal?.FindFirst("security_version")?.Value;
+
+                var sessionIdValue =
+                    context.Principal?.FindFirst("session_id")?.Value;
+
+                if (!long.TryParse(userIdValue, out var userId) ||
+                    userId <= 0 ||
+                    !int.TryParse(
+                        securityVersionValue,
+                        out var securityVersion) ||
+                    securityVersion < 1 ||
+                    !Guid.TryParse(sessionIdValue, out var sessionId) ||
+                    sessionId == Guid.Empty)
+                {
+                    context.Fail(
+                        "Thông tin phiên đăng nhập không hợp lệ.");
+
+                    return;
+                }
+
+                // ==================================================
+                // 02. KIỂM TRA TÀI KHOẢN VÀ PHIÊN ĐĂNG NHẬP
+                // ==================================================
+
+                var dbContext = context.HttpContext.RequestServices
+                    .GetRequiredService<RoomifyDbContext>();
+
+                var now = DateTime.UtcNow;
+
+                var user = await dbContext.Users
+                    .AsNoTracking()
+                    .Where(x => x.UserId == userId)
+                    .Select(x => new
+                    {
+                        x.Status,
+                        x.SecurityVersion,
+                        x.MustChangePassword,
+                        x.TemporaryPasswordExpiresAt,
+
+                        // Kiểm tra phiên đăng nhập còn hiệu lực.
+                        HasActiveSession = x.RefreshTokens.Any(token =>
+                            token.SessionId == sessionId &&
+                            token.RevokedAt == null &&
+                            token.ExpiresAt > now)
+                    })
+                    .SingleOrDefaultAsync(
+                        context.HttpContext.RequestAborted);
+
+                if (user is null)
+                {
+                    context.Fail(
+                        "Tài khoản không tồn tại.");
+
+                    return;
+                }
+
+                if (user.Status != "ACTIVE")
+                {
+                    context.Fail(
+                        "Tài khoản không còn hoạt động.");
+
+                    return;
+                }
+
+                if (user.SecurityVersion != securityVersion)
+                {
+                    context.Fail(
+                        "Phiên đăng nhập đã hết hiệu lực.");
+
+                    return;
+                }
+
+                if (!user.HasActiveSession)
+                {
+                    context.Fail(
+                        "Phiên đăng nhập đã bị thu hồi hoặc hết hạn.");
+
+                    return;
+                }
+
+                // ==================================================
+                // 03. KIỂM TRA MẬT KHẨU TẠM THỜI
+                // ==================================================
+
+                if (user.MustChangePassword &&
+                    (
+                        !user.TemporaryPasswordExpiresAt.HasValue ||
+                        user.TemporaryPasswordExpiresAt.Value <= now
+                    ))
+                {
+                    context.Fail(
+                        "Mật khẩu tạm thời đã hết hạn.");
+
+                    return;
+                }
+
+                // ==================================================
+                // 04. LƯU TRẠNG THÁI BẢO MẬT CHO REQUEST
+                // ==================================================
+
+                context.HttpContext.Items["MustChangePassword"] =
+                    user.MustChangePassword;
+
+                context.HttpContext.Items["TemporaryPasswordExpiresAt"] =
+                    user.TemporaryPasswordExpiresAt;
+            },
             OnChallenge = async context =>
             {
                 // Ngăn middleware trả response 401 mặc định
@@ -332,6 +449,76 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthentication();
+
+// ======================================================
+// FORCED PASSWORD CHANGE SECURITY GATE
+// ======================================================
+
+app.Use(async (context, next) =>
+{
+    var isAuthenticated =
+        context.User.Identity?.IsAuthenticated == true;
+
+    var mustChangePassword =
+        context.Items.TryGetValue(
+            "MustChangePassword",
+            out var value)
+        && value is true;
+
+    if (isAuthenticated && mustChangePassword)
+    {
+        var path = context.Request.Path.Value?
+            .TrimEnd('/');
+
+        // Chỉ cho phép các API phục vụ đổi mật khẩu
+        // và quản lý phiên đăng nhập.
+        var isAllowedEndpoint =
+            (
+                HttpMethods.IsPost(context.Request.Method)
+                &&
+                (
+                    string.Equals(
+                        path,
+                        "/api/auth/change-password",
+                        StringComparison.OrdinalIgnoreCase)
+                    ||
+                    string.Equals(
+                        path,
+                        "/api/auth/logout",
+                        StringComparison.OrdinalIgnoreCase)
+                )
+            )
+            ||
+            (
+                HttpMethods.IsGet(context.Request.Method)
+                &&
+                string.Equals(
+                    path,
+                    "/api/auth/me",
+                    StringComparison.OrdinalIgnoreCase)
+            );
+
+        // Chặn toàn bộ API khác cho đến khi đổi mật khẩu.
+        if (!isAllowedEndpoint)
+        {
+            context.Response.StatusCode =
+                StatusCodes.Status403Forbidden;
+
+            await context.Response.WriteAsJsonAsync(new
+            {
+                errorCode = "PASSWORD_CHANGE_REQUIRED",
+
+                message =
+                    "Bạn cần đổi mật khẩu tạm thời " +
+                    "trước khi tiếp tục sử dụng ứng dụng."
+            });
+
+            return;
+        }
+    }
+
+    await next(context);
+});
 
 app.UseAuthorization();
 

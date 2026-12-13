@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Theme khởi động riêng, không thay đổi theme chung của ứng dụng. -->
+    <style
+        name="Theme.Roomify.Starting"
+        parent="Theme.Roomify.Student">
+        <item name="android:windowBackground">@drawable/auth_bg_splash_legacy</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+</resources>

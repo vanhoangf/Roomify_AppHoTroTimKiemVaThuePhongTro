@@ -3,20 +3,20 @@ package com.roomify.app.ui.student
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-
 import com.roomify.app.R
 import com.roomify.app.data.remote.dto.rentals.RentalRequestResponse
 import com.roomify.app.databinding.ItemRentalRequestBinding
-
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
+/**
+ * Hiển thị yêu cầu thuê, trạng thái và phản hồi của chủ trọ.
+ */
 class MyRentalRequestsAdapter(
     private val onCancel:
         (RentalRequestResponse) -> Unit
@@ -28,9 +28,7 @@ class MyRentalRequestsAdapter(
     inner class RequestViewHolder(
         private val binding:
         ItemRentalRequestBinding
-    ) : RecyclerView.ViewHolder(
-        binding.root
-    ) {
+    ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(
             item: RentalRequestResponse
@@ -43,9 +41,7 @@ class MyRentalRequestsAdapter(
                 item.propertyName
 
             binding.tvMoveInDate.text =
-                formatDate(
-                    item.requestedMoveInDate
-                )
+                formatDate(item.requestedMoveInDate)
 
             binding.tvDuration.text =
                 item.durationMonths?.let {
@@ -80,9 +76,7 @@ class MyRentalRequestsAdapter(
                         item.landlordNote.orEmpty()
 
             val status =
-                item.status.uppercase(
-                    Locale.ROOT
-                )
+                item.status.uppercase(Locale.ROOT)
 
             binding.chipStatus.text =
                 when (status) {
@@ -107,14 +101,14 @@ class MyRentalRequestsAdapter(
                 when (status) {
 
                     "APPROVED" ->
-                        R.color.status_success
+                        R.color.student_success
 
                     "REJECTED",
                     "CANCELLED" ->
-                        R.color.status_error
+                        R.color.student_error
 
                     else ->
-                        R.color.primary_blue
+                        R.color.student_warning
                 }
 
             binding.chipStatus
@@ -137,9 +131,7 @@ class MyRentalRequestsAdapter(
             binding.btnCancel
                 .setOnClickListener {
 
-                    onCancel(
-                        item
-                    )
+                    onCancel(item)
                 }
         }
     }
@@ -150,13 +142,9 @@ class MyRentalRequestsAdapter(
 
         return runCatching {
 
-            LocalDate.parse(
-                value
-            ).format(
+            LocalDate.parse(value).format(
                 DateTimeFormatter
-                    .ofPattern(
-                        "dd/MM/yyyy"
-                    )
+                    .ofPattern("dd/MM/yyyy")
             )
 
         }.getOrElse {
@@ -172,9 +160,7 @@ class MyRentalRequestsAdapter(
 
         return RequestViewHolder(
             ItemRentalRequestBinding.inflate(
-                LayoutInflater.from(
-                    parent.context
-                ),
+                LayoutInflater.from(parent.context),
                 parent,
                 false
             )

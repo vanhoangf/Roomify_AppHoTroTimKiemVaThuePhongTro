@@ -10,6 +10,8 @@ import com.roomify.app.data.remote.dto.users.UpdateStudentProfileRequest
 import com.roomify.app.data.remote.dto.users.UpdateUserRequest
 import com.roomify.app.data.remote.dto.users.UserMeResponse
 
+import okhttp3.MultipartBody
+
 class UserRepository(
     private val api: UserApi
 ) {
@@ -54,4 +56,9 @@ class UserRepository(
             )
         }
     }
+    suspend fun updateAvatar(file: MultipartBody.Part): ApiResult<UserMeResponse> =
+        safeApiCall { api.updateAvatar(file) }
+
+    suspend fun uploadStudentCard(file: MultipartBody.Part): ApiResult<StudentProfileResponse> =
+        safeApiCall { api.uploadStudentCard(file) }
 }

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Khung nút hình giáp cơ khí -->
+
+    <path
+        android:fillColor="@color/student_background_secondary"
+        android:strokeColor="@color/student_border"
+        android:strokeWidth="1"
+        android:pathData="
+            M9,1
+            L39,1
+            L47,9
+            L47,39
+            L39,47
+            L9,47
+            L1,39
+            L1,9
+            Z" />
+
+
+    <!-- Chi tiết viền sáng phía trên -->
+
+    <path
+        android:fillColor="@color/student_transparent"
+        android:strokeColor="@color/student_secondary"
+        android:strokeAlpha="0.6"
+        android:strokeWidth="1.5"
+        android:pathData="M1,17 L1,9 L9,1 L20,1" />
+
+
+    <!-- Điểm nhấn năng lượng góc dưới -->
+
+    <path
+        android:fillColor="@color/student_transparent"
+        android:strokeColor="@color/student_primary"
+        android:strokeWidth="1.5"
+        android:pathData="M30,47 L39,47 L47,39 L47,31" />
+
+</vector>

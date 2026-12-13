@@ -2,124 +2,90 @@ package com.roomify.app.ui.student
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-
 import com.bumptech.glide.Glide
-
 import com.roomify.app.R
 import com.roomify.app.data.remote.dto.savedrooms.SavedRoomResponse
 import com.roomify.app.databinding.ItemSavedRoomBinding
-
 import java.text.NumberFormat
 import java.util.Locale
 
 class SavedRoomsAdapter(
-    private val onDetail:
-        (SavedRoomResponse) -> Unit,
-
-    private val onRemove:
-        (SavedRoomResponse) -> Unit
+    private val onDetail: (SavedRoomResponse) -> Unit,
+    private val onRemove: (SavedRoomResponse) -> Unit
 ) : ListAdapter<
-        SavedRoomResponse,
+    SavedRoomResponse,
         SavedRoomsAdapter.SavedRoomViewHolder
-        >(DIFF) {
+>(DIFF) {
+    private val money = NumberFormat.getCurrencyInstance(
+        Locale.forLanguageTag("vi-VN")
+    )
 
-    private val money =
-        NumberFormat.getCurrencyInstance(
-            Locale.forLanguageTag("vi-VN")
-        )
+    // 01. HIỂN THỊ PHÒNG ĐÃ LƯU
 
-    inner class SavedRoomViewHolder(
-        private val binding:
-        ItemSavedRoomBinding
-    ) : RecyclerView.ViewHolder(
+    inner class SavedRoomViewHolder(private val binding: ItemSavedRoomBinding) : RecyclerView.ViewHolder(
         binding.root
     ) {
-
-        fun bind(
-            room: SavedRoomResponse
-        ) {
-
-            Glide.with(
-                binding.ivRoom
-            )
-                .load(
-                    room.thumbnailUrl
-                )
-                .placeholder(
-                    R.drawable.room_image_placeholder
-                )
-                .error(
-                    R.drawable.room_image_placeholder
-                )
+        fun bind(room: SavedRoomResponse) {
+            Glide.with(binding.ivRoom)
+                .load(room.thumbnailUrl)
+                .placeholder(R.drawable.student_room_placeholder)
+                .error(R.drawable.student_room_placeholder)
                 .centerCrop()
-                .into(
-                    binding.ivRoom
-                )
+                .into(binding.ivRoom)
 
-            binding.tvTitle.text =
-                room.title
+            binding.tvTitle.text = room.title
 
-            binding.tvPropertyName.text =
-                room.propertyName
+            binding.tvPropertyName.text = room.propertyName
 
-            binding.tvAddress.text =
-                listOf(
-                    room.addressLine,
-                    room.wardName,
-                    room.provinceName
-                )
-                    .filter {
-                        it.isNotBlank()
-                    }
+            binding.tvAddress.text = listOf(
+                room.addressLine,
+                room.wardName,
+                room.provinceName
+            )
+                .filter {
+                    it.isNotBlank()
+                }
                     .joinToString(", ")
 
-            binding.tvArea.text =
-                "Diện tích: ${
-                    room.areaM2
-                        .stripTrailingZeros()
-                        .toPlainString()
-                } m²"
+            binding.tvArea.text = "Diện tích: ${
+                room.areaM2
+                    .stripTrailingZeros()
+                    .toPlainString()
+            } m²"
 
-            binding.tvPrice.text =
-                "${money.format(room.rentPrice)}/tháng"
+            binding.tvPrice.text = "${money.format(room.rentPrice)}/tháng"
 
-            val status =
-                room.availabilityStatus
-                    .uppercase(Locale.ROOT)
+            val status = room.availabilityStatus
+                .uppercase(Locale.ROOT)
 
-            binding.chipStatus.text =
-                when (status) {
+            binding.chipStatus.text = when (status) {
+                "AVAILABLE" ->
+                    "Còn trống"
 
-                    "AVAILABLE" ->
-                        "Còn trống"
+                "RESERVED" ->
+                    "Đã giữ chỗ"
 
-                    "RESERVED" ->
-                        "Đã giữ chỗ"
+                "RENTED" ->
+                    "Đã cho thuê"
 
-                    "RENTED" ->
-                        "Đã cho thuê"
+                else ->
+                    "Đang cập nhật"
+            }
 
-                    else ->
-                        "Đang cập nhật"
-                }
+            val color = when (status) {
+                "AVAILABLE" ->
+                    R.color.student_success
 
-            val color =
-                when (status) {
+                "RENTED" ->
+                    R.color.student_error
 
-                    "AVAILABLE" ->
-                        R.color.status_success
-
-                    "RENTED" ->
-                        R.color.status_error
-
-                    else ->
-                        R.color.text_muted
-                }
+                else ->
+                    R.color.student_text_muted
+            }
 
             binding.chipStatus
                 .setTextColor(
@@ -146,16 +112,15 @@ class SavedRoomsAdapter(
         }
     }
 
+    // 02. KHỞI TẠO VIEW HOLDER
+
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
     ): SavedRoomViewHolder {
-
         return SavedRoomViewHolder(
             ItemSavedRoomBinding.inflate(
-                LayoutInflater.from(
-                    parent.context
-                ),
+                LayoutInflater.from(parent.context),
                 parent,
                 false
             )
@@ -166,37 +131,32 @@ class SavedRoomsAdapter(
         holder: SavedRoomViewHolder,
         position: Int
     ) {
-
         holder.bind(
             getItem(position)
         )
     }
 
+    // 03. SO SÁNH DỮ LIỆU
+
     companion object {
-
-        private val DIFF =
-            object :
-                DiffUtil.ItemCallback<
-                        SavedRoomResponse
-                        >() {
-
-                override fun areItemsTheSame(
-                    oldItem: SavedRoomResponse,
-                    newItem: SavedRoomResponse
-                ): Boolean {
-
-                    return oldItem.roomId ==
-                            newItem.roomId
-                }
-
-                override fun areContentsTheSame(
-                    oldItem: SavedRoomResponse,
-                    newItem: SavedRoomResponse
-                ): Boolean {
-
-                    return oldItem ==
-                            newItem
-                }
+        private val DIFF = object: DiffUtil.ItemCallback<
+            SavedRoomResponse
+        >() {
+            override fun areItemsTheSame(
+                oldItem: SavedRoomResponse,
+                newItem: SavedRoomResponse
+            ): Boolean {
+                return oldItem.roomId ==
+                    newItem.roomId
             }
+
+            override fun areContentsTheSame(
+                oldItem: SavedRoomResponse,
+                newItem: SavedRoomResponse
+            ): Boolean {
+                return oldItem ==
+                    newItem
+            }
+        }
     }
 }

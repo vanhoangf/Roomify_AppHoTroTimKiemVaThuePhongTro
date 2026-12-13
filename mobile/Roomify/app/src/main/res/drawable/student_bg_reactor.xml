@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+
+    <!-- ====================================== -->
+    <!-- CENTRAL ENERGY REACTOR                 -->
+    <!-- Nút tìm phòng trung tâm                -->
+    <!-- ====================================== -->
+
+
+    <!-- 01. Khung kim loại bên ngoài -->
+
+    <path
+        android:fillColor="@color/student_background_deep"
+        android:strokeColor="@color/student_secondary"
+        android:strokeWidth="1"
+        android:pathData="
+            M18,1
+            L46,1
+            L63,18
+            L63,46
+            L46,63
+            L18,63
+            L1,46
+            L1,18
+            Z" />
+
+
+    <!-- 02. Lớp năng lượng trung tâm -->
+
+    <path
+        android:fillColor="@color/student_primary"
+        android:strokeColor="@color/student_primary_light"
+        android:strokeWidth="1.5"
+        android:pathData="
+            M20,6
+            L44,6
+            L58,20
+            L58,44
+            L44,58
+            L20,58
+            L6,44
+            L6,20
+            Z" />
+
+
+    <!-- 03. Mảng kim loại tối phía dưới -->
+
+    <path
+        android:fillColor="@color/student_primary_dark"
+        android:pathData="
+            M6,44
+            L20,58
+            L44,58
+            L58,44
+            L58,39
+            L42,53
+            L22,53
+            L6,39
+            Z" />
+
+
+    <!-- 04. Chi tiết HUD phía trên bên trái -->
+
+    <path
+        android:fillColor="@color/student_transparent"
+        android:strokeColor="@color/student_background"
+        android:strokeWidth="1.5"
+        android:pathData="
+            M11,24
+            L11,21
+            L21,11
+            L28,11" />
+
+
+    <!-- 05. Chi tiết HUD phía dưới bên phải -->
+
+    <path
+        android:fillColor="@color/student_transparent"
+        android:strokeColor="@color/student_background"
+        android:strokeWidth="1.5"
+        android:pathData="
+            M36,51
+            L43,51
+            L53,41
+            L53,37" />
+
+
+    <!-- 06. Viền năng lượng phía ngoài -->
+
+    <path
+        android:fillColor="@color/student_transparent"
+        android:strokeColor="@color/student_primary"
+        android:strokeWidth="2"
+        android:pathData="
+            M1,29
+            L1,18
+            L18,1
+            L29,1
+
+            M35,63
+            L46,63
+            L63,46
+            L63,35" />
+
+</vector>

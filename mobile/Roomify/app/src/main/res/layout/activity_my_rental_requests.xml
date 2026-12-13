@@ -1,81 +1,98 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/myRentalRequestsRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_bg"
-    android:orientation="vertical">
-
+    android:background="@color/student_background"
+    android:orientation="vertical"
+    tools:theme="@style/Theme.Roomify.Student">
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:background="@color/surface_white"
+        android:layout_height="wrap_content"
+        android:background="@color/student_surface"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="12dp">
-
+        style="@style/Widget.Roomify.Student.Header.Content"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp">
         <ImageButton
             android:id="@+id/btnBack"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/student_bg_header_action_ripple"
             android:padding="12dp"
-            android:src="@drawable/ic_arrow_back"
-            android:contentDescription="Quay lại" />
-
-        <TextView
-            style="@style/TextAppearance.Roomify.Section"
+            android:src="@drawable/student_ic_back"
+            android:contentDescription="Quay lại"
+            style="@style/Widget.Roomify.Student.Header.Action"
+            android:tint="@color/student_primary" />
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:gravity="center"
-            android:text="Yêu cầu thuê của tôi" />
-
-        <Space
-            android:layout_width="48dp"
-            android:layout_height="1dp" />
-
+            android:orientation="vertical"
+            android:layout_marginStart="12dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start"
+                android:text="Yêu cầu thuê của tôi"
+                android:textAppearance="@style/TextAppearance.Student.Title"
+                android:maxLines="2" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="RENTAL TRACKER"
+                android:textAppearance="@style/TextAppearance.Student.HudLabel"
+                android:textColor="@color/student_secondary"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
     </LinearLayout>
-
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="12dp"
+        android:src="@drawable/student_bg_header_edge"
+        android:scaleType="fitXY"
+        android:importantForAccessibility="no" />
     <TextView
         android:id="@+id/tvRequestCount"
-        style="@style/TextAppearance.Roomify.Secondary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="20dp"
-        android:text="Đang tải yêu cầu thuê..." />
-
+        android:padding="16dp"
+        android:text="Đang tải yêu cầu thuê..."
+        android:textAppearance="@style/TextAppearance.Student.Secondary" />
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnMyContracts"
-        style="@style/Widget.Material3.Button.TextButton"
+        style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
         android:layout_width="match_parent"
-        android:layout_height="44dp"
+        android:layout_height="wrap_content"
         android:text="Hợp đồng của tôi"
-        android:textAllCaps="false" />
-
+        android:textAllCaps="false"
+        android:minHeight="48dp" />
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
-
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvRentalRequests"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:paddingBottom="20dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="16dp"
             android:scrollbars="none"
             android:visibility="gone" />
-
         <ProgressBar
             android:id="@+id/progressRequests"
             android:layout_width="44dp"
             android:layout_height="44dp"
-            android:layout_gravity="center" />
-
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/student_primary" />
         <LinearLayout
             android:id="@+id/stateContainer"
             android:layout_width="match_parent"
@@ -85,27 +102,38 @@
             android:orientation="vertical"
             android:padding="28dp"
             android:visibility="gone">
-
+            <FrameLayout
+                android:layout_width="112dp"
+                android:layout_height="112dp"
+                android:layout_marginBottom="12dp"
+                android:importantForAccessibility="noHideDescendants">
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/student_bg_state_frame" />
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/student_ic_empty"
+                    android:tint="@color/student_secondary" />
+            </FrameLayout>
             <TextView
                 android:id="@+id/tvStateMessage"
-                style="@style/TextAppearance.Roomify.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="Bạn chưa có yêu cầu thuê phòng." />
-
+                android:text="Bạn chưa có yêu cầu thuê phòng."
+                android:textAppearance="@style/TextAppearance.Student.Body" />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnRetry"
-                style="@style/Widget.Roomify.Button.Primary"
+                style="@style/Widget.Roomify.Student.Button.Hud"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="Thử lại"
                 android:textAllCaps="false"
                 android:visibility="gone" />
-
         </LinearLayout>
-
     </FrameLayout>
-
 </LinearLayout>

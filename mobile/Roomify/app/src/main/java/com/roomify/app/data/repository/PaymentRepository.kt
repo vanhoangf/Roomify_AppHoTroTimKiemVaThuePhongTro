@@ -1,5 +1,8 @@
 package com.roomify.app.data.repository
 
+import okhttp3.MultipartBody
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody.Companion.toRequestBody
 import com.roomify.app.data.remote.api.PaymentApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.common.safeApiCall
@@ -64,4 +67,13 @@ class PaymentRepository(
             )
         }
     }
+    suspend fun submitEvidence(paymentId: Long, request: SubmitPaymentRequest,
+        file: MultipartBody.Part?): ApiResult<PaymentResponse> = safeApiCall {
+        val type = "text/plain".toMediaType()
+        api.submitEvidence(paymentId, request.paymentMethod.toRequestBody(type),
+            request.transactionReference?.toRequestBody(type), request.note?.toRequestBody(type), file)
+    }
+
+    // Chỉ gọi đường dẫn cố định của API, không gửi token tới URL bên ngoài.
+    suspend fun getEvidence(paymentId: Long, fileName: String) = api.getEvidence(paymentId, fileName)
 }
