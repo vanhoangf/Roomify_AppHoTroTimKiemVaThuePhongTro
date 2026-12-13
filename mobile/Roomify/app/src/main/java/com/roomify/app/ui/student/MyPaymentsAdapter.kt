@@ -65,7 +65,7 @@ class MyPaymentsAdapter(
                 when (status) {
 
                     "PENDING" ->
-                        "Chờ xác nhận"
+                        if (item.paymentMethod.isNullOrBlank() && item.proofImageUrl.isNullOrBlank()) "Chờ thanh toán" else "Chờ xác nhận"
 
                     "PAID" ->
                         "Đã thanh toán"

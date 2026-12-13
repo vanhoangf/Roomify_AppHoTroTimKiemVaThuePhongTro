@@ -182,23 +182,57 @@
                         android:textColor="@color/student_text_primary"
                         android:fontFamily="@font/student_be_vietnam_regular" />
                 </com.google.android.material.textfield.TextInputLayout>
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilProofUrl"
-                    style="@style/Widget.Roomify.Student.Input.Hud"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:hint="Link ảnh minh chứng">
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/edtProofUrl"
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:orientation="vertical" android:padding="12dp"
+                    android:background="@color/student_surface_elevated">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Minh chứng thanh toán" android:textAppearance="@style/TextAppearance.Student.Section" />
+                    <TextView android:id="@+id/tvProofInfo" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="JPG, PNG · Tối đa 5 MB" android:textAppearance="@style/TextAppearance.Student.Secondary" />
+                    <ImageView android:id="@+id/ivProof" android:layout_width="match_parent" android:layout_height="220dp"
+                        android:scaleType="fitCenter" android:visibility="gone" android:contentDescription="Ảnh minh chứng" />
+                    <!-- Thao tác minh chứng: giữ nguyên ID để dùng lại listener hiện tại. -->
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="textUri"
-                        android:maxLength="1000"
-                        android:singleLine="true"
-                        android:textColor="@color/student_text_primary"
-                        android:fontFamily="@font/student_be_vietnam_regular" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        android:layout_marginTop="8dp"
+                        android:gravity="end|center_vertical"
+                        android:orientation="horizontal">
+                        <ImageButton
+                            android:id="@+id/btnChooseProof"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/student_bg_header_action_ripple"
+                            android:contentDescription="Chọn ảnh minh chứng"
+                            android:padding="12dp"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/student_ic_payment_upload"
+                            android:tint="@color/student_primary" />
+                        <ImageButton
+                            android:id="@+id/btnRemoveProof"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/student_bg_header_action_ripple"
+                            android:contentDescription="Bỏ ảnh đã chọn"
+                            android:padding="12dp"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/student_ic_payment_remove"
+                            android:tint="@color/student_error" />
+                        <ImageButton
+                            android:id="@+id/btnViewProof"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/student_bg_header_action_ripple"
+                            android:contentDescription="Xem minh chứng đã gửi"
+                            android:padding="12dp"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/student_ic_payment_view"
+                            android:tint="@color/student_secondary"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilNote"
                     style="@style/Widget.Roomify.Student.Input.Hud"

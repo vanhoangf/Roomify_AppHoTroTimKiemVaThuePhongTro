@@ -280,6 +280,19 @@
                         android:textAllCaps="false"
                         android:textSize="13sp" />
                 </LinearLayout>
+                <!-- Xuất bản sao PDF từ dữ liệu hợp đồng hiện tại. -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnExportPdf"
+                    style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="12dp"
+                    android:enabled="false"
+                    android:text="Tải bản sao hợp đồng PDF"
+                    android:textAllCaps="false"
+                    app:icon="@drawable/student_ic_download"
+                    app:iconGravity="textStart"
+                    app:iconTint="@color/student_primary" />
                 <!-- REVIEW -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"

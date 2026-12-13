@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using Roomify.API.Data;
 using Roomify.API.DTOs.Payments;
 using Roomify.API.Entities;
@@ -461,72 +462,119 @@ public class PaymentService : IPaymentService
     // STUDENT - SUBMIT PAYMENT
     // ============================================================
 
-    public async Task<PaymentResponse> SubmitAsync(
-        long userId,
-        long paymentId,
+    // Giữ endpoint JSON cũ cho thanh toán không có ảnh; không nhận URL tùy ý.
+    public Task<PaymentResponse> SubmitAsync(long userId, long paymentId,
         SubmitPaymentRequest request)
     {
-        var student = await _db.StudentProfiles
-            .FirstOrDefaultAsync(x => x.UserId == userId)
-            ?? throw new NotFoundException(
-                "STUDENT_PROFILE_NOT_FOUND",
-                "Không tìm thấy hồ sơ sinh viên.");
+        return SubmitEvidenceAsync(userId, paymentId, request, null);
+    }
 
-        var payment = await _db.Payments
-            .FirstOrDefaultAsync(x =>
-                x.PaymentId == paymentId &&
-                x.Contract.RentalRequest.StudentId ==
-                student.StudentId);
-
-        if (payment is null)
-        {
-            throw new NotFoundException(
-                "PAYMENT_NOT_FOUND",
-                "Không tìm thấy khoản thanh toán.");
-        }
-
+    public async Task<PaymentResponse> SubmitEvidenceAsync(long userId, long paymentId,
+        SubmitPaymentRequest request, IFormFile? file, CancellationToken cancellationToken = default)
+    {
+        var payment = await _db.Payments.AsNoTracking().FirstOrDefaultAsync(x =>
+            x.PaymentId == paymentId && x.Contract.RentalRequest.Student.UserId == userId,
+            cancellationToken) ?? throw new NotFoundException("PAYMENT_NOT_FOUND", "Không tìm thấy khoản thanh toán.");
         EnsurePending(payment);
+        if (!string.IsNullOrWhiteSpace(payment.PaymentMethod) || !string.IsNullOrWhiteSpace(payment.ProofImageUrl))
+            throw new ConflictException("PAYMENT_ALREADY_SUBMITTED", "Khoản thanh toán đã được gửi, vui lòng chờ chủ trọ xác nhận.");
 
-        var paymentMethod =
-            NormalizeRequired(request.PaymentMethod);
-
-        if (!ValidPaymentMethods.Contains(paymentMethod))
-        {
-            throw new BadRequestException(
-                "INVALID_PAYMENT_METHOD",
-                "Phương thức thanh toán không hợp lệ.");
-        }
-
-        var now = DateTime.UtcNow;
-
-        payment.PaymentMethod =
-            paymentMethod.ToUpperInvariant();
-
-        payment.TransactionReference =
-            NormalizeOptional(request.TransactionReference);
-
-        payment.ProofImageUrl =
-            NormalizeOptional(request.ProofImageUrl);
-
+        var method = request.PaymentMethod?.Trim().ToUpperInvariant() ?? "";
+        if (!ValidPaymentMethods.Contains(method))
+            throw new BadRequestException("INVALID_PAYMENT_METHOD", "Phương thức thanh toán không hợp lệ.");
+        if (!string.IsNullOrWhiteSpace(request.ProofImageUrl))
+            throw new BadRequestException("PAYMENT_PROOF_UPLOAD_REQUIRED", "Vui lòng tải ảnh minh chứng thay vì nhập URL.");
+        if (method == "BANK_TRANSFER" && file is null)
+            throw new BadRequestException("PAYMENT_PROOF_REQUIRED", "Vui lòng chọn ảnh minh chứng chuyển khoản.");
+        var reference = NormalizeOptional(request.TransactionReference);
         var note = NormalizeOptional(request.Note);
+        if (reference?.Length > 150 || note?.Length > 1000)
+            throw new BadRequestException("PAYMENT_INPUT_TOO_LONG", "Mã giao dịch hoặc ghi chú vượt quá giới hạn.");
 
-        if (note is not null)
+        string? path = null;
+        string? proof = null;
+        if (file is not null)
         {
-            payment.Note = note;
+            var (bytes, extension) = await ReadEvidenceImageAsync(file, cancellationToken);
+            var fileName = Guid.NewGuid().ToString("N") + extension;
+            var folder = EvidenceDirectory(paymentId);
+            Directory.CreateDirectory(folder);
+            path = Path.Combine(folder, fileName);
+            try { await File.WriteAllBytesAsync(path, bytes, cancellationToken); }
+            catch { TryDeleteEvidence(path); throw; }
+            proof = $"/api/payments/{paymentId}/evidence/{fileName}";
         }
 
-        // Không có trạng thái SUBMITTED trong database.
-        // Sau khi sinh viên gửi minh chứng, payment vẫn PENDING
-        // cho đến khi landlord xác nhận hoặc từ chối.
-        payment.Status = "PENDING";
+        // Cập nhật có điều kiện trong một câu SQL để ngăn hai lần gửi đồng thời.
+        // Nếu mất kết nối khi ghi DB, giữ file để tránh xóa nhầm ảnh đã commit.
+        var affected = await _db.Payments.Where(x => x.PaymentId == paymentId &&
+                x.Contract.RentalRequest.Student.UserId == userId && x.Status == "PENDING" &&
+                x.PaymentMethod == payment.PaymentMethod && x.ProofImageUrl == payment.ProofImageUrl)
+                .ExecuteUpdateAsync(s => s
+                    .SetProperty(x => x.PaymentMethod, method)
+                    .SetProperty(x => x.TransactionReference, reference)
+                    .SetProperty(x => x.ProofImageUrl, proof)
+                    .SetProperty(x => x.Note, x => note ?? x.Note)
+                    .SetProperty(x => x.UpdatedAt, DateTime.UtcNow), cancellationToken);
+        if (affected != 1)
+        {
+            TryDeleteEvidence(path);
+            throw new ConflictException("PAYMENT_CHANGED", "Khoản thanh toán đã thay đổi, vui lòng tải lại.");
+        }
+        return await GetStudentPaymentByIdAsync(userId, paymentId);
+    }
 
-        payment.UpdatedAt = now;
+    // Chỉ đọc file hiện đang được tham chiếu và thuộc đúng người dùng.
+    public async Task<(byte[] Bytes, string ContentType)> GetEvidenceAsync(long userId, bool isAdmin,
+        long paymentId, string fileName, CancellationToken cancellationToken = default)
+    {
+        var extension = Path.GetExtension(fileName);
+        if (extension != ".jpg" && extension != ".png" ||
+            !Guid.TryParseExact(Path.GetFileNameWithoutExtension(fileName), "N", out _) ||
+            fileName != Path.GetFileName(fileName))
+            throw new NotFoundException("PAYMENT_PROOF_NOT_FOUND", "Không tìm thấy minh chứng.");
+        var expected = $"/api/payments/{paymentId}/evidence/{fileName}";
+        var allowed = await _db.Payments.AsNoTracking().AnyAsync(x => x.PaymentId == paymentId &&
+            x.ProofImageUrl == expected && (isAdmin || x.Contract.RentalRequest.Student.UserId == userId ||
+            x.Contract.RentalRequest.Room.Property.Landlord.UserId == userId), cancellationToken);
+        var path = Path.Combine(EvidenceDirectory(paymentId), fileName);
+        if (!allowed || !File.Exists(path))
+            throw new NotFoundException("PAYMENT_PROOF_NOT_FOUND", "Không tìm thấy minh chứng.");
+        return (await File.ReadAllBytesAsync(path, cancellationToken), extension == ".png" ? "image/png" : "image/jpeg");
+    }
 
-        await _db.SaveChangesAsync();
+    private static string EvidenceDirectory(long paymentId) => Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "Roomify", "PrivatePaymentEvidence", paymentId.ToString(System.Globalization.CultureInfo.InvariantCulture));
 
-        return await GetStudentPaymentByIdAsync(
-            userId,
-            paymentId);
+    private static void TryDeleteEvidence(string? path)
+    {
+        if (path is null) return;
+        try { File.Delete(path); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+    }
+
+    private static async Task<(byte[] Bytes, string Extension)> ReadEvidenceImageAsync(
+        IFormFile file, CancellationToken cancellationToken)
+    {
+        const int limit = 5 * 1024 * 1024;
+        if (file.Length <= 0 || file.Length > limit)
+            throw new BadRequestException("INVALID_IMAGE_SIZE", "Ảnh phải có dung lượng từ 1 byte đến 5 MB.");
+        await using var input = file.OpenReadStream();
+        using var output = new MemoryStream();
+        var buffer = new byte[81920];
+        int count;
+        while ((count = await input.ReadAsync(buffer.AsMemory(), cancellationToken)) > 0)
+        {
+            if (output.Length + count > limit)
+                throw new BadRequestException("INVALID_IMAGE_SIZE", "Ảnh không được vượt quá 5 MB.");
+            output.Write(buffer, 0, count);
+        }
+        var bytes = output.ToArray();
+        var jpeg = bytes.Length >= 3 && bytes[0] == 255 && bytes[1] == 216 && bytes[2] == 255;
+        var png = bytes.Length >= 8 && bytes.Take(8).SequenceEqual(new byte[] {137,80,78,71,13,10,26,10});
+        if (jpeg && string.Equals(file.ContentType, "image/jpeg", StringComparison.OrdinalIgnoreCase)) return (bytes, ".jpg");
+        if (png && string.Equals(file.ContentType, "image/png", StringComparison.OrdinalIgnoreCase)) return (bytes, ".png");
+        throw new BadRequestException("INVALID_IMAGE", "Chỉ hỗ trợ ảnh JPG hoặc PNG hợp lệ.");
     }
 
     // ============================================================

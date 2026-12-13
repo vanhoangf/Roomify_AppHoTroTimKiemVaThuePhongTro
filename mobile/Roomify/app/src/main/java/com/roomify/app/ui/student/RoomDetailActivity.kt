@@ -356,6 +356,13 @@ class RoomDetailActivity : AppCompatActivity() {
     }
 
     private fun setupListeners() {
+        binding.btnReportRoom.isEnabled = false
+        binding.btnReportRoom.setOnClickListener {
+            currentRoom?.let { room ->
+                StudentReportDialog.show(this, room.roomId, room.title)
+            }
+        }
+
         binding.btnCall.isEnabled = false
         binding.btnCall.setOnClickListener { requestLandlordContact() }
 
@@ -554,6 +561,7 @@ class RoomDetailActivity : AppCompatActivity() {
 
     private fun showRoom(room: RoomDetailResponse) {
         currentRoom = room
+        binding.btnReportRoom.isEnabled = true
 
         binding.progressDetail
             .isVisible = false
@@ -823,6 +831,8 @@ class RoomDetailActivity : AppCompatActivity() {
     // 10. TRẠNG THÁI GIAO DIỆN
 
     private fun showLoading() {
+        binding.btnReportRoom.isEnabled = false
+
         binding.progressDetail
             .isVisible = true
 
@@ -834,6 +844,8 @@ class RoomDetailActivity : AppCompatActivity() {
     }
 
     private fun showError(message: String) {
+        binding.btnReportRoom.isEnabled = false
+
         binding.progressDetail
             .isVisible = false
 

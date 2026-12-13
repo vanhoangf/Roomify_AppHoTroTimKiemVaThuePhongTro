@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/student_surface" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView style="@style/TextAppearance.Student.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Báo cáo phòng trọ" android:textColor="@color/student_primary" />
+        <TextView android:id="@+id/tvReportRoom" style="@style/TextAppearance.Student.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:maxLines="2" android:ellipsize="end" />
+        <TextView style="@style/TextAppearance.Student.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Lý do báo cáo" />
+        <RadioGroup android:id="@+id/reasonGroup" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <RadioButton android:id="@+id/reportReason0" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="Thông tin phòng không chính xác" android:textColor="@color/student_text_primary" android:buttonTint="@color/student_primary" />
+            <RadioButton android:id="@+id/reportReason1" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="Hình ảnh sai thực tế" android:textColor="@color/student_text_primary" android:buttonTint="@color/student_primary" />
+            <RadioButton android:id="@+id/reportReason2" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="Giá thuê không đúng" android:textColor="@color/student_text_primary" android:buttonTint="@color/student_primary" />
+            <RadioButton android:id="@+id/reportReason3" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="Có dấu hiệu lừa đảo" android:textColor="@color/student_text_primary" android:buttonTint="@color/student_primary" />
+            <RadioButton android:id="@+id/reportReason4" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="Nội dung không phù hợp" android:textColor="@color/student_text_primary" android:buttonTint="@color/student_primary" />
+            <RadioButton android:id="@+id/reportReason5" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:text="Lý do khác" android:textColor="@color/student_text_primary" android:buttonTint="@color/student_primary" />
+        </RadioGroup>
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilReportDescription" style="@style/Widget.Roomify.Student.Input.Hud" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Mô tả bổ sung (không bắt buộc)" app:counterEnabled="true" app:counterMaxLength="2000">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/edtReportDescription" style="@style/Widget.Roomify.Student.InputText.Hud" android:layout_width="match_parent" android:layout_height="wrap_content" android:minLines="3" android:maxLines="5" android:maxLength="2000" android:inputType="textMultiLine|textCapSentences" android:gravity="top" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:id="@+id/tvReportError" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/student_error" android:layout_marginTop="8dp" android:visibility="gone" android:accessibilityLiveRegion="polite" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSubmitReport" style="@style/Widget.Roomify.Student.Button.Hud" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="16dp" android:text="Gửi báo cáo" android:textAllCaps="false" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCancelReport" style="@style/Widget.Roomify.Student.Button.Hud.Secondary" android:layout_width="match_parent" android:layout_height="48dp" android:text="Hủy" android:textAllCaps="false" />
+    </LinearLayout>
+</ScrollView>

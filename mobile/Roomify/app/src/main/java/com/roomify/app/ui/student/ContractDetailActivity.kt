@@ -1,5 +1,9 @@
 package com.roomify.app.ui.student
 
+import androidx.activity.result.contract.ActivityResultContracts
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.CancellationException
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -46,6 +50,42 @@ class ContractDetailActivity : AppCompatActivity() {
     private var currentContract:
             RentalContractResponse? =
         null
+
+    private var isExporting = false
+
+    // Chọn nơi lưu bằng Storage Access Framework, không cần quyền bộ nhớ.
+    private val savePdf = registerForActivityResult(
+        ActivityResultContracts.CreateDocument("application/pdf")
+    ) { uri ->
+        if (uri != null) {
+            val contract = currentContract
+            if (contract != null) exportPdf(uri, contract)
+            else TitaniumFeedbackHelper.warning(this, "Vui lòng tải lại hợp đồng rồi thử lại.")
+        }
+    }
+
+    private fun exportPdf(uri: Uri, contract: RentalContractResponse) {
+        if (isExporting) return
+        isExporting = true
+        binding.btnExportPdf.isEnabled = false
+        lifecycleScope.launch {
+            try {
+                withContext(Dispatchers.IO) {
+                    val output = contentResolver.openOutputStream(uri, "wt")
+                        ?: error("Không thể mở file đích.")
+                    output.use { StudentContractPdfHelper.write(contract, it) }
+                }
+                TitaniumFeedbackHelper.success(this@ContractDetailActivity, "Đã lưu bản sao hợp đồng PDF.")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                TitaniumFeedbackHelper.error(this@ContractDetailActivity, "Không thể lưu PDF. Vui lòng thử lại.")
+            } finally {
+                isExporting = false
+                binding.btnExportPdf.isEnabled = currentContract != null && binding.btnContractFile.isEnabled
+            }
+        }
+    }
 
     private val money =
         NumberFormat.getCurrencyInstance(
@@ -136,7 +176,8 @@ class ContractDetailActivity : AppCompatActivity() {
                         putExtra(
                             CreateReviewActivity.EXTRA_ROOM_TITLE,
                             contract.roomTitle
-                        )
+
+           )
                     }
                 )
             }
@@ -168,6 +209,17 @@ class ContractDetailActivity : AppCompatActivity() {
 
                 openContractFile()
             }
+
+        binding.btnExportPdf.setOnClickListener {
+            val contract = currentContract ?: return@setOnClickListener
+            if (isExporting) return@setOnClickListener
+            val code = contract.contractCode.replace(Regex("[^a-zA-Z0-9_-]"), "_").take(80)
+            try {
+                savePdf.launch("Roomify_${contract.contractId}_${code}.pdf")
+            } catch (_: Exception) {
+                TitaniumFeedbackHelper.error(this, "Không thể mở trình chọn vị trí lưu.")
+            }
+        }
 
         // Payments
         binding.btnPayments
@@ -258,6 +310,7 @@ class ContractDetailActivity : AppCompatActivity() {
     @RequiresApi(Build.VERSION_CODES.O)
     private fun showContract(contract: RentalContractResponse) {
         currentContract = contract
+        binding.btnExportPdf.isEnabled = !isExporting
 
         binding.progressDetail
             .isVisible =
@@ -645,6 +698,7 @@ class ContractDetailActivity : AppCompatActivity() {
     // ACTION LOADING
 
     private fun setActionLoading(loading: Boolean) {
+        binding.btnExportPdf.isEnabled = !loading && !isExporting && currentContract != null
         binding.btnActivate
             .isEnabled =
             !loading

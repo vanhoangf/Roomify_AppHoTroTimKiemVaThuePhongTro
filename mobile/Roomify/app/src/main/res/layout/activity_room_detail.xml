@@ -36,6 +36,17 @@
                     android:text="ROOM INFORMATION"
                     style="@style/Widget.Roomify.Student.Header.Label" />
             </LinearLayout>
+            <!-- Báo cáo phòng trọ vi phạm -->
+            <ImageButton
+                android:id="@+id/btnReportRoom"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/student_bg_header_action_ripple"
+                android:contentDescription="Báo cáo phòng trọ"
+                android:enabled="false"
+                android:padding="12dp"
+                android:src="@drawable/student_ic_report"
+                android:tint="@color/student_primary" />
         </LinearLayout>
         <ImageView
             android:layout_width="match_parent"
