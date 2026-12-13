@@ -48,6 +48,37 @@ class RoomSearchActivity : AppCompatActivity() {
         )
     }
 
+    // Danh sách chỉ tồn tại trong phiên tìm kiếm hiện tại.
+    private val comparisonIds = linkedSetOf<Long>()
+    private val comparisonLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == RESULT_OK) {
+            comparisonIds.clear()
+            comparisonIds.addAll(result.data?.getLongArrayExtra(RoomComparisonActivity.EXTRA_ROOM_IDS)
+                ?.filter { it > 0 }?.distinct()?.take(3).orEmpty())
+            updateComparisonButton()
+        }
+    }
+
+    private fun toggleComparison(roomId: Long) {
+        if (!comparisonIds.remove(roomId)) {
+            if (comparisonIds.size >= 3) {
+                TitaniumFeedbackHelper.warning(this, "Chỉ được so sánh tối đa 3 phòng.")
+                return
+            }
+            comparisonIds.add(roomId)
+        }
+        updateComparisonButton()
+    }
+
+    private fun updateComparisonButton() {
+        roomAdapter.updateComparisonSelection(comparisonIds)
+        binding.compareBar.isVisible = comparisonIds.isNotEmpty()
+        binding.tvCompareCount.text = "Đã chọn ${comparisonIds.size}/3"
+        binding.btnOpenComparison.isEnabled = comparisonIds.size >= 2
+    }
+
     private var mapRooms: List<RoomCardResponse> = emptyList()
     private var searchJob: Job? = null
     private var searchVersion = 0
@@ -113,6 +144,10 @@ class RoomSearchActivity : AppCompatActivity() {
         setupRecyclerView()
         setupListeners()
         setupBottomNavigation()
+        comparisonIds.addAll(savedInstanceState?.getLongArray("comparison_ids")
+            ?.filter { it > 0 }?.distinct()?.take(3).orEmpty())
+        roomAdapter.onCompareClick = { room -> toggleComparison(room.roomId) }
+        updateComparisonButton()
 
         // Khôi phục tiêu chí sắp xếp sau khi Activity được tạo lại.
         roomSort = StudentRoomSort.fromKey(savedInstanceState?.getString("room_sort"))
@@ -213,7 +248,25 @@ class RoomSearchActivity : AppCompatActivity() {
 
     // 06. XỬ LÝ SỰ KIỆN
 
+    private fun android.view.View.tooltipTextCompat(label: String) {
+        androidx.appcompat.widget.TooltipCompat.setTooltipText(this, label)
+    }
+
     private fun setupListeners() {
+        binding.btnSearch.tooltipTextCompat("Tìm kiếm")
+        binding.btnSearchMap.tooltipTextCompat("Bản đồ")
+        binding.btnClearComparison.setOnClickListener {
+            comparisonIds.clear()
+            updateComparisonButton()
+        }
+        binding.btnOpenComparison.setOnClickListener {
+            if (comparisonIds.size >= 2) {
+                comparisonLauncher.launch(Intent(this, RoomComparisonActivity::class.java).apply {
+                    putExtra(RoomComparisonActivity.EXTRA_ROOM_IDS, comparisonIds.toLongArray())
+                })
+            }
+        }
+
         binding.btnSearchMap.setOnClickListener {
             hideKeyboard()
             startActivity(Intent(this, RoomMapActivity::class.java).apply {
@@ -302,18 +355,21 @@ class RoomSearchActivity : AppCompatActivity() {
 
     private fun updateSortButton() {
         val label = getString(roomSort.label)
-        binding.btnSort.text = getString(R.string.student_sort_button, label)
-        binding.btnSort.contentDescription = binding.btnSort.text
-        binding.tvSortLocation.isVisible = hasGpsFilter || roomSort == StudentRoomSort.DISTANCE
+        binding.btnSort.contentDescription = getString(R.string.student_sort_button, label)
+        binding.btnSort.tooltipTextCompat(binding.btnSort.contentDescription.toString())
+        binding.tvSortLocation.isVisible = true
         binding.tvSortLocation.text = if (hasGpsFilter) {
             "Quanh vị trí của tôi · ${filterRadiusKm.toInt()} km"
-        } else {
+        } else if (roomSort == StudentRoomSort.DISTANCE) {
             getString(R.string.student_sort_location_summary, sortUniversityName.orEmpty())
+        } else {
+            label
         }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
+        outState.putLongArray("comparison_ids", comparisonIds.toLongArray())
         outState.putString("room_sort", roomSort.key)
         outState.putLong("sort_university_id", sortUniversityId ?: -1L)
         outState.putString("sort_university_name", sortUniversityName)
@@ -505,12 +561,9 @@ class RoomSearchActivity : AppCompatActivity() {
     private fun updateFilterButton() {
         val count = activeFilterCount()
 
-        binding.btnFilter.text = if (count == 0) {
-            "Bộ lọc"
-
-        } else {
-            "Bộ lọc ($count)"
-        }
+        binding.btnFilter.contentDescription = if (count == 0) "Bộ lọc" else "Bộ lọc ($count)"
+        binding.btnFilter.tooltipTextCompat(binding.btnFilter.contentDescription.toString())
+        binding.btnFilter.alpha = if (count > 0) 1f else 0.75f
     }
 
     private fun activeFilterCount(): Int {

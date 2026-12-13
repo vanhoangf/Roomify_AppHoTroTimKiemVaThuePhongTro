@@ -85,6 +85,17 @@
                 android:layout_marginTop="2dp"
                 android:text="Số người tối đa"
                 android:textSize="11sp" />
+            
         </LinearLayout>
+        <ImageButton
+                android:id="@+id/btnCompareRoom"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="4dp"
+                android:padding="12dp"
+                android:background="@drawable/student_bg_header_action_ripple"
+                android:src="@drawable/student_ic_search_compare"
+                android:tint="@color/student_primary"
+                android:contentDescription="Chọn phòng để so sánh" android:visibility="gone" android:layout_gravity="top" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -20,6 +20,20 @@ class StudentRoomAdapter(
     RoomCardResponse,
         StudentRoomAdapter.RoomViewHolder
 >(ROOM_DIFF) {
+    // Chỉ màn hình tìm kiếm bật chức năng so sánh.
+    var onCompareClick: ((RoomCardResponse) -> Unit)? = null
+    private var comparisonIds: Set<Long> = emptySet()
+
+    fun updateComparisonSelection(ids: Set<Long>) {
+        val oldIds = comparisonIds
+        comparisonIds = ids.toSet()
+        currentList.forEachIndexed { index, room ->
+            if ((room.roomId in oldIds) != (room.roomId in comparisonIds)) {
+                notifyItemChanged(index)
+            }
+        }
+    }
+
     private val currencyFormatter = NumberFormat.getCurrencyInstance(
         Locale.forLanguageTag("vi-VN")
     )
@@ -136,6 +150,16 @@ class StudentRoomAdapter(
                     )
                         .centerCrop()
                         .into(binding.ivRoom)
+            // Trạng thái chọn được gán lại mỗi lần tái sử dụng Room Card.
+            val selected = room.roomId in comparisonIds
+            binding.btnCompareRoom.visibility = if (onCompareClick != null)
+                android.view.View.VISIBLE else android.view.View.GONE
+            binding.btnCompareRoom.setImageResource(if (selected) R.drawable.student_ic_search_checked else R.drawable.student_ic_search_compare)
+            binding.btnCompareRoom.contentDescription = if (selected) "Bỏ chọn ${room.title}" else "So sánh ${room.title}"
+            androidx.appcompat.widget.TooltipCompat.setTooltipText(binding.btnCompareRoom, binding.btnCompareRoom.contentDescription)
+            binding.root.strokeColor = ContextCompat.getColor(binding.root.context, if (selected) R.color.student_primary else R.color.student_border)
+            binding.btnCompareRoom.isSelected = selected
+            binding.btnCompareRoom.setOnClickListener { onCompareClick?.invoke(room) }
             binding.root.setOnClickListener {
                 onRoomClick(room)
             }

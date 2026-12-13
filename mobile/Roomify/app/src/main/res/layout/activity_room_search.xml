@@ -54,16 +54,7 @@
                     style="@style/Widget.Roomify.Student.Header.Label"
                     android:text="ROOM SCANNER / 02" />
             </LinearLayout>
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSearchMap"
-                style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:layout_marginStart="8dp"
-                android:text="Bản đồ"
-                android:textAllCaps="false"
-                android:enabled="false" />
+            
         </LinearLayout>
         <ImageView
             android:layout_width="match_parent"
@@ -116,16 +107,16 @@
                     android:singleLine="true"
                     style="@style/Widget.Roomify.Student.InputText.Hud" />
             </com.google.android.material.textfield.TextInputLayout>
-            <com.google.android.material.button.MaterialButton
+            <ImageButton
                 android:id="@+id/btnSearch"
-                style="@style/Widget.Roomify.Student.Button.Hud"
-                android:layout_width="72dp"
-                android:layout_height="56dp"
-                android:layout_marginStart="8dp"
-                android:text="Tìm"
-                android:textAllCaps="false"
-                android:paddingStart="0dp"
-                android:paddingEnd="0dp" />
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="4dp"
+                android:padding="12dp"
+                android:background="@drawable/student_bg_header_action_ripple"
+                android:src="@drawable/student_ic_search"
+                android:tint="@color/student_primary"
+                android:contentDescription="Tìm kiếm"  />
         </LinearLayout>
         <!-- RESULTS + FILTER -->
         <LinearLayout
@@ -154,29 +145,39 @@
                     android:text="Đang tải danh sách phòng..."
                     android:textColor="@color/student_text_primary" />
             </LinearLayout>
-            <com.google.android.material.button.MaterialButton
+            <ImageButton
                 android:id="@+id/btnFilter"
-                style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:text="Bộ lọc"
-                android:textAllCaps="false"
-                android:textColor="@color/student_primary"
-                app:icon="@drawable/student_ic_filter"
-                app:iconGravity="textStart" />
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="4dp"
+                android:padding="12dp"
+                android:background="@drawable/student_bg_header_action_ripple"
+                android:src="@drawable/student_ic_filter"
+                android:tint="@color/student_primary"
+                android:contentDescription="Bộ lọc"  />
+            <ImageButton
+                android:id="@+id/btnSort"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="4dp"
+                android:padding="12dp"
+                android:background="@drawable/student_bg_header_action_ripple"
+                android:src="@drawable/student_ic_sort"
+                android:tint="@color/student_primary"
+                android:contentDescription="Sắp xếp"  />
+            <ImageButton
+                android:id="@+id/btnSearchMap"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="4dp"
+                android:padding="12dp"
+                android:background="@drawable/student_bg_header_action_ripple"
+                android:src="@drawable/student_ic_search_map"
+                android:tint="@color/student_primary"
+                android:contentDescription="Bản đồ" android:enabled="false" />
         </LinearLayout>
         <!-- ST-05: nút sắp xếp độc lập, không thu hẹp nút bộ lọc. -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnSort"
-            style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:text="@string/student_sort_newest"
-            android:textAllCaps="false"
-            app:icon="@drawable/student_ic_sort"
-            app:iconGravity="textStart" />
+        
         <TextView
             android:id="@+id/tvSortLocation"
             style="@style/TextAppearance.Student.Caption"
@@ -184,6 +185,7 @@
             android:layout_height="wrap_content"
             android:visibility="gone"
             android:textColor="@color/student_text_secondary" />
+        
     </LinearLayout>
     <!-- ===================================================== -->
     <!-- 02. NỘI DUNG -->
@@ -193,7 +195,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintTop_toBottomOf="@id/searchControls"
-        app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
+        app:layout_constraintBottom_toTopOf="@id/compareBar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
         <!-- ROOM RESULTS -->
@@ -279,6 +281,23 @@
     <!-- ===================================================== -->
     <!-- 03. THANH ĐIỀU HƯỚNG -->
     <!-- ===================================================== -->
+    <LinearLayout android:id="@+id/compareBar"
+        android:layout_width="0dp" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="12dp" android:paddingVertical="4dp"
+        android:background="@color/student_surface" android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavigation">
+        <TextView android:id="@+id/tvCompareCount" style="@style/TextAppearance.Student.Caption"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnClearComparison"
+            style="@style/Widget.Roomify.Student.Button.Hud.Secondary" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:minHeight="48dp" android:text="Xóa" android:textAllCaps="false" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenComparison"
+            style="@style/Widget.Roomify.Student.Button.Hud" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginStart="8dp" android:minHeight="48dp"
+            android:text="So sánh" android:textAllCaps="false" android:enabled="false" />
+    </LinearLayout>
     <include
         layout="@layout/view_student_reactor_navigation"
         android:id="@+id/bottomNavigation"
