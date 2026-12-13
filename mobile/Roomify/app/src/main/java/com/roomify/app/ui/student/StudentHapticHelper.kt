@@ -1,5 +1,6 @@
 package com.roomify.app.ui.student
 
+import android.content.Context
 import android.os.Build
 import android.view.HapticFeedbackConstants
 import android.view.View
@@ -11,6 +12,18 @@ import android.view.View
  * không yêu cầu quyền Vibrator bổ sung.
  */
 object StudentHapticHelper {
+
+    private const val PREFS = "roomify_student_settings"
+    private const val HAPTIC = "haptic_enabled"
+
+    fun isEnabled(context: Context): Boolean = context.applicationContext
+        .getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(HAPTIC, true)
+
+    fun setEnabled(context: Context, enabled: Boolean) {
+        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit().putBoolean(HAPTIC, enabled).apply()
+    }
+
 
     // 01. PHẢN HỒI KHI NHẤN
 
@@ -85,6 +98,8 @@ object StudentHapticHelper {
         view: View,
         feedbackType: Int
     ) {
+
+        if (!isEnabled(view.context)) return
 
         // Không phản hồi nếu View chưa sẵn sàng
         if (!view.isAttachedToWindow) {

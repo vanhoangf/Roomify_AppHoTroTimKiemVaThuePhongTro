@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Roomify.API.Data;
 using Roomify.API.DTOs.Rentals;
 using Roomify.API.Entities;
@@ -266,6 +266,8 @@ public class RentalRequestService : IRentalRequestService
         long rentalRequestId,
         RentalRequestDecisionRequest request)
     {
+        await using var notificationTx = await _db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+
         var landlord = await GetLandlordAsync(userId);
 
         var entity = await BaseQuery()
@@ -305,7 +307,10 @@ public class RentalRequestService : IRentalRequestService
         entity.RespondedAt = now;
         entity.UpdatedAt = now;
 
+        StudentNotificationEvents.Add(_db, entity.Student.UserId, "RENTAL_REQUEST", entity.RentalRequestId,
+            "Yêu cầu thuê được chấp nhận", "Chủ trọ đã chấp nhận yêu cầu thuê của bạn.");
         await _db.SaveChangesAsync();
+        await notificationTx.CommitAsync();
 
         // Không tạo RentalContract tại đây.
         // Bước 17 sẽ dùng RentalRequest APPROVED để tạo hợp đồng.
@@ -318,6 +323,8 @@ public class RentalRequestService : IRentalRequestService
         long rentalRequestId,
         RentalRequestDecisionRequest request)
     {
+        await using var notificationTx = await _db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+
         var landlord = await GetLandlordAsync(userId);
 
         var entity = await BaseQuery()
@@ -351,7 +358,10 @@ public class RentalRequestService : IRentalRequestService
         entity.RespondedAt = now;
         entity.UpdatedAt = now;
 
+        StudentNotificationEvents.Add(_db, entity.Student.UserId, "RENTAL_REQUEST", entity.RentalRequestId,
+            "Yêu cầu thuê bị từ chối", "Chủ trọ đã từ chối yêu cầu thuê của bạn.");
         await _db.SaveChangesAsync();
+        await notificationTx.CommitAsync();
 
         return ToResponse(entity);
     }

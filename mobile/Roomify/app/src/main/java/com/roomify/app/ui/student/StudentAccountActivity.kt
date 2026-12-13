@@ -1,6 +1,8 @@
 package com.roomify.app.ui.student
 
 import android.content.Intent
+import com.roomify.app.BuildConfig
+import com.roomify.app.ui.common.feedback.TitaniumDialogHelper
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -98,6 +100,43 @@ class StudentAccountActivity : AppCompatActivity() {
     // XỬ LÝ SỰ KIỆN
 
     private fun setupListeners() {
+        // Lưu lựa chọn phản hồi rung trên thiết bị, không gửi lên Backend.
+        binding.switchStudentHaptic.isChecked = StudentHapticHelper.isEnabled(this)
+        binding.switchStudentHaptic.setOnCheckedChangeListener { button, enabled ->
+            StudentHapticHelper.setEnabled(this, enabled)
+            if (enabled) StudentHapticHelper.tap(button)
+        }
+
+        binding.btnStudentGuide.setOnClickListener {
+            showSupport("Hướng dẫn sử dụng", """
+                1. Tìm phòng theo giá, khu vực hoặc vị trí trường học.
+                2. Mở chi tiết phòng để lưu, liên hệ hoặc đặt lịch xem.
+                3. Gửi yêu cầu thuê và theo dõi trong Tài khoản.
+                4. Kiểm tra hợp đồng và gửi minh chứng thanh toán.
+            """.trimIndent())
+        }
+        binding.btnStudentFaq.setOnClickListener {
+            showSupport("Câu hỏi thường gặp", """
+                Xác minh sinh viên: lưu trường, MSSV và gửi ảnh thẻ trong Chỉnh sửa hồ sơ.
+
+                Thanh toán: gửi ảnh chuyển khoản và chờ chủ trọ xác nhận.
+
+                Phòng có dấu hiệu vi phạm: dùng icon báo cáo tại Chi tiết phòng.
+            """.trimIndent())
+        }
+        binding.btnStudentSupport.setOnClickListener {
+            showSupport("Trợ giúp và hỗ trợ", """
+                Vấn đề về phòng hoặc thanh toán: liên hệ chủ trọ qua Tin nhắn.
+
+                Vấn đề về phòng vi phạm: dùng chức năng Báo cáo phòng.
+
+                Lỗi ứng dụng hoặc tài khoản: liên hệ nhóm quản trị Roomify qua kênh hỗ trợ của dự án. Không gửi mật khẩu hoặc mã xác thực.
+            """.trimIndent())
+        }
+        binding.btnStudentAbout.setOnClickListener {
+            showSupport("Giới thiệu Roomify", "Roomify • Phiên bản ${BuildConfig.VERSION_NAME}\n\nỨng dụng hỗ trợ sinh viên tìm kiếm và thuê phòng trọ, quản lý lịch hẹn, hợp đồng và thanh toán.")
+        }
+
         binding.btnRetry.setOnClickListener {
             loadProfile()
         }
@@ -149,6 +188,16 @@ class StudentAccountActivity : AppCompatActivity() {
                 }
             )
         }
+    }
+
+    private fun showSupport(title: String, message: String) {
+        TitaniumDialogHelper.notify(
+            activity = this,
+            title = title,
+            message = message,
+            type = TitaniumFeedbackHelper.Type.INFORMATION,
+            onConfirm = {}
+        )
     }
 
     // TẢI HỒ SƠ

@@ -1,6 +1,5 @@
 package com.roomify.app.ui.student
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -17,7 +16,6 @@ import com.roomify.app.data.repository.NotificationRepository
 import com.roomify.app.databinding.ActivityNotificationsBinding
 import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import kotlinx.coroutines.launch
-import java.util.Locale
 
 class NotificationsActivity : AppCompatActivity() {
 
@@ -26,6 +24,7 @@ class NotificationsActivity : AppCompatActivity() {
     private lateinit var repository: NotificationRepository
 
     private lateinit var adapter: NotificationsAdapter
+    private var openingNotification = false
 
     // 01. Vòng đời và khởi tạo giao diện
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -169,6 +168,7 @@ class NotificationsActivity : AppCompatActivity() {
     }
 
     private fun handleNotification(notification: NotificationResponse) {
+        if (openingNotification) return
         if (notification.isRead) {
 
             openRelatedScreen(notification)
@@ -176,8 +176,9 @@ class NotificationsActivity : AppCompatActivity() {
             return
         }
 
+        openingNotification = true
         lifecycleScope.launch {
-
+            try {
             when (
                 val result = repository.markAsRead(notification.notificationId)
             ) {
@@ -203,43 +204,14 @@ class NotificationsActivity : AppCompatActivity() {
                 ApiResult.Loading ->
                     Unit
             }
+            } finally {
+                openingNotification = false
+            }
         }
     }
 
     private fun openRelatedScreen(notification: NotificationResponse) {
-        val type = notification.relatedEntityType
-                ?.uppercase(Locale.ROOT)
-
-        val id = notification.relatedEntityId
-
-        when {
-
-            type == "CONVERSATION" &&
-                    id != null &&
-                    id > 0 -> {
-
-                startActivity(
-                    Intent(
-                        this,
-                        ChatActivity::class.java
-                    ).apply {
-
-                        putExtra(
-                            ChatActivity.EXTRA_CONVERSATION_ID,
-                            id
-                        )
-                    }
-                )
-            }
-
-            else -> {
-
-                TitaniumFeedbackHelper.success(
-                    activity = this,
-                    message = "Đã đánh dấu thông báo là đã đọc."
-                )
-            }
-        }
+        StudentNotificationRouter.open(this, notification)
     }
 
     private fun markAllRead() {

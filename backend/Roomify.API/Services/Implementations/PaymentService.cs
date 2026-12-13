@@ -52,6 +52,8 @@ public class PaymentService : IPaymentService
         long contractId,
         CreatePaymentRequest request)
     {
+        await using var notificationTx = await _db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+
         var landlord = await _db.LandlordProfiles
             .FirstOrDefaultAsync(x => x.UserId == userId)
             ?? throw new NotFoundException(
@@ -119,6 +121,13 @@ public class PaymentService : IPaymentService
 
         _db.Payments.Add(payment);
         await _db.SaveChangesAsync();
+
+        var studentUserId = await _db.RentalContracts.Where(x => x.ContractId == contract.ContractId)
+            .Select(x => x.RentalRequest.Student.UserId).SingleAsync();
+        StudentNotificationEvents.Add(_db, studentUserId, "PAYMENT", payment.PaymentId,
+            "Khoản thanh toán mới", "Chủ trọ đã tạo khoản thanh toán mới.");
+        await _db.SaveChangesAsync();
+        await notificationTx.CommitAsync();
 
         return await GetLandlordPaymentByIdAsync(
             userId,
@@ -233,7 +242,7 @@ public class PaymentService : IPaymentService
                 "Không tìm thấy hồ sơ chủ trọ.");
 
         await using var transaction =
-            await _db.Database.BeginTransactionAsync();
+            await _db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
 
         var payment = await _db.Payments
             .FirstOrDefaultAsync(x =>
@@ -267,6 +276,10 @@ public class PaymentService : IPaymentService
 
         payment.UpdatedAt = now;
 
+        var studentUserId = await _db.RentalContracts.Where(x => x.ContractId == payment.ContractId)
+            .Select(x => x.RentalRequest.Student.UserId).SingleAsync();
+        StudentNotificationEvents.Add(_db, studentUserId, "PAYMENT", payment.PaymentId,
+            "Thanh toán đã được xác nhận", "Chủ trọ đã xác nhận khoản thanh toán của bạn.");
         await _db.SaveChangesAsync();
         await transaction.CommitAsync();
 
@@ -284,6 +297,8 @@ public class PaymentService : IPaymentService
         long paymentId,
         RejectPaymentRequest request)
     {
+        await using var notificationTx = await _db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+
         var landlord = await _db.LandlordProfiles
             .FirstOrDefaultAsync(x => x.UserId == userId)
             ?? throw new NotFoundException(
@@ -320,7 +335,12 @@ public class PaymentService : IPaymentService
         payment.Note = note;
         payment.UpdatedAt = now;
 
+        var studentUserId = await _db.RentalContracts.Where(x => x.ContractId == payment.ContractId)
+            .Select(x => x.RentalRequest.Student.UserId).SingleAsync();
+        StudentNotificationEvents.Add(_db, studentUserId, "PAYMENT", payment.PaymentId,
+            "Thanh toán bị từ chối", "Chủ trọ đã từ chối khoản thanh toán của bạn.");
         await _db.SaveChangesAsync();
+        await notificationTx.CommitAsync();
 
         return await GetLandlordPaymentByIdAsync(
             userId,

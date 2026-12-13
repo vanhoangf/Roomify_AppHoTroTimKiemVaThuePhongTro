@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Roomify.API.Data;
 using Roomify.API.DTOs.Admin.Users;
 using Roomify.API.Entities;
@@ -305,6 +305,8 @@ public class AdminUserService : IAdminUserService
         long adminUserId,
         long studentId)
     {
+        await using var notificationTx = await _db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+
         var profile = await _db.StudentProfiles
             .Include(x => x.User)
             .FirstOrDefaultAsync(x =>
@@ -350,7 +352,10 @@ public class AdminUserService : IAdminUserService
         profile.VerifiedAt = now;
         profile.UpdatedAt = now;
 
+        StudentNotificationEvents.Add(_db, profile.UserId, "STUDENT_PROFILE", profile.StudentId,
+            "Hồ sơ đã được xác minh", "Admin đã xác minh hồ sơ sinh viên của bạn.");
         await _db.SaveChangesAsync();
+        await notificationTx.CommitAsync();
 
         return await GetUserByIdAsync(profile.UserId);
     }

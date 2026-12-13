@@ -511,6 +511,93 @@
 
                 </com.google.android.material.card.MaterialCardView>
                 <!-- ================================================= -->
+                <!-- Cài đặt và hỗ trợ cơ bản dành cho Student -->
+                <TextView
+                    style="@style/TextAppearance.Student.Section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Cài đặt và hỗ trợ" />
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.Roomify.Student.Card.Armor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    app:cardBackgroundColor="@color/student_surface"
+                    app:strokeColor="@color/student_border"
+                    app:strokeWidth="1dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switchStudentHaptic"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="60dp"
+                            android:paddingHorizontal="18dp"
+                            android:text="Phản hồi rung"
+                            android:textColor="@color/student_text_primary" />
+                        <View android:layout_width="match_parent" android:layout_height="1dp"
+                            android:background="@color/student_border" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStudentGuide"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="52dp"
+                            android:gravity="start|center_vertical"
+                            android:paddingHorizontal="18dp"
+                            android:text="Hướng dẫn sử dụng"
+                            android:textAllCaps="false"
+                            android:textColor="@color/student_text_primary"
+                            app:icon="@drawable/student_ic_help"
+                            app:iconTint="@color/student_primary"
+                            app:iconGravity="start" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStudentFaq"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="52dp"
+                            android:gravity="start|center_vertical"
+                            android:paddingHorizontal="18dp"
+                            android:text="Câu hỏi thường gặp"
+                            android:textAllCaps="false"
+                            android:textColor="@color/student_text_primary"
+                            app:icon="@drawable/student_ic_help"
+                            app:iconTint="@color/student_primary"
+                            app:iconGravity="start" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStudentSupport"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="52dp"
+                            android:gravity="start|center_vertical"
+                            android:paddingHorizontal="18dp"
+                            android:text="Trợ giúp và hỗ trợ"
+                            android:textAllCaps="false"
+                            android:textColor="@color/student_text_primary"
+                            app:icon="@drawable/student_ic_help"
+                            app:iconTint="@color/student_primary"
+                            app:iconGravity="start" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStudentAbout"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="52dp"
+                            android:gravity="start|center_vertical"
+                            android:paddingHorizontal="18dp"
+                            android:text="Giới thiệu Roomify"
+                            android:textAllCaps="false"
+                            android:textColor="@color/student_text_primary"
+                            app:icon="@drawable/student_ic_help"
+                            app:iconTint="@color/student_primary"
+                            app:iconGravity="start" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
                 <!-- LOGOUT -->
                 <!-- ================================================= -->
                 <com.google.android.material.button.MaterialButton
