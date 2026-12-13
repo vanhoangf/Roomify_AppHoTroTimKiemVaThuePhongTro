@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 using Roomify.API.DTOs.Users;
@@ -108,5 +108,58 @@ public class UsersController : ControllerBase
                     cancellationToken);
 
         return Ok(result);
+    }
+
+    // ======================================================
+    // UPDATE AVATAR
+    // ======================================================
+
+    [Authorize(Roles = "STUDENT")]
+    [HttpPost("me/avatar")]
+    [Consumes("multipart/form-data")]
+    [RequestSizeLimit(6 * 1024 * 1024)]
+    public async Task<IActionResult> UpdateAvatar(
+        IFormFile file,
+        CancellationToken cancellationToken)
+    {
+        var userId = User.GetRequiredUserId();
+
+        var result = await _userService.UpdateAvatarAsync(
+            userId,
+            file,
+            cancellationToken);
+
+        return Ok(result);
+    }
+
+    // Gửi minh chứng của chính tài khoản đang đăng nhập.
+    [Authorize(Roles = "STUDENT")]
+    [HttpPost("me/student-card")]
+    [Consumes("multipart/form-data")]
+    [RequestSizeLimit(6 * 1024 * 1024)]
+    public async Task<IActionResult> UploadStudentCard(
+        IFormFile file,
+        CancellationToken cancellationToken)
+    {
+        var result = await _userService.UploadStudentCardAsync(
+            User.GetRequiredUserId(), file, cancellationToken);
+
+        return Ok(result);
+    }
+
+    // Chỉ chủ sở hữu hoặc Admin được đọc ảnh; không cho cache.
+    [Authorize(Roles = "STUDENT,ADMIN")]
+    [HttpGet("student-card/{studentId:long}/{fileName}")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> GetStudentCard(
+        long studentId,
+        string fileName,
+        CancellationToken cancellationToken)
+    {
+        var result = await _userService.GetStudentCardAsync(
+            User.GetRequiredUserId(), User.IsInRole("ADMIN"), studentId, fileName, cancellationToken);
+
+        Response.Headers["X-Content-Type-Options"] = "nosniff";
+        return File(result.Bytes, result.ContentType);
     }
 }

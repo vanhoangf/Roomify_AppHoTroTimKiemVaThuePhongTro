@@ -96,6 +96,61 @@
                     android:layout_marginTop="6dp"
                     android:lineSpacingExtra="2dp"
                     android:text="Thông tin chính xác giúp Roomify hỗ trợ bạn tốt hơn trong quá trình tìm và thuê phòng." />
+                <!-- ẢNH ĐẠI DIỆN -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.Roomify.Student.Card.Armor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    app:cardBackgroundColor="@color/student_surface"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/student_border"
+                    app:strokeWidth="1dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+                        <ImageView
+                            android:id="@+id/ivProfileAvatar"
+                            android:layout_width="88dp"
+                            android:layout_height="88dp"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/roomify_logo"
+                            android:contentDescription="Ảnh đại diện" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="16dp"
+                            android:orientation="vertical">
+                            <TextView
+                                style="@style/TextAppearance.Student.CardTitle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Ảnh đại diện" />
+                            <TextView
+                                android:id="@+id/tvAvatarStatus"
+                                style="@style/TextAppearance.Student.Caption"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="JPG, PNG · Tối đa 5 MB" />
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnChangeAvatar"
+                                style="@style/Widget.Roomify.Student.Button.Hud.Secondary"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:minHeight="48dp"
+                                android:layout_marginTop="4dp"
+                                android:text="Đổi ảnh"
+                                android:textAllCaps="false"
+                                app:icon="@drawable/student_ic_avatar_camera"
+                                app:iconGravity="textStart" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
                 <!-- ================================================= -->
                 <!-- PERSONAL INFORMATION -->
                 <!-- ================================================= -->
@@ -293,6 +348,52 @@
                                 android:singleLine="true"
                                 style="@style/Widget.Roomify.Student.InputText.Hud" />
                         </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <!-- XÁC MINH SINH VIÊN -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.Roomify.Student.Card.Armor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    app:cardBackgroundColor="@color/student_surface"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/student_border"
+                    app:strokeWidth="1dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+                        <TextView
+                            style="@style/TextAppearance.Student.Section"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Xác minh sinh viên" />
+                        <TextView
+                            android:id="@+id/tvVerificationStatus"
+                            style="@style/TextAppearance.Student.CardTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="Chưa xác minh sinh viên"
+                            android:textColor="@color/student_primary" />
+                        <TextView
+                            style="@style/TextAppearance.Student.Secondary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="Lưu trường và mã sinh viên trước khi gửi ảnh thẻ. Chỉ bạn và quản trị viên có quyền xem minh chứng. JPG, PNG · Tối đa 5 MB." />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStudentCard"
+                            style="@style/Widget.Roomify.Student.Button.Hud"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:layout_marginTop="12dp"
+                            android:enabled="false"
+                            android:textAllCaps="false"
+                            android:text="Gửi ảnh thẻ sinh viên" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
                 <!-- ================================================= -->

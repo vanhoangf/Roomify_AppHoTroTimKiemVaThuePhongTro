@@ -51,9 +51,11 @@ class StudentHomeActivity : AppCompatActivity() {
         RetrofitClient.initialize(applicationContext)
         roomRepository = RoomRepository(RetrofitClient.createService(RoomApi::class.java))
         savedRepository = SavedRoomRepository(RetrofitClient.createService(SavedRoomApi::class.java))
-        binding.rvRooms.layoutManager = LinearLayoutManager(this)
+        // Trang chủ cuộn dọc, danh sách phòng cuộn ngang độc lập.
+        binding.rvRooms.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
         binding.rvRooms.adapter = roomAdapter
         binding.rvRooms.isNestedScrollingEnabled = false
+        binding.rvRooms.setHasFixedSize(false)
         setupActions()
         loadNewestRooms()
         startAutoRefreshRooms()

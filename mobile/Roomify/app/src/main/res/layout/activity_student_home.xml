@@ -187,23 +187,34 @@
                 android:textAppearance="@style/TextAppearance.Student.Secondary"
                 android:textColor="@color/student_warning"
                 android:visibility="gone" />
+            <!-- Khung chờ tải theo bố cục carousel mới. -->
             <LinearLayout
                 android:id="@+id/homeSkeleton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp"
                 android:visibility="gone"
                 android:importantForAccessibility="noHideDescendants">
-                <include
-                    layout="@layout/view_student_room_skeleton"
-                    android:layout_width="match_parent"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp" />
-                <include
-                    layout="@layout/view_student_room_skeleton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp" />
+                    android:layout_weight="4"
+                    android:orientation="vertical"
+                    android:padding="10dp"
+                    android:background="@color/student_surface">
+                    <View android:layout_width="match_parent" android:layout_height="144dp"
+                        android:background="@drawable/student_bg_skeleton" />
+                    <View android:layout_width="match_parent" android:layout_height="20dp"
+                        android:layout_marginTop="12dp" android:background="@drawable/student_bg_skeleton" />
+                    <View android:layout_width="140dp" android:layout_height="18dp"
+                        android:layout_marginTop="10dp" android:background="@drawable/student_bg_skeleton" />
+                    <View android:layout_width="match_parent" android:layout_height="14dp"
+                        android:layout_marginTop="8dp" android:background="@drawable/student_bg_skeleton" />
+                </LinearLayout>
+                <View android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:layout_marginStart="12dp"
+                    android:background="@drawable/student_bg_skeleton" />
             </LinearLayout>
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvRooms"
@@ -211,6 +222,9 @@
                 android:layout_height="wrap_content"
                 android:nestedScrollingEnabled="false"
                 android:visibility="gone"
+                android:clipToPadding="false"
+                android:overScrollMode="ifContentScrolls"
+                android:scrollbars="none"
                 tools:listitem="@layout/item_student_home_room" />
             <include
                 android:id="@+id/studentSystemState"

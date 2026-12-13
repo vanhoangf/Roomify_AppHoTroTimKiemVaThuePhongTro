@@ -1,6 +1,16 @@
 package com.roomify.app.ui.student
 
 import android.os.Bundle
+import android.net.Uri
+import androidx.activity.result.contract.ActivityResultContracts
+import com.bumptech.glide.Glide
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.CancellationException
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.MultipartBody
+import java.io.ByteArrayOutputStream
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -13,6 +23,7 @@ import com.roomify.app.data.remote.api.CatalogApi
 import com.roomify.app.data.remote.api.UserApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.dto.catalog.UniversityResponse
+import com.roomify.app.data.remote.dto.users.StudentProfileResponse
 import com.roomify.app.data.remote.dto.users.UpdateStudentProfileRequest
 import com.roomify.app.data.remote.dto.users.UpdateUserRequest
 import com.roomify.app.data.remote.network.RetrofitClient
@@ -37,6 +48,27 @@ class EditStudentProfileActivity : AppCompatActivity() {
             Long? = null
 
     private var isSaving = false
+    private var isUploadingAvatar = false
+    private var avatarUrl: String? = null
+    private var studentProfile: StudentProfileResponse? = null
+    private var isUploadingCard = false
+
+    private val cardPicker = registerForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri ->
+        if (uri != null && !isSaving && !isUploadingAvatar && !isUploadingCard &&
+            binding.scrollContent.isVisible && canSubmitCard()) uploadStudentCard(uri)
+    }
+
+    // Chọn ảnh bằng trình chọn hệ thống, không cần quyền đọc bộ nhớ.
+    private val avatarPicker = registerForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri ->
+        if (uri != null && !isSaving && !isUploadingAvatar && !isUploadingCard &&
+            binding.scrollContent.isVisible) {
+            uploadAvatar(uri)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.Theme_Roomify_Student)
@@ -91,8 +123,17 @@ class EditStudentProfileActivity : AppCompatActivity() {
     // XỬ LÝ SỰ KIỆN
 
     private fun setupListeners() {
+        binding.btnChangeAvatar.setOnClickListener {
+            if (!isSaving && !isUploadingAvatar && !isUploadingCard) avatarPicker.launch("image/*")
+        }
+
+        binding.btnStudentCard.setOnClickListener {
+            if (!isSaving && !isUploadingAvatar && !isUploadingCard && canSubmitCard()) {
+                cardPicker.launch("image/*")
+            }
+        }
         binding.btnBack.setOnClickListener {
-            finish()
+            if (!isUploadingCard) finish()
         }
 
         binding.btnSave.setOnClickListener {
@@ -173,6 +214,8 @@ class EditStudentProfileActivity : AppCompatActivity() {
 
             setupUniversityDropdown()
 
+            avatarUrl = user.avatarUrl
+            showAvatar(avatarUrl)
             binding.edtFullName.setText(user.fullName)
 
             binding.edtPhone.setText(
@@ -180,6 +223,8 @@ class EditStudentProfileActivity : AppCompatActivity() {
             )
 
             val student = user.studentProfile
+            studentProfile = student
+            renderVerification()
 
             binding.edtStudentCode.setText(
                 student
@@ -234,7 +279,7 @@ class EditStudentProfileActivity : AppCompatActivity() {
     // LƯU HỒ SƠ
 
     private fun saveProfile() {
-        if (isSaving) {
+        if (isSaving || isUploadingAvatar || isUploadingCard) {
             return
         }
 
@@ -307,6 +352,8 @@ class EditStudentProfileActivity : AppCompatActivity() {
         studentCode: String
     ) {
         isSaving = true
+        binding.btnChangeAvatar.isEnabled = false
+        binding.btnStudentCard.isEnabled = false
 
         binding.btnSave.isEnabled = false
 
@@ -374,10 +421,180 @@ class EditStudentProfileActivity : AppCompatActivity() {
                 }
             } finally {
                 isSaving = false
+                binding.btnChangeAvatar.isEnabled = true
+                renderVerification()
 
                 binding.btnSave.isEnabled = true
 
                 binding.btnSave.text = "Lưu thay đổi"
+            }
+        }
+    }
+
+    // Ảnh đại diện được lưu riêng ngay sau khi chọn ảnh thành công.
+    private fun showAvatar(model: Any?) {
+        Glide.with(binding.ivProfileAvatar)
+            .load(model)
+            .placeholder(R.drawable.roomify_logo)
+            .error(R.drawable.roomify_logo)
+            .circleCrop()
+            .into(binding.ivProfileAvatar)
+    }
+
+    private fun uploadAvatar(uri: Uri) {
+        isUploadingAvatar = true
+        binding.btnChangeAvatar.isEnabled = false
+        binding.btnStudentCard.isEnabled = false
+        binding.btnSave.isEnabled = false
+        binding.tvAvatarStatus.text = "Đang tải ảnh lên..."
+
+        lifecycleScope.launch {
+            var saved = false
+            try {
+                val part = withContext(Dispatchers.IO) {
+                    createAvatarPart(uri)
+                }
+                showAvatar(uri)
+                when (val result = userRepository.updateAvatar(part)) {
+                    is ApiResult.Success -> {
+                        val url = result.data?.avatarUrl
+                        if (url.isNullOrBlank()) {
+                            TitaniumFeedbackHelper.error(
+                                this@EditStudentProfileActivity,
+                                "Không nhận được ảnh đại diện mới.")
+                        } else {
+                            avatarUrl = url
+                            saved = true
+                            TitaniumFeedbackHelper.success(
+                                this@EditStudentProfileActivity,
+                                "Đã cập nhật ảnh đại diện.")
+                        }
+                    }
+                    is ApiResult.Error -> TitaniumFeedbackHelper.error(
+                        this@EditStudentProfileActivity, result.exception.message)
+                    ApiResult.Loading -> Unit
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: IllegalArgumentException) {
+                TitaniumFeedbackHelper.error(this@EditStudentProfileActivity,
+                    e.message ?: "Ảnh không hợp lệ.")
+            } catch (_: Exception) {
+                TitaniumFeedbackHelper.error(this@EditStudentProfileActivity,
+                    "Không thể tải ảnh lên. Vui lòng thử lại.")
+            } finally {
+                isUploadingAvatar = false
+                if (!isDestroyed && !isFinishing) {
+                    showAvatar(avatarUrl)
+                    binding.tvAvatarStatus.text = if (saved)
+                        "Đã lưu ảnh đại diện" else "JPG, PNG · Tối đa 5 MB"
+                    binding.btnChangeAvatar.isEnabled = true
+                renderVerification()
+                    binding.btnSave.isEnabled = true
+                }
+                isUploadingAvatar = false
+            }
+        }
+    }
+
+    // Đọc tối đa 5 MB; kiểm tra chữ ký ảnh và tạo multipart đúng tên file.
+    private fun createAvatarPart(uri: Uri): MultipartBody.Part {
+        val limit = 5 * 1024 * 1024
+        val bytes = contentResolver.openInputStream(uri)?.use { input ->
+            val output = ByteArrayOutputStream()
+            val buffer = ByteArray(8192)
+            var total = 0
+            while (true) {
+                val count = input.read(buffer)
+                if (count < 0) break
+                total += count
+                require(total <= limit) { "Ảnh không được vượt quá 5 MB." }
+                output.write(buffer, 0, count)
+            }
+            output.toByteArray()
+        } ?: throw IllegalArgumentException("Không thể đọc ảnh đã chọn.")
+        val jpeg = bytes.size >= 3 && bytes[0] == 0xFF.toByte() &&
+            bytes[1] == 0xD8.toByte() && bytes[2] == 0xFF.toByte()
+        val pngHeader = byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A)
+        val png = bytes.size >= 8 && bytes.copyOfRange(0, 8).contentEquals(pngHeader)
+        require(jpeg || png) { "Chỉ hỗ trợ ảnh JPG và PNG." }
+        val mime = if (jpeg) "image/jpeg" else "image/png"
+        val name = if (jpeg) "avatar.jpg" else "avatar.png"
+        return MultipartBody.Part.createFormData("file", name,
+            bytes.toRequestBody(mime.toMediaType()))
+    }
+
+    // Minh chứng luôn gắn với thông tin sinh viên đã lưu trên máy chủ.
+    private fun canSubmitCard(): Boolean {
+        val profile = studentProfile ?: return false
+        if (profile.isVerified) return false
+        val code = binding.edtStudentCode.text?.toString()?.trim().orEmpty()
+        if (profile.universityId == null || profile.studentCode.isNullOrBlank() ||
+            selectedUniversityId != profile.universityId || code != profile.studentCode) {
+            TitaniumFeedbackHelper.error(this,
+                "Vui lòng lưu trường đại học và mã sinh viên trước, sau đó mở lại hồ sơ.")
+            return false
+        }
+        return true
+    }
+
+    private fun renderVerification() {
+        val profile = studentProfile
+        val verified = profile?.isVerified == true
+        val pending = !verified && !profile?.studentCardUrl.isNullOrBlank() &&
+            profile?.universityId != null && !profile?.studentCode.isNullOrBlank()
+        binding.tvVerificationStatus.text = when {
+            verified -> "Đã xác minh sinh viên"
+            pending -> "Chờ quản trị viên xác minh"
+            else -> "Chưa xác minh sinh viên"
+        }
+        binding.btnStudentCard.text = if (pending) "Gửi lại ảnh thẻ" else "Gửi ảnh thẻ sinh viên"
+        binding.btnStudentCard.isVisible = !verified
+        binding.btnStudentCard.isEnabled = profile != null && !verified &&
+            !isSaving && !isUploadingAvatar && !isUploadingCard
+    }
+
+    private fun uploadStudentCard(uri: Uri) {
+        isUploadingCard = true
+        binding.btnSave.isEnabled = false
+        binding.btnChangeAvatar.isEnabled = false
+        binding.btnStudentCard.isEnabled = false
+        binding.tvVerificationStatus.text = "Đang gửi minh chứng..."
+        lifecycleScope.launch {
+            try {
+                // Dùng chung kiểm tra định dạng, giới hạn và multipart của Avatar.
+                val part = withContext(Dispatchers.IO) { createAvatarPart(uri) }
+                when (val result = userRepository.uploadStudentCard(part)) {
+                    is ApiResult.Success -> {
+                        val profile = result.data
+                        if (profile == null || profile.studentCardUrl.isNullOrBlank()) {
+                            TitaniumFeedbackHelper.error(this@EditStudentProfileActivity,
+                                "Không nhận được kết quả gửi minh chứng.")
+                        } else {
+                            studentProfile = profile
+                            TitaniumFeedbackHelper.success(this@EditStudentProfileActivity,
+                                "Đã gửi minh chứng. Vui lòng chờ Admin xác minh.")
+                        }
+                    }
+                    is ApiResult.Error -> TitaniumFeedbackHelper.error(
+                        this@EditStudentProfileActivity, result.exception.message)
+                    ApiResult.Loading -> Unit
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: IllegalArgumentException) {
+                TitaniumFeedbackHelper.error(this@EditStudentProfileActivity,
+                    e.message ?: "Ảnh không hợp lệ.")
+            } catch (_: Exception) {
+                TitaniumFeedbackHelper.error(this@EditStudentProfileActivity,
+                    "Không thể gửi minh chứng. Vui lòng thử lại.")
+            } finally {
+                isUploadingCard = false
+                if (!isDestroyed && !isFinishing) {
+                    binding.btnSave.isEnabled = true
+                    binding.btnChangeAvatar.isEnabled = true
+                    renderVerification()
+                }
             }
         }
     }

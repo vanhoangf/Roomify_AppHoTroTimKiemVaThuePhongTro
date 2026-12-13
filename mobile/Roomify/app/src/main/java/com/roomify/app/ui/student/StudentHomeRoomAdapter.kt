@@ -124,13 +124,22 @@ class StudentHomeRoomAdapter(
         parent: ViewGroup,
         viewType: Int
     ): Holder {
-        return Holder(
-            ItemStudentHomeRoomBinding.inflate(
-                LayoutInflater.from(parent.context),
-                parent,
-                false
-            )
+        val binding = ItemStudentHomeRoomBinding.inflate(
+            LayoutInflater.from(parent.context), parent, false
         )
+        // Chừa một phần thẻ kế tiếp để gợi ý vuốt ngang.
+        val density = parent.resources.displayMetrics.density
+        val availableWidth = (parent.width - parent.paddingLeft - parent.paddingRight)
+            .takeIf { it > 0 }
+            ?: (parent.resources.displayMetrics.widthPixels - (32 * density).toInt())
+        binding.root.layoutParams = RecyclerView.LayoutParams(
+            (availableWidth * 0.82f).toInt().coerceAtMost((320 * density).toInt()),
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply {
+            marginEnd = (12 * density).toInt()
+            topMargin = (8 * density).toInt()
+        }
+        return Holder(binding)
     }
 
     override fun onBindViewHolder(

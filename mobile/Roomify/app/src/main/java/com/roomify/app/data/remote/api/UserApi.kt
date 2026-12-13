@@ -7,6 +7,10 @@ import com.roomify.app.data.remote.dto.users.UpdateStudentProfileRequest
 import com.roomify.app.data.remote.dto.users.UpdateUserRequest
 import com.roomify.app.data.remote.dto.users.UserMeResponse
 
+import okhttp3.MultipartBody
+import retrofit2.http.Multipart
+import retrofit2.http.POST
+import retrofit2.http.Part
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -35,4 +39,11 @@ interface UserApi {
         @Body
         request: UpdateLandlordProfileRequest
     ): Response<LandlordProfileResponse>
+    @Multipart
+    @POST("api/users/me/avatar")
+    suspend fun updateAvatar(@Part file: MultipartBody.Part): Response<UserMeResponse>
+
+    @Multipart
+    @POST("api/users/me/student-card")
+    suspend fun uploadStudentCard(@Part file: MultipartBody.Part): Response<StudentProfileResponse>
 }

@@ -13,52 +13,50 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
+        android:orientation="vertical"
         android:padding="10dp">
-        <!-- Ảnh phòng -->
-        <ImageView
-            android:id="@+id/ivRoom"
-            android:layout_width="92dp"
-            android:layout_height="100dp"
-            android:background="@drawable/student_room_placeholder"
-            android:scaleType="centerCrop"
-            android:src="@drawable/student_room_placeholder"
-            android:contentDescription="Ảnh phòng" />
-        <!-- Nội dung -->
+        <!-- Ảnh và nút yêu thích trên cùng. -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="144dp">
+            <ImageView
+                android:id="@+id/ivRoom"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/student_room_placeholder"
+                android:src="@drawable/student_room_placeholder"
+                android:scaleType="centerCrop"
+                android:contentDescription="Ảnh phòng" />
+            <ImageButton
+                android:id="@+id/btnFavorite"
+                style="@style/Widget.Roomify.Student.Header.Action"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="top|end"
+                android:layout_margin="6dp"
+                android:src="@drawable/student_ic_heart_outline"
+                android:contentDescription="Lưu phòng" />
+        </FrameLayout>
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="10dp"
+            android:layout_marginTop="8dp"
             android:orientation="vertical">
-            <!-- Dòng trạng thái + yêu thích -->
-            <LinearLayout
+            <TextView
+                android:id="@+id/tvRoomStatus"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-                <TextView
-                    android:id="@+id/tvRoomStatus"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:textAppearance="@style/TextAppearance.Student.HomeRoomStatus"
-                    tools:text="● CÒN TRỐNG" />
-                <ImageButton
-                    android:id="@+id/btnFavorite"
-                    style="@style/Widget.Roomify.Student.Header.Action"
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
-                    android:src="@drawable/student_ic_heart_outline"
-                    android:contentDescription="Lưu phòng" />
-            </LinearLayout>
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textAppearance="@style/TextAppearance.Student.HomeRoomStatus"
+                tools:text="● CÒN TRỐNG" />
             <!-- Tên phòng -->
             <TextView
                 android:id="@+id/tvRoomTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
+                android:minLines="2"
                 android:maxLines="2"
                 android:ellipsize="end"
                 android:textAppearance="@style/TextAppearance.Student.HomeRoomTitle"
@@ -69,20 +67,22 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
+                android:minLines="2"
                 android:maxLines="2"
                 android:ellipsize="end"
                 android:textAppearance="@style/TextAppearance.Student.HomeRoomAddress"
                 tools:text="Đường Roomify Demo, Hòa Khánh, TP. Đà Nẵng" />
             <!-- Giá -->
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:gravity="bottom"
                 android:orientation="horizontal">
                 <TextView
                     android:id="@+id/tvRoomPrice"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
                     android:layout_height="wrap_content"
                     android:textAppearance="@style/TextAppearance.Student.HomeRoomPrice"
                     tools:text="1.700.000 ₫" />
