@@ -1,4 +1,4 @@
-﻿using Roomify.API.DTOs.Admin.Users;
+using Roomify.API.DTOs.Admin.Users;
 
 namespace Roomify.API.Services.Interfaces;
 
@@ -31,10 +31,14 @@ public interface IAdminUserService
     Task<AdminUserResponse> VerifyLandlordAsync(
         long adminUserId,
         long landlordId);
-    // Cấp lại mật khẩu tạm thời cho người dùng.
+    // Phát hành liên kết khôi phục một lần cho Student/Landlord.
     Task<AdminResetPasswordResponse> ResetPasswordAsync(
         long adminUserId,
         long userId,
         AdminResetPasswordRequest request,
+        CancellationToken cancellationToken = default);
+
+    Task CompleteResetAsync(
+        Roomify.API.DTOs.Auth.CompletePasswordResetRequest request,
         CancellationToken cancellationToken = default);
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using Roomify.API.Entities;
@@ -206,6 +206,8 @@ public partial class RoomifyDbContext : DbContext
 
             entity.Property(e => e.PasswordResetTokenId).HasColumnName("PasswordResetTokenID");
             entity.Property(e => e.CreatedAt).HasDefaultValueSql("(sysutcdatetime())", "DF_PasswordResetTokens_CreatedAt");
+            entity.Property(e => e.Reason).HasMaxLength(500);
+            entity.Property(e => e.RequestedByUserId).HasColumnName("RequestedByUserID");
             entity.Property(e => e.TokenHash)
                 .HasMaxLength(500)
                 .IsUnicode(false);

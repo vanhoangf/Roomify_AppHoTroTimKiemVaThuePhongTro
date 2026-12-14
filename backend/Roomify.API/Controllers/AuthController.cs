@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Roomify.API.DTOs.Auth;
 using Roomify.API.Services.Interfaces;
 using System.IdentityModel.Tokens.Jwt;
@@ -11,11 +11,13 @@ namespace Roomify.API.Controllers;
 public class AuthController : ControllerBase
 {
     private readonly IAuthService _authService;
+    private readonly IAdminUserService _adminResetService;
 
     public AuthController(
-        IAuthService authService)
+        IAuthService authService, IAdminUserService adminResetService)
     {
         _authService = authService;
+        _adminResetService = adminResetService;
     }
 
     [HttpPost("register/student")]
@@ -95,6 +97,17 @@ public class AuthController : ControllerBase
         {
             message = "Đổi mật khẩu thành công."
         });
+    }
+
+    // Công khai vì chủ tài khoản chưa đăng nhập; token được xác minh và tiêu thụ tại service.
+    [AllowAnonymous]
+    [HttpPost("complete-password-reset")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> CompletePasswordReset(
+        [FromBody] CompletePasswordResetRequest request, CancellationToken cancellationToken)
+    {
+        await _adminResetService.CompleteResetAsync(request, cancellationToken);
+        return Ok(new { message = "Đã đặt lại mật khẩu. Vui lòng đăng nhập lại." });
     }
 
     [HttpPost("logout")]
