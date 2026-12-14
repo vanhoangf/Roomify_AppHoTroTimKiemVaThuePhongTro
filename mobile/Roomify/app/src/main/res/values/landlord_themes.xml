@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style
+        name="Theme.Roomify.Landlord"
+        parent="Theme.Roomify.Student">
+
+        <!-- Màu nhận diện -->
+        <item name="colorPrimary">@color/student_primary</item>
+        <item name="colorSecondary">@color/student_secondary</item>
+
+        <!-- Màu nền -->
+        <item name="android:windowBackground">
+            @color/student_background
+        </item>
+
+        <!-- Bề mặt -->
+        <item name="colorSurface">@color/student_surface</item>
+        <item name="colorOnSurface">@color/student_text_primary</item>
+
+        <!-- Đường viền -->
+        <item name="colorOutline">@color/student_border</item>
+
+        <!-- Trạng thái hệ thống -->
+        <item name="android:statusBarColor">
+            @color/student_background_deep
+        </item>
+
+        <item name="android:windowLightStatusBar">false</item>
+
+        <item name="android:navigationBarColor">
+            @color/student_background_deep
+        </item>
+
+    </style>
+
+</resources>

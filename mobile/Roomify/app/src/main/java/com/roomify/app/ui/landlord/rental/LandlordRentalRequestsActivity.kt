@@ -12,6 +12,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 
 import com.roomify.app.R
+import com.roomify.app.ui.landlord.LandlordBottomNavHelper
 import com.roomify.app.data.remote.api.LandlordRentalRequestApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.dto.rentals.RentalRequestResponse
@@ -81,6 +82,15 @@ class LandlordRentalRequestsActivity :
         setupRecyclerView()
         setupActions()
         setupFilters()
+        setupBottomNavigation()
+    }
+
+    private fun setupBottomNavigation() {
+        LandlordBottomNavHelper.setup(
+            activity = this,
+            nav = binding.landlordNavigation,
+            selectedItemId = R.id.navLandlordRequests
+        )
     }
 
     // ============================================================

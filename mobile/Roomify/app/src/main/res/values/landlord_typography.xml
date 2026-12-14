@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tiêu đề chính: Mechanical -->
+    <style name="TextAppearance.Landlord.Title"
+        parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/student_chakra_bold</item>
+        <item name="android:textColor">@color/student_text_primary</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+
+    <!-- Tiêu đề nhóm chức năng -->
+    <style name="TextAppearance.Landlord.Section"
+        parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/student_chakra_semibold</item>
+        <item name="android:textColor">@color/student_text_primary</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <!-- Tiêu đề Card -->
+    <style name="TextAppearance.Landlord.CardTitle"
+        parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:fontFamily">@font/student_chakra_semibold</item>
+        <item name="android:textColor">@color/student_text_primary</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- Nội dung thông thường -->
+    <style name="TextAppearance.Landlord.Body"
+        parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/student_be_vietnam_regular</item>
+        <item name="android:textColor">@color/student_text_secondary</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Nhãn kỹ thuật HUD -->
+    <style name="TextAppearance.Landlord.HudLabel"
+        parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">@font/student_chakra_semibold</item>
+        <item name="android:textColor">@color/student_primary</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+</resources>

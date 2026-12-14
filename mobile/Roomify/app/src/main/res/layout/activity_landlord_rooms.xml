@@ -5,7 +5,7 @@
     android:id="@+id/roomsRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_bg">
+    android:background="@color/student_background">
 
     <LinearLayout
         android:id="@+id/headerContainer"
@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingStart="12dp"
-        android:paddingTop="8dp"
+        android:paddingTop="16dp"
         android:paddingEnd="20dp"
         android:paddingBottom="12dp"
         app:layout_constraintStart_toStartOf="parent"
@@ -34,25 +34,26 @@
                 android:contentDescription="Quay lại"
                 android:padding="12dp"
                 android:src="@drawable/ic_arrow_back"
-                app:tint="@color/text_primary" />
+                app:tint="@color/student_text_primary" />
 
             <TextView
-                style="@style/TextAppearance.Roomify.Large"
+                style="@style/TextAppearance.Landlord.Title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:layout_weight="1"
-                android:text="Phòng trọ" />
+                android:text="QUẢN LÝ PHÒNG" />
 
         </LinearLayout>
 
         <TextView
             android:id="@+id/tvPropertyName"
-            style="@style/TextAppearance.Roomify.Secondary"
+            style="@style/TextAppearance.Landlord.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="52dp"
-            android:text="Khu trọ" />
+            android:text="Khu trọ"
+            android:textColor="@color/student_primary" />
 
     </LinearLayout>
 
@@ -74,7 +75,7 @@
         android:paddingStart="20dp"
         android:paddingTop="8dp"
         android:paddingEnd="20dp"
-        android:paddingBottom="100dp"
+        android:paddingBottom="108dp"
         android:visibility="gone"
         app:layout_constraintTop_toBottomOf="@id/headerContainer"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -99,17 +100,17 @@
             android:layout_height="56dp"
             android:contentDescription="Chưa có phòng"
             android:src="@drawable/ic_nav_home"
-            app:tint="@color/text_muted" />
+            app:tint="@color/student_text_muted" />
 
         <TextView
-            style="@style/TextAppearance.Roomify.CardTitle"
+            style="@style/TextAppearance.Landlord.CardTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="Chưa có phòng trọ" />
 
         <TextView
-            style="@style/TextAppearance.Roomify.Body"
+            style="@style/TextAppearance.Landlord.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
@@ -132,14 +133,14 @@
         app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
-            style="@style/TextAppearance.Roomify.CardTitle"
+            style="@style/TextAppearance.Landlord.CardTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Không thể tải phòng trọ" />
 
         <TextView
             android:id="@+id/tvErrorMessage"
-            style="@style/TextAppearance.Roomify.Body"
+            style="@style/TextAppearance.Landlord.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -148,7 +149,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRetryRooms"
-            style="@style/Widget.Roomify.Button.Primary"
+            style="@style/Widget.Roomify.Student.Button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
@@ -162,7 +163,11 @@
         android:layout_height="wrap_content"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
-        android:text="Thêm phòng"
+        android:text="THÊM PHÒNG"
+        android:fontFamily="@font/student_chakra_semibold"
+        android:textColor="@color/student_text_on_primary"
+        app:backgroundTint="@color/student_primary"
+        app:iconTint="@color/student_text_on_primary"
         android:visibility="visible"
         app:icon="@drawable/ic_nav_home"
         app:layout_constraintEnd_toEndOf="parent"

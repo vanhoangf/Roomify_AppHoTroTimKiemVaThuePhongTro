@@ -3,7 +3,6 @@ package com.roomify.app.ui.landlord.account
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.widget.Toast
 
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -14,17 +13,22 @@ import androidx.lifecycle.lifecycleScope
 
 import com.bumptech.glide.Glide
 import com.roomify.app.R
+import com.roomify.app.data.remote.api.LandlordContactSettingsApi
 import com.roomify.app.data.remote.api.UserApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.dto.users.UserMeResponse
 import com.roomify.app.data.remote.network.RetrofitClient
+import com.roomify.app.data.repository.LandlordContactSettingsRepository
 import com.roomify.app.data.repository.UserRepository
 import com.roomify.app.databinding.ActivityLandlordAccountBinding
 import com.roomify.app.ui.common.LogoutHandler
 import com.roomify.app.ui.common.RoleSessionGuard
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
+import com.roomify.app.ui.landlord.LandlordBottomNavHelper
 import com.roomify.app.ui.landlord.LandlordHomeActivity
 import com.roomify.app.ui.landlord.contract.LandlordContractsActivity
 import com.roomify.app.ui.landlord.message.LandlordConversationsActivity
+import com.roomify.app.ui.landlord.notification.LandlordNotificationsActivity
 import com.roomify.app.ui.landlord.payment.LandlordPaymentsActivity
 import com.roomify.app.ui.landlord.property.LandlordPropertiesActivity
 import com.roomify.app.ui.landlord.rental.LandlordRentalRequestsActivity
@@ -40,6 +44,11 @@ class LandlordAccountActivity :
 
     private lateinit var repository:
             UserRepository
+
+    private lateinit var contactSettingsRepository: LandlordContactSettingsRepository
+    private var isContactSettingsBusy = false
+    private var contactSettingsLoaded = false
+    private var confirmedPhoneContact = false
 
     private var isLoading =
         false
@@ -66,6 +75,7 @@ class LandlordAccountActivity :
 
         setupInsets()
         setupRepository()
+        setupContactSettings()
         setupActions()
         setupBottomNavigation()
     }
@@ -104,9 +114,108 @@ class LandlordAccountActivity :
                     UserApi::class.java
                 )
             )
+        contactSettingsRepository = LandlordContactSettingsRepository(
+            RetrofitClient.createService(LandlordContactSettingsApi::class.java)
+        )
+    }
+
+    private fun setupContactSettings() {
+        binding.switchAllowPhoneContact.isEnabled = false
+        binding.switchAllowPhoneContact.setOnCheckedChangeListener { _, checked ->
+            // Tránh gửi PUT trong lúc hiển thị trạng thái nhận từ backend.
+            if (!contactSettingsLoaded || isContactSettingsBusy ||
+                checked == confirmedPhoneContact) return@setOnCheckedChangeListener
+            saveContactSettings(checked)
+        }
+        loadContactSettings()
+    }
+
+    private fun loadContactSettings() {
+        if (isContactSettingsBusy) return
+        isContactSettingsBusy = true
+        contactSettingsLoaded = false
+        binding.switchAllowPhoneContact.isEnabled = false
+        binding.tvPhoneContactStatus.text = "Đang tải quyền chia sẻ..."
+        lifecycleScope.launch {
+            try {
+                when (val result = contactSettingsRepository.get()) {
+                    is ApiResult.Success -> {
+                        val response = result.data
+                        if (response != null) {
+                            confirmedPhoneContact = response.allowPhoneContact
+                            binding.switchAllowPhoneContact.isChecked = confirmedPhoneContact
+                            contactSettingsLoaded = true
+                            binding.tvPhoneContactStatus.text = "Sinh viên chỉ thấy số điện thoại khi bạn bật quyền này."
+                        } else {
+                            binding.tvPhoneContactStatus.text = "Không tải được cài đặt. Chạm để thử lại."
+                        }
+                    }
+                    is ApiResult.Error -> {
+                        binding.tvPhoneContactStatus.text = "Không tải được cài đặt. Chạm để thử lại."
+                    }
+                    ApiResult.Loading -> Unit
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                binding.tvPhoneContactStatus.text = "Không tải được cài đặt. Chạm để thử lại."
+            } finally {
+                isContactSettingsBusy = false
+                binding.switchAllowPhoneContact.isEnabled = contactSettingsLoaded
+            }
+        }
+    }
+
+    private fun saveContactSettings(allow: Boolean) {
+        if (isContactSettingsBusy || !contactSettingsLoaded) return
+        isContactSettingsBusy = true
+        binding.switchAllowPhoneContact.isEnabled = false
+        binding.tvPhoneContactStatus.text = "Đang lưu cài đặt..."
+        lifecycleScope.launch {
+            var saved = false
+            try {
+                when (val result = contactSettingsRepository.update(allow)) {
+                    is ApiResult.Success -> {
+                        val response = result.data
+                        if (response != null) {
+                            confirmedPhoneContact = response.allowPhoneContact
+                            saved = true
+                            TitaniumFeedbackHelper.success(
+                                this@LandlordAccountActivity,
+                                "Đã cập nhật quyền chia sẻ số điện thoại."
+                            )
+                        }
+                    }
+                    is ApiResult.Error -> TitaniumFeedbackHelper.error(
+                        this@LandlordAccountActivity,
+                        result.exception.message ?: "Không thể cập nhật quyền chia sẻ."
+                    )
+                    ApiResult.Loading -> Unit
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                TitaniumFeedbackHelper.error(
+                    this@LandlordAccountActivity,
+                    e.message ?: "Không thể cập nhật quyền chia sẻ."
+                )
+            } finally {
+                // Nếu API lỗi, khôi phục đúng giá trị đã xác nhận từ server.
+                binding.switchAllowPhoneContact.isChecked = confirmedPhoneContact
+                binding.tvPhoneContactStatus.text = if (saved)
+                    "Sinh viên chỉ thấy số điện thoại khi bạn bật quyền này."
+                else "Không lưu được. Kiểm tra kết nối rồi thử lại."
+                isContactSettingsBusy = false
+                binding.switchAllowPhoneContact.isEnabled = true
+            }
+        }
     }
 
     private fun setupActions() {
+
+        binding.tvPhoneContactStatus.setOnClickListener {
+            if (!contactSettingsLoaded) loadContactSettings()
+        }
 
         binding.btnRetry
             .setOnClickListener {
@@ -147,6 +256,10 @@ class LandlordAccountActivity :
                 )
             }
 
+        binding.btnNotifications.setOnClickListener {
+            startActivity(Intent(this, LandlordNotificationsActivity::class.java))
+        }
+
         binding.btnMessages
             .setOnClickListener {
 
@@ -177,77 +290,12 @@ class LandlordAccountActivity :
     }
 
     private fun setupBottomNavigation() {
-
-        binding.bottomNavigationLandlord
-            .selectedItemId =
-            R.id.navLandlordAccount
-
-        binding.bottomNavigationLandlord
-            .setOnItemSelectedListener {
-                    item ->
-
-                when (
-                    item.itemId
-                ) {
-
-                    R.id.navLandlordAccount -> {
-                        true
-                    }
-
-                    R.id.navLandlordHome -> {
-
-                        startActivity(
-                            Intent(
-                                this,
-                                LandlordHomeActivity::class.java
-                            )
-                        )
-
-                        finish()
-                        true
-                    }
-
-                    R.id.navLandlordProperties -> {
-
-                        startActivity(
-                            Intent(
-                                this,
-                                LandlordPropertiesActivity::class.java
-                            )
-                        )
-
-                        true
-                    }
-
-                    R.id.navLandlordRequests -> {
-
-                        startActivity(
-                            Intent(
-                                this,
-                                LandlordRentalRequestsActivity::class.java
-                            )
-                        )
-
-                        true
-                    }
-
-                    R.id.navLandlordMessages -> {
-
-                        startActivity(
-                            Intent(
-                                this,
-                                LandlordConversationsActivity::class.java
-                            )
-                        )
-
-                        true
-                    }
-
-                    else -> {
-                        false
-                    }
-                }
-            }
+        // Sử dụng đúng Central Reactor đã triển khai ở Dashboard.
+        LandlordBottomNavHelper.setup(
+            activity = this,
+            nav = binding.landlordNavigation,
+            selectedItemId = R.id.navLandlordAccount
+        )
     }
 
     private fun loadProfile() {
@@ -463,9 +511,9 @@ class LandlordAccountActivity :
             ContextCompat.getColor(
                 this,
                 if (verified) {
-                    R.color.status_success
+                    R.color.student_success
                 } else {
-                    R.color.text_muted
+                    R.color.student_text_secondary
                 }
             )
         )
@@ -492,11 +540,10 @@ class LandlordAccountActivity :
             _: Exception
         ) {
 
-            Toast.makeText(
-                this,
-                "Không thể mở giấy tờ xác minh.",
-                Toast.LENGTH_LONG
-            ).show()
+            TitaniumFeedbackHelper.error(
+                activity = this,
+                message = "Không thể mở giấy tờ xác minh."
+            )
         }
     }
 
@@ -559,11 +606,10 @@ class LandlordAccountActivity :
                 "LANDLORD",
             onNetworkError = { message ->
 
-                Toast.makeText(
-                    this,
-                    message,
-                    Toast.LENGTH_LONG
-                ).show()
+                TitaniumFeedbackHelper.error(
+                    activity = this,
+                    message = message
+                )
             }
         )
     }

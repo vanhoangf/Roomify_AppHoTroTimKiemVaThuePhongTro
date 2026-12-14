@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nhãn điều hướng riêng theo nghiệp vụ Landlord -->
+    <string name="landlord_nav_home">Tổng quan</string>
+    <string name="landlord_nav_properties">Khu trọ</string>
+    <string name="landlord_nav_requests">Yêu cầu</string>
+    <string name="landlord_nav_messages">Tin nhắn</string>
+    <string name="landlord_nav_account">Tài khoản</string>
+</resources>

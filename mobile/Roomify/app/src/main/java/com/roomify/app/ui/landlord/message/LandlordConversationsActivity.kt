@@ -1,6 +1,7 @@
 package com.roomify.app.ui.landlord.message
 
 import android.content.Intent
+
 import android.os.Bundle
 import android.widget.Toast
 
@@ -18,11 +19,8 @@ import com.roomify.app.data.remote.dto.messaging.ConversationResponse
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.LandlordMessagingRepository
 import com.roomify.app.databinding.ActivityLandlordConversationsBinding
+import com.roomify.app.ui.landlord.LandlordBottomNavHelper
 import com.roomify.app.ui.common.RoleSessionGuard
-import com.roomify.app.ui.landlord.LandlordHomeActivity
-import com.roomify.app.ui.landlord.property.LandlordPropertiesActivity
-import com.roomify.app.ui.landlord.rental.LandlordRentalRequestsActivity
-import com.roomify.app.ui.landlord.account.LandlordAccountActivity
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -159,78 +157,12 @@ class LandlordConversationsActivity :
     }
 
     private fun setupBottomNavigation() {
-
-        binding.bottomNavigationLandlord
-            .selectedItemId =
-            R.id.navLandlordMessages
-
-        binding.bottomNavigationLandlord
-            .setOnItemSelectedListener {
-                    item ->
-
-                when (
-                    item.itemId
-                ) {
-
-                    R.id.navLandlordMessages -> {
-                        true
-                    }
-
-                    R.id.navLandlordAccount -> {
-
-                        startActivity(
-                            Intent(
-                                this,
-                                LandlordAccountActivity::class.java
-                            )
-                        )
-
-                        true
-                    }
-
-                    R.id.navLandlordHome -> {
-
-                        startActivity(
-                            Intent(
-                                this,
-                                LandlordHomeActivity::class.java
-                            )
-                        )
-
-                        finish()
-
-                        true
-                    }
-
-                    R.id.navLandlordProperties -> {
-
-                        startActivity(
-                            Intent(
-                                this,
-                                LandlordPropertiesActivity::class.java
-                            )
-                        )
-
-                        true
-                    }
-
-                    R.id.navLandlordRequests -> {
-
-                        startActivity(
-                            Intent(
-                                this,
-                                LandlordRentalRequestsActivity::class.java
-                            )
-                        )
-
-                        true
-                    }
-
-                    else -> {
-                        false
-                    }
-                }
-            }
+        // Giữ nguyên 5 đích điều hướng, dùng chung Reactor của Dashboard.
+        LandlordBottomNavHelper.setup(
+            activity = this,
+            nav = binding.landlordNavigation,
+            selectedItemId = R.id.navLandlordMessages
+        )
     }
 
     private fun loadConversations(

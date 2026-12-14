@@ -1,7 +1,6 @@
 package com.roomify.app.ui.landlord.account
 
 import android.os.Bundle
-import android.widget.Toast
 
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -18,6 +17,8 @@ import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.UserRepository
 import com.roomify.app.databinding.ActivityLandlordEditProfileBinding
 import com.roomify.app.ui.common.RoleSessionGuard
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
+import com.roomify.app.ui.common.feedback.TitaniumDialogHelper
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -326,11 +327,10 @@ class LandlordEditProfileActivity :
             !landlordChanged
         ) {
 
-            Toast.makeText(
-                this,
-                "Không có thay đổi để lưu.",
-                Toast.LENGTH_SHORT
-            ).show()
+            TitaniumFeedbackHelper.info(
+                activity = this,
+                message = "Không có thay đổi để lưu."
+            )
 
             return
         }
@@ -364,12 +364,11 @@ class LandlordEditProfileActivity :
 
                         is ApiResult.Error -> {
 
-                            Toast.makeText(
-                                this@LandlordEditProfileActivity,
-                                result.exception.message
-                                    ?: "Không thể cập nhật thông tin cá nhân.",
-                                Toast.LENGTH_LONG
-                            ).show()
+                            TitaniumFeedbackHelper.error(
+                                activity = this@LandlordEditProfileActivity,
+                                message = result.exception.message
+                                    ?: "Không thể cập nhật thông tin cá nhân."
+                            )
 
                             return@launch
                         }
@@ -398,12 +397,11 @@ class LandlordEditProfileActivity :
 
                         is ApiResult.Error -> {
 
-                            Toast.makeText(
-                                this@LandlordEditProfileActivity,
-                                result.exception.message
-                                    ?: "Không thể cập nhật hồ sơ chủ trọ.",
-                                Toast.LENGTH_LONG
-                            ).show()
+                            TitaniumFeedbackHelper.error(
+                                activity = this@LandlordEditProfileActivity,
+                                message = result.exception.message
+                                    ?: "Không thể cập nhật hồ sơ chủ trọ."
+                            )
 
                             return@launch
                         }
@@ -413,17 +411,19 @@ class LandlordEditProfileActivity :
                     }
                 }
 
-                Toast.makeText(
-                    this@LandlordEditProfileActivity,
-                    if (landlordChanged) {
+                // Chỉ thông báo thành công sau khi mọi API cập nhật cần thiết đã PASS.
+                // Đợi người dùng xác nhận để thông báo không bị mất khi đóng Activity.
+                TitaniumDialogHelper.notify(
+                    activity = this@LandlordEditProfileActivity,
+                    title = "Cập nhật thành công",
+                    message = if (landlordChanged) {
                         "Đã cập nhật hồ sơ. Nếu CCCD thay đổi, trạng thái xác minh sẽ được đặt lại."
                     } else {
                         "Đã cập nhật thông tin."
                     },
-                    Toast.LENGTH_LONG
-                ).show()
-
-                finish()
+                    type = TitaniumFeedbackHelper.Type.SUCCESS,
+                    onConfirm = { finish() }
+                )
 
             } catch (
                 e: CancellationException
@@ -435,12 +435,11 @@ class LandlordEditProfileActivity :
                 e: Exception
             ) {
 
-                Toast.makeText(
-                    this@LandlordEditProfileActivity,
-                    e.message
-                        ?: "Không thể cập nhật hồ sơ.",
-                    Toast.LENGTH_LONG
-                ).show()
+                TitaniumFeedbackHelper.error(
+                    activity = this@LandlordEditProfileActivity,
+                    message = e.message
+                        ?: "Không thể cập nhật hồ sơ."
+                )
 
             } finally {
 
@@ -526,11 +525,10 @@ class LandlordEditProfileActivity :
                 "LANDLORD",
             onNetworkError = { message ->
 
-                Toast.makeText(
-                    this,
-                    message,
-                    Toast.LENGTH_LONG
-                ).show()
+                TitaniumFeedbackHelper.error(
+                    activity = this,
+                    message = message
+                )
             }
         )
     }

@@ -5,10 +5,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="6dp"
-    app:cardBackgroundColor="@color/surface_white"
-    app:cardCornerRadius="16dp"
+    app:cardBackgroundColor="@color/student_surface"
+    app:cardCornerRadius="8dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/stroke_border"
+    app:strokeColor="@color/student_border"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -34,12 +34,13 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="top|start"
                 android:layout_margin="10dp"
-                android:background="@color/primary_blue"
+                android:background="@color/student_primary"
                 android:paddingStart="10dp"
                 android:paddingTop="5dp"
                 android:paddingEnd="10dp"
                 android:paddingBottom="5dp"
-                android:text="Ảnh đại diện"
+                android:text="ẢNH ĐẠI DIỆN"
+                android:fontFamily="@font/student_chakra_semibold"
                 android:textColor="@android:color/white"
                 android:textSize="11sp"
                 android:textStyle="bold"
@@ -51,7 +52,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom|end"
                 android:layout_margin="10dp"
-                android:background="#99000000"
+                android:background="@color/student_background_deep"
                 android:paddingStart="8dp"
                 android:paddingTop="4dp"
                 android:paddingEnd="8dp"
@@ -75,6 +76,8 @@
                 android:layout_height="48dp"
                 android:layout_weight="1"
                 android:text="Đặt đại diện"
+                android:fontFamily="@font/student_be_vietnam_regular"
+                android:textColor="@color/student_primary"
                 android:textAllCaps="false" />
 
             <com.google.android.material.button.MaterialButton
@@ -84,6 +87,8 @@
                 android:layout_height="48dp"
                 android:layout_weight="1"
                 android:text="Xóa"
+                android:fontFamily="@font/student_be_vietnam_regular"
+                android:textColor="@color/student_primary"
                 android:textAllCaps="false" />
 
         </LinearLayout>

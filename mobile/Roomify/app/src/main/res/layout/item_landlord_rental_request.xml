@@ -12,10 +12,10 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    app:cardBackgroundColor="@color/surface_white"
-    app:cardCornerRadius="18dp"
+    app:cardBackgroundColor="@color/student_surface"
+    app:cardCornerRadius="8dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/stroke_border"
+    app:strokeColor="@color/student_border_highlight"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -32,7 +32,7 @@
 
             <TextView
                 android:id="@+id/tvStudentName"
-                style="@style/TextAppearance.Roomify.CardTitle"
+                style="@style/TextAppearance.Landlord.CardTitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -44,14 +44,16 @@
                 android:layout_height="wrap_content"
                 android:text="Chờ xử lý"
                 android:textSize="11sp"
-                app:chipBackgroundColor="@color/chip_bg"
+                app:chipBackgroundColor="@color/student_background_secondary"
+                app:chipStrokeColor="@color/student_border_highlight"
+                app:chipStrokeWidth="1dp"
                 app:ensureMinTouchTargetSize="false" />
 
         </LinearLayout>
 
         <TextView
             android:id="@+id/tvRoomTitle"
-            style="@style/TextAppearance.Roomify.Body"
+            style="@style/TextAppearance.Landlord.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
@@ -59,14 +61,14 @@
 
         <TextView
             android:id="@+id/tvPropertyName"
-            style="@style/TextAppearance.Roomify.Secondary"
+            style="@style/TextAppearance.Landlord.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp"
             android:text="Khu trọ" />
 
         <TextView
-            style="@style/TextAppearance.Roomify.Caption"
+            style="@style/TextAppearance.Landlord.HudLabel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
@@ -74,7 +76,7 @@
 
         <TextView
             android:id="@+id/tvMoveInDate"
-            style="@style/TextAppearance.Roomify.CardTitle"
+            style="@style/TextAppearance.Landlord.CardTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
@@ -82,7 +84,7 @@
 
         <TextView
             android:id="@+id/tvDuration"
-            style="@style/TextAppearance.Roomify.Secondary"
+            style="@style/TextAppearance.Landlord.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
@@ -90,7 +92,7 @@
 
         <TextView
             android:id="@+id/tvStudentPhone"
-            style="@style/TextAppearance.Roomify.Secondary"
+            style="@style/TextAppearance.Landlord.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
@@ -98,7 +100,7 @@
 
         <TextView
             android:id="@+id/tvNote"
-            style="@style/TextAppearance.Roomify.Body"
+            style="@style/TextAppearance.Landlord.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -107,11 +109,11 @@
 
         <TextView
             android:id="@+id/tvLandlordNote"
-            style="@style/TextAppearance.Roomify.Secondary"
+            style="@style/TextAppearance.Landlord.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:background="@color/surface_light"
+            android:background="@color/student_background_secondary"
             android:padding="12dp"
             android:text="Phản hồi của bạn: ..."
             android:visibility="gone" />

@@ -5,10 +5,11 @@
     android:id="@+id/landlordAppointmentsRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_bg">
+    android:background="@color/student_background">
 
     <LinearLayout
         android:id="@+id/headerContainer"
+        android:background="@color/student_background_secondary"
         android:layout_width="0dp"
         android:layout_height="72dp"
         android:gravity="center_vertical"
@@ -27,7 +28,7 @@
             android:contentDescription="Quay lại"
             android:padding="12dp"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/text_primary" />
+            app:tint="@color/student_text_primary" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -37,13 +38,13 @@
             android:orientation="vertical">
 
             <TextView
-                style="@style/TextAppearance.Roomify.Large"
+                style="@style/TextAppearance.Landlord.Title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Lịch xem phòng" />
 
             <TextView
-                style="@style/TextAppearance.Roomify.Secondary"
+                style="@style/TextAppearance.Student.Secondary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
@@ -54,6 +55,7 @@
     </LinearLayout>
 
     <com.google.android.material.progressindicator.CircularProgressIndicator
+        app:indicatorColor="@color/student_primary"
         android:id="@+id/progressAppointments"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -83,14 +85,14 @@
             android:textSize="48sp" />
 
         <TextView
-            style="@style/TextAppearance.Roomify.CardTitle"
+            style="@style/TextAppearance.Landlord.CardTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="Chưa có lịch xem phòng" />
 
         <TextView
-            style="@style/TextAppearance.Roomify.Body"
+            style="@style/TextAppearance.Landlord.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -113,14 +115,14 @@
         app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
-            style="@style/TextAppearance.Roomify.CardTitle"
+            style="@style/TextAppearance.Landlord.CardTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Không thể tải lịch hẹn" />
 
         <TextView
             android:id="@+id/tvErrorMessage"
-            style="@style/TextAppearance.Roomify.Body"
+            style="@style/TextAppearance.Landlord.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -130,6 +132,8 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRetry"
             style="@style/Widget.Roomify.Button.Primary"
+                    app:backgroundTint="@color/student_primary"
+                    android:textColor="@color/student_text_on_primary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
@@ -146,7 +150,7 @@
         android:paddingStart="14dp"
         android:paddingTop="8dp"
         android:paddingEnd="14dp"
-        android:paddingBottom="90dp"
+        android:paddingBottom="24dp"
         android:visibility="gone"
         app:layout_constraintTop_toBottomOf="@id/headerContainer"
         app:layout_constraintBottom_toTopOf="@id/btnLoadMore"
@@ -156,11 +160,14 @@
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnLoadMore"
         style="@style/Widget.Material3.Button.OutlinedButton"
+                    app:strokeColor="@color/student_border_highlight"
+                    app:backgroundTint="@color/student_surface"
         android:layout_width="wrap_content"
         android:layout_height="48dp"
         android:layout_marginBottom="16dp"
         android:text="Xem thêm"
         android:textAllCaps="false"
+                    android:textColor="@color/student_primary"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"

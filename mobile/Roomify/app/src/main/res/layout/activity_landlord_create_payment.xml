@@ -5,10 +5,11 @@
     android:id="@+id/createPaymentRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_bg">
+    android:background="@color/student_background">
 
     <LinearLayout
         android:id="@+id/headerContainer"
+        android:background="@color/student_background_secondary"
         android:layout_width="0dp"
         android:layout_height="72dp"
         android:gravity="center_vertical"
@@ -27,10 +28,10 @@
             android:contentDescription="Quay lại"
             android:padding="12dp"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/text_primary" />
+            app:tint="@color/student_text_primary" />
 
         <TextView
-            style="@style/TextAppearance.Roomify.Large"
+            style="@style/TextAppearance.Landlord.Title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -56,22 +57,44 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilPaymentType"
                 style="@style/Widget.Roomify.TextInput"
+                app:boxBackgroundMode="outline"
+                app:boxBackgroundColor="@color/student_surface"
+                app:boxStrokeColor="@color/student_primary"
+                app:hintTextColor="@color/student_text_secondary"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="2dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Loại khoản thanh toán"
-                app:endIconMode="dropdown_menu">
+                app:endIconMode="dropdown_menu"
+                app:endIconTint="@color/student_text_primary">
 
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/actPaymentType"
+                    android:popupBackground="@color/student_surface"
+                    android:dropDownVerticalOffset="4dp"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_secondary"
+                    android:fontFamily="@font/student_be_vietnam_regular"
+                    android:textSize="15sp"
+                    android:minHeight="56dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="none" />
+                    android:inputType="none"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilAmount"
                 style="@style/Widget.Roomify.TextInput"
+                app:boxBackgroundMode="outline"
+                app:boxBackgroundColor="@color/student_surface"
+                app:boxStrokeColor="@color/student_primary"
+                app:hintTextColor="@color/student_text_secondary"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="2dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
@@ -79,6 +102,11 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtAmount"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_secondary"
+                    android:fontFamily="@font/student_be_vietnam_regular"
+                    android:textSize="15sp"
+                    android:minHeight="56dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="numberDecimal"
@@ -89,34 +117,57 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilDueDate"
                 style="@style/Widget.Roomify.TextInput"
+                app:boxBackgroundMode="outline"
+                app:boxBackgroundColor="@color/student_surface"
+                app:boxStrokeColor="@color/student_primary"
+                app:hintTextColor="@color/student_text_secondary"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="2dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:hint="Hạn thanh toán">
+                android:hint="Hạn thanh toán (không bắt buộc)">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtDueDate"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_secondary"
+                    android:fontFamily="@font/student_be_vietnam_regular"
+                    android:textSize="15sp"
+                    android:minHeight="56dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:clickable="true"
                     android:cursorVisible="false"
                     android:focusable="false"
-                    android:hint="Không bắt buộc" />
+                    android:contentDescription="Chọn hạn thanh toán" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilNote"
                 style="@style/Widget.Roomify.TextInput"
+                app:boxBackgroundMode="outline"
+                app:boxBackgroundColor="@color/student_surface"
+                app:boxStrokeColor="@color/student_primary"
+                app:hintTextColor="@color/student_text_secondary"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="2dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:hint="Ghi chú"
                 app:counterEnabled="true"
-                app:counterMaxLength="1000">
+                app:counterMaxLength="1000"
+                app:counterTextColor="@color/student_text_secondary">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtNote"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_secondary"
+                    android:fontFamily="@font/student_be_vietnam_regular"
+                    android:textSize="15sp"
+                    android:minHeight="56dp"
                     android:layout_width="match_parent"
                     android:layout_height="120dp"
                     android:gravity="top|start"
@@ -129,6 +180,8 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCreate"
                 style="@style/Widget.Roomify.Button.Primary"
+                app:backgroundTint="@color/student_primary"
+                android:textColor="@color/student_text_on_primary"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
                 android:layout_marginTop="28dp"

@@ -5,13 +5,13 @@
     android:id="@+id/landlordConversationsRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_bg">
+    android:background="@color/student_background">
 
     <LinearLayout
         android:id="@+id/headerContainer"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/surface_white"
+        android:background="@color/student_background_secondary"
         android:orientation="vertical"
         android:paddingStart="20dp"
         android:paddingTop="18dp"
@@ -22,14 +22,14 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <TextView
-            style="@style/TextAppearance.Roomify.Large"
+            style="@style/TextAppearance.Landlord.Title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Tin nhắn" />
 
         <TextView
             android:id="@+id/tvConversationCount"
-            style="@style/TextAppearance.Roomify.Secondary"
+            style="@style/TextAppearance.Landlord.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
@@ -41,7 +41,7 @@
         android:id="@+id/contentContainer"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@id/bottomNavigationLandlord"
+        app:layout_constraintBottom_toTopOf="@id/landlordNavigation"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/headerContainer">
@@ -54,7 +54,7 @@
             android:paddingStart="16dp"
             android:paddingTop="14dp"
             android:paddingEnd="16dp"
-            android:paddingBottom="84dp"
+            android:paddingBottom="20dp"
             android:scrollbars="none"
             android:visibility="gone" />
 
@@ -63,7 +63,7 @@
             android:layout_width="44dp"
             android:layout_height="44dp"
             android:layout_gravity="center"
-            app:indicatorColor="@color/primary_blue" />
+            app:indicatorColor="@color/student_primary" />
 
         <LinearLayout
             android:id="@+id/stateContainer"
@@ -81,8 +81,8 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="64dp"
                 android:layout_height="64dp"
-                app:cardBackgroundColor="@color/surface_light"
-                app:cardCornerRadius="32dp"
+                app:cardBackgroundColor="@color/student_background_secondary"
+                app:cardCornerRadius="10dp"
                 app:cardElevation="0dp">
 
                 <ImageView
@@ -91,13 +91,13 @@
                     android:contentDescription="Tin nhắn"
                     android:padding="18dp"
                     android:src="@drawable/ic_nav_messages"
-                    app:tint="@color/primary_blue" />
+                    app:tint="@color/student_primary" />
 
             </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:id="@+id/tvStateMessage"
-                style="@style/TextAppearance.Roomify.CardTitle"
+                style="@style/TextAppearance.Landlord.CardTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
@@ -106,7 +106,7 @@
 
             <TextView
                 android:id="@+id/tvStateDescription"
-                style="@style/TextAppearance.Roomify.Secondary"
+                style="@style/TextAppearance.Landlord.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -138,20 +138,13 @@
 
     </FrameLayout>
 
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottomNavigationLandlord"
+    <include
+        android:id="@+id/landlordNavigation"
+        layout="@layout/view_landlord_reactor_navigation"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="@color/surface_white"
-        android:elevation="8dp"
-        android:minHeight="68dp"
-        app:itemIconSize="22dp"
-        app:itemIconTint="@color/landlord_nav_tint"
-        app:itemTextColor="@color/landlord_nav_tint"
-        app:labelVisibilityMode="labeled"
+        android:layout_height="96dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:menu="@menu/menu_landlord_bottom" />
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
