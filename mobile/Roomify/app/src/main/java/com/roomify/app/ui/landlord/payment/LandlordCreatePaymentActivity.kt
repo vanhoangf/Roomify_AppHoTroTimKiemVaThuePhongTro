@@ -153,8 +153,8 @@ class LandlordCreatePaymentActivity :
         val adapter =
             ArrayAdapter(
                 this,
-                android.R.layout
-                    .simple_dropdown_item_1line,
+                com.roomify.app.R.layout
+                    .item_landlord_payment_type_dropdown,
                 paymentTypeLabels
             )
 

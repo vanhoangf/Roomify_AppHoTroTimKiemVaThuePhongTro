@@ -1,6 +1,5 @@
 package com.roomify.app.ui.landlord.message
 
-import android.graphics.Color
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -74,19 +73,22 @@ class LandlordChatMessagesAdapter :
 
                 binding.tvMessage
                     .setBackgroundResource(
-                        R.drawable.bg_message_mine
+                        R.drawable.landlord_bg_message_mine
                     )
 
                 binding.tvMessage
                     .setTextColor(
-                        Color.WHITE
+                        ContextCompat.getColor(
+                            binding.root.context,
+                            R.color.student_background
+                        )
                     )
 
                 binding.tvTime
                     .setTextColor(
                         ContextCompat.getColor(
                             binding.root.context,
-                            R.color.text_muted
+                            R.color.student_text_secondary
                         )
                     )
 
@@ -97,14 +99,14 @@ class LandlordChatMessagesAdapter :
 
                 binding.tvMessage
                     .setBackgroundResource(
-                        R.drawable.bg_message_other
+                        R.drawable.landlord_bg_message_other
                     )
 
                 binding.tvMessage
                     .setTextColor(
                         ContextCompat.getColor(
                             binding.root.context,
-                            R.color.text_primary
+                            R.color.student_text_primary
                         )
                     )
 
@@ -112,7 +114,7 @@ class LandlordChatMessagesAdapter :
                     .setTextColor(
                         ContextCompat.getColor(
                             binding.root.context,
-                            R.color.text_muted
+                            R.color.student_text_secondary
                         )
                     )
             }

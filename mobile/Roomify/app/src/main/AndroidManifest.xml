@@ -139,6 +139,11 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".ui.landlord.notification.LandlordNotificationsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Roomify.Landlord" />
+
+        <activity
             android:name=".ui.landlord.account.LandlordAccountActivity"
             android:exported="false" />
 

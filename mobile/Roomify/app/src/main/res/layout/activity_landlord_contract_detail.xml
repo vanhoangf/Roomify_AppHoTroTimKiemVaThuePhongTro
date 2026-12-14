@@ -5,10 +5,11 @@
     android:id="@+id/contractDetailRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_bg">
+    android:background="@color/student_background">
 
     <LinearLayout
         android:id="@+id/headerContainer"
+        android:background="@color/student_background_secondary"
         android:layout_width="0dp"
         android:layout_height="72dp"
         android:gravity="center_vertical"
@@ -27,10 +28,10 @@
             android:contentDescription="Quay lại"
             android:padding="12dp"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/text_primary" />
+            app:tint="@color/student_text_primary" />
 
         <TextView
-            style="@style/TextAppearance.Roomify.Large"
+            style="@style/TextAppearance.Landlord.Title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -66,22 +67,22 @@
 
             <TextView
                 android:id="@+id/tvStatus"
-                style="@style/TextAppearance.Roomify.CardTitle"
+                style="@style/TextAppearance.Landlord.CardTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Trạng thái"
-                android:textColor="@color/primary_blue" />
+                android:textColor="@color/student_primary" />
 
             <TextView
                 android:id="@+id/tvContractCode"
-                style="@style/TextAppearance.Roomify.Large"
+                style="@style/TextAppearance.Landlord.Title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:text="HD-000001" />
 
             <TextView
-                style="@style/TextAppearance.Roomify.Section"
+                style="@style/TextAppearance.Landlord.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
@@ -89,20 +90,20 @@
 
             <TextView
                 android:id="@+id/tvStudentName"
-                style="@style/TextAppearance.Roomify.CardTitle"
+                style="@style/TextAppearance.Landlord.CardTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp" />
 
             <TextView
                 android:id="@+id/tvStudentPhone"
-                style="@style/TextAppearance.Roomify.Secondary"
+                style="@style/TextAppearance.Landlord.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp" />
 
             <TextView
-                style="@style/TextAppearance.Roomify.Section"
+                style="@style/TextAppearance.Landlord.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
@@ -110,20 +111,20 @@
 
             <TextView
                 android:id="@+id/tvRoomTitle"
-                style="@style/TextAppearance.Roomify.CardTitle"
+                style="@style/TextAppearance.Landlord.CardTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp" />
 
             <TextView
                 android:id="@+id/tvPropertyName"
-                style="@style/TextAppearance.Roomify.Secondary"
+                style="@style/TextAppearance.Landlord.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp" />
 
             <TextView
-                style="@style/TextAppearance.Roomify.Section"
+                style="@style/TextAppearance.Landlord.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
@@ -131,13 +132,13 @@
 
             <TextView
                 android:id="@+id/tvDates"
-                style="@style/TextAppearance.Roomify.Body"
+                style="@style/TextAppearance.Landlord.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp" />
 
             <TextView
-                style="@style/TextAppearance.Roomify.Section"
+                style="@style/TextAppearance.Landlord.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
@@ -145,20 +146,20 @@
 
             <TextView
                 android:id="@+id/tvMonthlyRent"
-                style="@style/TextAppearance.Roomify.CardTitle"
+                style="@style/TextAppearance.Landlord.CardTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp" />
 
             <TextView
                 android:id="@+id/tvDeposit"
-                style="@style/TextAppearance.Roomify.Body"
+                style="@style/TextAppearance.Landlord.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dp" />
 
             <TextView
-                style="@style/TextAppearance.Roomify.Section"
+                style="@style/TextAppearance.Landlord.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
@@ -166,16 +167,18 @@
 
             <TextView
                 android:id="@+id/tvTerms"
-                style="@style/TextAppearance.Roomify.Body"
+                style="@style/TextAppearance.Landlord.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:background="@color/surface_white"
+                android:background="@color/student_surface"
                 android:padding="16dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnOpenContractFile"
                 style="@style/Widget.Material3.Button.OutlinedButton"
+                    app:strokeColor="@color/student_border_highlight"
+                    app:backgroundTint="@color/student_surface"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:layout_marginTop="20dp"
@@ -192,7 +195,7 @@
                 android:visibility="gone">
 
                 <TextView
-                    style="@style/TextAppearance.Roomify.Section"
+                    style="@style/TextAppearance.Landlord.Section"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
@@ -201,6 +204,8 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnCreatePayment"
                     style="@style/Widget.Roomify.Button.Primary"
+                app:backgroundTint="@color/student_primary"
+                android:textColor="@color/student_text_on_primary"
                     android:layout_width="match_parent"
                     android:layout_height="54dp"
                     android:text="Tạo khoản thanh toán"
@@ -210,6 +215,8 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnViewPayments"
                     style="@style/Widget.Material3.Button.OutlinedButton"
+                    app:strokeColor="@color/student_border_highlight"
+                    app:backgroundTint="@color/student_surface"
                     android:layout_width="match_parent"
                     android:layout_height="54dp"
                     android:layout_marginTop="10dp"
@@ -219,6 +226,8 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnComplete"
                     style="@style/Widget.Material3.Button.OutlinedButton"
+                    app:strokeColor="@color/student_border_highlight"
+                    app:backgroundTint="@color/student_surface"
                     android:layout_width="match_parent"
                     android:layout_height="54dp"
                     android:layout_marginTop="10dp"
@@ -229,12 +238,14 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnCancel"
                     style="@style/Widget.Material3.Button.OutlinedButton"
+                    app:strokeColor="@color/student_border_highlight"
+                    app:backgroundTint="@color/student_surface"
                     android:layout_width="match_parent"
                     android:layout_height="54dp"
                     android:layout_marginTop="10dp"
                     android:text="Hủy hợp đồng"
                     android:textAllCaps="false"
-                    android:textColor="@color/status_error"
+                    android:textColor="@color/student_error"
                     android:visibility="gone" />
 
             </LinearLayout>
@@ -258,7 +269,7 @@
 
         <TextView
             android:id="@+id/tvErrorMessage"
-            style="@style/TextAppearance.Roomify.Body"
+            style="@style/TextAppearance.Landlord.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center" />
@@ -266,6 +277,8 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRetry"
             style="@style/Widget.Roomify.Button.Primary"
+                app:backgroundTint="@color/student_primary"
+                android:textColor="@color/student_text_on_primary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"

@@ -12,7 +12,6 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.roomify.app.R
 import com.roomify.app.data.remote.api.LandlordRentalContractApi
 import com.roomify.app.data.remote.common.ApiResult
@@ -20,6 +19,7 @@ import com.roomify.app.data.remote.dto.contracts.RentalContractResponse
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.LandlordRentalContractRepository
 import com.roomify.app.databinding.ActivityLandlordContractDetailBinding
+import com.roomify.app.ui.common.feedback.TitaniumDialogHelper
 import com.roomify.app.ui.common.RoleSessionGuard
 import com.roomify.app.ui.landlord.payment.LandlordCreatePaymentActivity
 import com.roomify.app.ui.landlord.payment.LandlordPaymentsActivity
@@ -403,27 +403,14 @@ class LandlordContractDetailActivity :
     }
 
     private fun confirmComplete() {
-
-        MaterialAlertDialogBuilder(
-            this
+        TitaniumDialogHelper.confirm(
+            activity = this,
+            title = "Hoàn thành hợp đồng?",
+            message = "Chỉ có thể hoàn thành khi đã đến hoặc qua ngày kết thúc hợp đồng.",
+            confirmLabel = "Hoàn thành",
+            cancelLabel = "Không",
+            onConfirm = { completeContract() }
         )
-            .setTitle(
-                "Hoàn thành hợp đồng?"
-            )
-            .setMessage(
-                "Chỉ có thể hoàn thành khi đã đến hoặc qua ngày kết thúc hợp đồng."
-            )
-            .setNegativeButton(
-                "Không",
-                null
-            )
-            .setPositiveButton(
-                "Hoàn thành"
-            ) { _, _ ->
-
-                completeContract()
-            }
-            .show()
     }
 
     private fun completeContract() {
@@ -484,27 +471,14 @@ class LandlordContractDetailActivity :
     }
 
     private fun confirmCancel() {
-
-        MaterialAlertDialogBuilder(
-            this
+        TitaniumDialogHelper.confirm(
+            activity = this,
+            title = "Hủy hợp đồng?",
+            message = "Hành động này sẽ chuyển hợp đồng sang trạng thái đã hủy.",
+            confirmLabel = "Hủy hợp đồng",
+            cancelLabel = "Không",
+            onConfirm = { cancelContract() }
         )
-            .setTitle(
-                "Hủy hợp đồng?"
-            )
-            .setMessage(
-                "Hành động này sẽ chuyển hợp đồng sang trạng thái đã hủy."
-            )
-            .setNegativeButton(
-                "Không",
-                null
-            )
-            .setPositiveButton(
-                "Hủy hợp đồng"
-            ) { _, _ ->
-
-                cancelContract()
-            }
-            .show()
     }
 
     private fun cancelContract() {

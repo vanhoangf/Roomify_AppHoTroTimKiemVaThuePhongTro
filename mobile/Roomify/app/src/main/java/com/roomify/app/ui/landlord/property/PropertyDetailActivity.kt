@@ -21,6 +21,8 @@ import com.roomify.app.databinding.ActivityPropertyDetailBinding
 import com.roomify.app.ui.common.RoleSessionGuard
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.roomify.app.ui.landlord.room.LandlordRoomsActivity
+import com.roomify.app.ui.common.feedback.TitaniumDialogHelper
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -229,26 +231,17 @@ class PropertyDetailActivity : AppCompatActivity() {
                 "Khu trọ sẽ được kích hoạt trở lại."
             }
 
-        MaterialAlertDialogBuilder(this)
-            .setTitle(title)
-            .setMessage(message)
-            .setNegativeButton(
-                "Hủy"
-            ) { dialog, _ ->
-
-                dialog.dismiss()
+        TitaniumDialogHelper.confirm(
+            activity = this,
+            title = title,
+            message = message,
+            confirmLabel = "Xác nhận",
+            cancelLabel = "Hủy",
+            type = TitaniumFeedbackHelper.Type.WARNING,
+            onConfirm = {
+                updatePropertyStatus(newStatus)
             }
-            .setPositiveButton(
-                "Xác nhận"
-            ) { dialog, _ ->
-
-                dialog.dismiss()
-
-                updatePropertyStatus(
-                    newStatus
-                )
-            }
-            .show()
+        )
     }
 
     private fun updatePropertyStatus(

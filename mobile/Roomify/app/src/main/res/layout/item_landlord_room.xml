@@ -4,21 +4,21 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
+    android:layout_marginBottom="14dp"
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    app:cardBackgroundColor="@color/surface_white"
-    app:cardCornerRadius="16dp"
+    app:cardBackgroundColor="@color/student_surface"
+    app:cardCornerRadius="8dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/stroke_border"
+    app:strokeColor="@color/student_border"
     app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="18dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -31,7 +31,7 @@
                 android:layout_height="34dp"
                 android:contentDescription="Phòng trọ"
                 android:src="@drawable/ic_nav_home"
-                app:tint="@color/primary_blue" />
+                app:tint="@color/student_primary" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -42,7 +42,7 @@
 
                 <TextView
                     android:id="@+id/tvRoomTitle"
-                    style="@style/TextAppearance.Roomify.CardTitle"
+                    style="@style/TextAppearance.Landlord.CardTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:maxLines="2"
@@ -50,17 +50,18 @@
 
                 <TextView
                     android:id="@+id/tvRoomNumber"
-                    style="@style/TextAppearance.Roomify.Caption"
+                    style="@style/TextAppearance.Landlord.Body"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="Phòng 101" />
+                    android:text="Phòng 101"
+                    android:textColor="@color/student_primary" />
 
             </LinearLayout>
 
             <TextView
                 android:id="@+id/tvAvailabilityStatus"
-                style="@style/TextAppearance.Roomify.Caption"
+                style="@style/TextAppearance.Landlord.Body"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Còn trống"
@@ -73,15 +74,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            android:fontFamily="@font/plus_jakarta_sans"
+            android:fontFamily="@font/student_be_vietnam_regular"
             android:text="0 ₫/tháng"
-            android:textColor="@color/primary_blue"
+            android:textColor="@color/student_primary"
             android:textSize="18sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvRoomInfo"
-            style="@style/TextAppearance.Roomify.Secondary"
+            style="@style/TextAppearance.Landlord.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -89,7 +90,7 @@
 
         <TextView
             android:id="@+id/tvListingStatus"
-            style="@style/TextAppearance.Roomify.Caption"
+            style="@style/TextAppearance.Landlord.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"

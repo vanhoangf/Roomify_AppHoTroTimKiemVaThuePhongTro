@@ -5,7 +5,7 @@
     android:id="@+id/landlordRoomImagesRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_bg">
+    android:background="@color/student_background">
 
     <LinearLayout
         android:id="@+id/headerContainer"
@@ -29,7 +29,7 @@
             android:contentDescription="Quay lại"
             android:padding="12dp"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/text_primary" />
+            app:tint="@color/student_text_primary" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -39,14 +39,14 @@
             android:orientation="vertical">
 
             <TextView
-                style="@style/TextAppearance.Roomify.Large"
+                style="@style/TextAppearance.Landlord.Title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Ảnh phòng" />
+                android:text="ẢNH PHÒNG" />
 
             <TextView
                 android:id="@+id/tvRoomName"
-                style="@style/TextAppearance.Roomify.Secondary"
+                style="@style/TextAppearance.Landlord.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
@@ -86,14 +86,14 @@
             android:textSize="48sp" />
 
         <TextView
-            style="@style/TextAppearance.Roomify.CardTitle"
+            style="@style/TextAppearance.Landlord.CardTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="Chưa có ảnh phòng" />
 
         <TextView
-            style="@style/TextAppearance.Roomify.Body"
+            style="@style/TextAppearance.Landlord.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -116,14 +116,14 @@
         app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
-            style="@style/TextAppearance.Roomify.CardTitle"
+            style="@style/TextAppearance.Landlord.CardTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Không thể tải ảnh" />
 
         <TextView
             android:id="@+id/tvErrorMessage"
-            style="@style/TextAppearance.Roomify.Body"
+            style="@style/TextAppearance.Landlord.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -132,7 +132,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRetry"
-            style="@style/Widget.Roomify.Button.Primary"
+            style="@style/Widget.Roomify.Student.Button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
@@ -158,12 +158,13 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnAddImages"
-        style="@style/Widget.Roomify.Button.Primary"
+        style="@style/Widget.Roomify.Student.Button"
         android:layout_width="wrap_content"
         android:layout_height="52dp"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
-        android:text="Thêm ảnh"
+        android:text="+ THÊM ẢNH"
+        android:fontFamily="@font/student_chakra_semibold"
         android:textAllCaps="false"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"

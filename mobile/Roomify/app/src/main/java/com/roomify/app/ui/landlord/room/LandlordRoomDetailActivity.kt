@@ -21,6 +21,8 @@ import com.roomify.app.ui.common.RoleSessionGuard
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import com.roomify.app.ui.common.feedback.TitaniumDialogHelper
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 
 import java.text.NumberFormat
 import java.util.Locale
@@ -140,6 +142,16 @@ class LandlordRoomDetailActivity :
 
         binding.btnLandlordEditRoom
             .setOnClickListener {
+
+                // Giữ nguyên quy tắc nghiệp vụ: tin chờ duyệt không được chỉnh sửa.
+                // Nút vẫn nhận sự kiện nhấn để thông báo cho người dùng.
+                if (currentRoom?.listingStatus.equals("PENDING", ignoreCase = true)) {
+                    TitaniumFeedbackHelper.warning(
+                        this,
+                        "Tin phòng đang chờ duyệt nên chưa thể chỉnh sửa."
+                    )
+                    return@setOnClickListener
+                }
 
                 startActivity(
                     Intent(
@@ -609,8 +621,10 @@ class LandlordRoomDetailActivity :
                 binding.btnLandlordListingAction.isEnabled =
                     false
 
+                // Không vô hiệu hóa nút: cần nhận click để hiện cảnh báo Titanium.
+                // Việc mở màn hình sửa vẫn bị chặn trong setupActions().
                 binding.btnLandlordEditRoom.isEnabled =
-                    false
+                    true
             }
 
             "PUBLISHED" -> {
@@ -677,24 +691,17 @@ class LandlordRoomDetailActivity :
 
     private fun confirmSubmitReview() {
 
-        MaterialAlertDialogBuilder(this)
-            .setTitle(
-                "Gửi phòng để duyệt?"
-            )
-            .setMessage(
-                "Sau khi gửi, phòng sẽ chuyển sang trạng thái chờ duyệt và tạm thời không thể chỉnh sửa."
-            )
-            .setNegativeButton(
-                "Hủy",
-                null
-            )
-            .setPositiveButton(
-                "Gửi duyệt"
-            ) { _, _ ->
-
+        TitaniumDialogHelper.confirm(
+            activity = this,
+            title = "Gửi phòng để duyệt?",
+            message = "Sau khi gửi, phòng sẽ chuyển sang trạng thái chờ duyệt và tạm thời không thể chỉnh sửa.",
+            confirmLabel = "Gửi duyệt",
+            cancelLabel = "Hủy",
+            type = TitaniumFeedbackHelper.Type.WARNING,
+            onConfirm = {
                 submitRoomForReview()
             }
-            .show()
+        )
     }
 
     private fun submitRoomForReview() {
@@ -769,24 +776,17 @@ class LandlordRoomDetailActivity :
 
     private fun confirmHideRoom() {
 
-        MaterialAlertDialogBuilder(this)
-            .setTitle(
-                "Ẩn tin phòng?"
-            )
-            .setMessage(
-                "Phòng sẽ không còn hiển thị công khai sau khi ẩn."
-            )
-            .setNegativeButton(
-                "Hủy",
-                null
-            )
-            .setPositiveButton(
-                "Ẩn tin"
-            ) { _, _ ->
-
+        TitaniumDialogHelper.confirm(
+            activity = this,
+            title = "Ẩn tin phòng?",
+            message = "Phòng sẽ không còn hiển thị công khai sau khi ẩn.",
+            confirmLabel = "Ẩn tin",
+            cancelLabel = "Hủy",
+            type = TitaniumFeedbackHelper.Type.WARNING,
+            onConfirm = {
                 hidePublishedRoom()
             }
-            .show()
+        )
     }
 
     private fun hidePublishedRoom() {

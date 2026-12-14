@@ -5,7 +5,7 @@
     android:id="@+id/editPropertyRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_bg">
+    android:background="@color/student_background">
 
     <LinearLayout
         android:id="@+id/headerContainer"
@@ -29,7 +29,7 @@
             android:contentDescription="Quay lại"
             android:padding="12dp"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/text_primary" />
+            app:tint="@color/student_text_primary" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -39,13 +39,13 @@
             android:orientation="vertical">
 
             <TextView
-                style="@style/TextAppearance.Roomify.Large"
+                style="@style/TextAppearance.Landlord.Title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Chỉnh sửa khu trọ" />
+                android:text="CHỈNH SỬA KHU TRỌ" />
 
             <TextView
-                style="@style/TextAppearance.Roomify.Secondary"
+                style="@style/TextAppearance.Landlord.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
@@ -87,7 +87,7 @@
             android:paddingBottom="40dp">
 
             <TextView
-                style="@style/TextAppearance.Roomify.Section"
+                style="@style/TextAppearance.Landlord.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Thông tin cơ bản" />
@@ -95,6 +95,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilPropertyType"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
@@ -102,6 +103,8 @@
 
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/actPropertyType"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="none" />
@@ -111,6 +114,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilPropertyName"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
@@ -118,6 +122,8 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtPropertyName"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:maxLength="255"
@@ -128,6 +134,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilDescription"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
@@ -135,6 +142,8 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtDescription"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="120dp"
                     android:gravity="top|start"
@@ -145,7 +154,7 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
-                style="@style/TextAppearance.Roomify.Section"
+                style="@style/TextAppearance.Landlord.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
@@ -154,6 +163,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilProvince"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
@@ -161,6 +171,8 @@
 
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/actProvince"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="none" />
@@ -170,6 +182,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilWard"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
@@ -177,6 +190,8 @@
 
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/actWard"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="none" />
@@ -186,6 +201,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilAddress"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
@@ -193,6 +209,8 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtAddress"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:maxLength="500"
@@ -202,7 +220,8 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSave"
-                style="@style/Widget.Roomify.Button.Primary"
+                style="@style/Widget.Roomify.Student.Button"
+                android:fontFamily="@font/student_chakra_semibold"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="28dp"

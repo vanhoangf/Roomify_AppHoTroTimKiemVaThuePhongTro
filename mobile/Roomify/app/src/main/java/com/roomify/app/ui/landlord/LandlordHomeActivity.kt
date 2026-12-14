@@ -2,7 +2,6 @@ package com.roomify.app.ui.landlord
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -12,14 +11,15 @@ import androidx.lifecycle.lifecycleScope
 import com.roomify.app.R
 import com.roomify.app.data.local.TokenManager
 import com.roomify.app.databinding.ActivityLandlordHomeBinding
-import com.roomify.app.ui.common.LogoutHandler
 import com.roomify.app.ui.common.RoleSessionGuard
+import com.roomify.app.ui.common.feedback.TitaniumFeedbackHelper
 import com.roomify.app.ui.landlord.appointment.LandlordViewingAppointmentsActivity
 import com.roomify.app.ui.landlord.contract.LandlordContractsActivity
 import com.roomify.app.ui.landlord.message.LandlordConversationsActivity
 import com.roomify.app.ui.landlord.property.LandlordPropertiesActivity
 import com.roomify.app.ui.landlord.rental.LandlordRentalRequestsActivity
 import com.roomify.app.ui.landlord.account.LandlordAccountActivity
+import com.roomify.app.ui.landlord.notification.LandlordNotificationsActivity
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -33,6 +33,9 @@ class LandlordHomeActivity :
     override fun onCreate(
         savedInstanceState: Bundle?
     ) {
+        // Chỉ áp dụng Titanium Core cho Dashboard Landlord; không tác động Theme toàn ứng dụng.
+        setTheme(R.style.Theme_Roomify_Landlord)
+
         super.onCreate(
             savedInstanceState
         )
@@ -83,98 +86,12 @@ class LandlordHomeActivity :
     // ========================================================
 
     private fun setupNavigation() {
-
-        binding.bottomNavigationLandlord
-            .selectedItemId =
-            R.id.navLandlordHome
-
-        binding.bottomNavigationLandlord
-            .setOnItemSelectedListener { item ->
-
-                when (
-                    item.itemId
-                ) {
-
-                    // ------------------------------------------------
-                    // HOME
-                    // ------------------------------------------------
-
-                    R.id.navLandlordHome -> {
-
-                        true
-                    }
-
-                    // ------------------------------------------------
-                    // PROPERTIES
-                    // ------------------------------------------------
-
-                    R.id.navLandlordProperties -> {
-
-                        startActivity(
-                            Intent(
-                                this,
-                                LandlordPropertiesActivity::class.java
-                            )
-                        )
-
-                        false
-                    }
-
-                    // ------------------------------------------------
-                    // RENTAL REQUESTS
-                    // ------------------------------------------------
-
-                    R.id.navLandlordRequests -> {
-
-                        startActivity(
-                            Intent(
-                                this,
-                                LandlordRentalRequestsActivity::class.java
-                            )
-                        )
-
-                        false
-                    }
-
-                    // ------------------------------------------------
-                    // MESSAGES
-                    // ------------------------------------------------
-
-                    R.id.navLandlordMessages -> {
-
-                        startActivity(
-                            Intent(
-                                this,
-                                LandlordConversationsActivity::class.java
-                            )
-                        )
-
-                        false
-                    }
-
-                    // ------------------------------------------------
-                    // ACCOUNT
-                    // LL-3.10 chưa làm
-                    // ------------------------------------------------
-
-                    R.id.navLandlordAccount -> {
-
-                        startActivity(
-                            Intent(
-                                this,
-                                LandlordAccountActivity::class.java
-                            )
-                        )
-
-                        false
-                    }
-
-                    else -> {
-
-                        false
-                    }
-                }
-            }
+        // Cùng 5 tab của Landlord, thay BottomNavigationView bằng Central Reactor.
+        LandlordBottomNavHelper.setup(
+            activity = this,
+            nav = binding.landlordNavigation,
+            selectedItemId = R.id.navLandlordHome
+        )
     }
 
     // ========================================================
@@ -214,19 +131,14 @@ class LandlordHomeActivity :
             }
 
         // ----------------------------------------------------
-        // LOGOUT
+        // NOTIFICATIONS: nút chuông Tactical Header
         // ----------------------------------------------------
 
-        binding.btnLogout
-            .setOnClickListener {
-
-                LogoutHandler.logout(
-                    activity =
-                        this,
-                    logoutButton =
-                        binding.btnLogout
-                )
-            }
+        binding.btnLandlordHeaderNotification.setOnClickListener {
+            startActivity(
+                Intent(this, LandlordNotificationsActivity::class.java)
+            )
+        }
 
         // ----------------------------------------------------
         // VIEWING APPOINTMENTS
@@ -349,11 +261,10 @@ class LandlordHomeActivity :
                 "LANDLORD",
             onNetworkError = { message ->
 
-                Toast.makeText(
-                    this,
-                    message,
-                    Toast.LENGTH_LONG
-                ).show()
+                TitaniumFeedbackHelper.error(
+                    activity = this,
+                    message = message
+                )
             }
         )
     }

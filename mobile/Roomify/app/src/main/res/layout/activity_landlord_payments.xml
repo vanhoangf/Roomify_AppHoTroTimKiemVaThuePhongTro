@@ -5,10 +5,11 @@
     android:id="@+id/landlordPaymentsRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_bg">
+    android:background="@color/student_background">
 
     <LinearLayout
         android:id="@+id/headerContainer"
+        android:background="@color/student_background_secondary"
         android:layout_width="0dp"
         android:layout_height="72dp"
         android:gravity="center_vertical"
@@ -27,7 +28,7 @@
             android:contentDescription="Quay lại"
             android:padding="12dp"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/text_primary" />
+            app:tint="@color/student_text_primary" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -36,14 +37,14 @@
             android:orientation="vertical">
 
             <TextView
-                style="@style/TextAppearance.Roomify.Large"
+                style="@style/TextAppearance.Landlord.Title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Thanh toán" />
 
             <TextView
                 android:id="@+id/tvPaymentCount"
-                style="@style/TextAppearance.Roomify.Secondary"
+                style="@style/TextAppearance.Landlord.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
@@ -74,6 +75,10 @@
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipStatusAll"
                 style="@style/Widget.Material3.Chip.Filter"
+                app:chipBackgroundColor="@color/student_surface"
+                app:chipStrokeColor="@color/student_border_highlight"
+                app:chipStrokeWidth="1dp"
+                android:textColor="@color/student_text_primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
@@ -82,6 +87,10 @@
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipStatusPending"
                 style="@style/Widget.Material3.Chip.Filter"
+                app:chipBackgroundColor="@color/student_surface"
+                app:chipStrokeColor="@color/student_border_highlight"
+                app:chipStrokeWidth="1dp"
+                android:textColor="@color/student_text_primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Chờ xử lý" />
@@ -89,6 +98,10 @@
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipStatusPaid"
                 style="@style/Widget.Material3.Chip.Filter"
+                app:chipBackgroundColor="@color/student_surface"
+                app:chipStrokeColor="@color/student_border_highlight"
+                app:chipStrokeWidth="1dp"
+                android:textColor="@color/student_text_primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Đã thanh toán" />
@@ -96,6 +109,10 @@
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipStatusFailed"
                 style="@style/Widget.Material3.Chip.Filter"
+                app:chipBackgroundColor="@color/student_surface"
+                app:chipStrokeColor="@color/student_border_highlight"
+                app:chipStrokeWidth="1dp"
+                android:textColor="@color/student_text_primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Từ chối" />
@@ -103,6 +120,10 @@
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipStatusCancelled"
                 style="@style/Widget.Material3.Chip.Filter"
+                app:chipBackgroundColor="@color/student_surface"
+                app:chipStrokeColor="@color/student_border_highlight"
+                app:chipStrokeWidth="1dp"
+                android:textColor="@color/student_text_primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Đã hủy" />
@@ -133,6 +154,10 @@
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipTypeAll"
                 style="@style/Widget.Material3.Chip.Filter"
+                app:chipBackgroundColor="@color/student_surface"
+                app:chipStrokeColor="@color/student_border_highlight"
+                app:chipStrokeWidth="1dp"
+                android:textColor="@color/student_text_primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
@@ -141,6 +166,10 @@
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipTypeDeposit"
                 style="@style/Widget.Material3.Chip.Filter"
+                app:chipBackgroundColor="@color/student_surface"
+                app:chipStrokeColor="@color/student_border_highlight"
+                app:chipStrokeWidth="1dp"
+                android:textColor="@color/student_text_primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Tiền cọc" />
@@ -148,6 +177,10 @@
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipTypeRent"
                 style="@style/Widget.Material3.Chip.Filter"
+                app:chipBackgroundColor="@color/student_surface"
+                app:chipStrokeColor="@color/student_border_highlight"
+                app:chipStrokeWidth="1dp"
+                android:textColor="@color/student_text_primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Tiền thuê" />
@@ -155,6 +188,10 @@
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipTypeUtility"
                 style="@style/Widget.Material3.Chip.Filter"
+                app:chipBackgroundColor="@color/student_surface"
+                app:chipStrokeColor="@color/student_border_highlight"
+                app:chipStrokeWidth="1dp"
+                android:textColor="@color/student_text_primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Điện nước" />
@@ -162,6 +199,10 @@
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipTypeOther"
                 style="@style/Widget.Material3.Chip.Filter"
+                app:chipBackgroundColor="@color/student_surface"
+                app:chipStrokeColor="@color/student_border_highlight"
+                app:chipStrokeWidth="1dp"
+                android:textColor="@color/student_text_primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Khác" />
@@ -194,14 +235,14 @@
         app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
-            style="@style/TextAppearance.Roomify.CardTitle"
+            style="@style/TextAppearance.Landlord.CardTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Chưa có khoản thanh toán" />
 
         <TextView
             android:id="@+id/tvEmptyMessage"
-            style="@style/TextAppearance.Roomify.Body"
+            style="@style/TextAppearance.Landlord.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -225,7 +266,7 @@
 
         <TextView
             android:id="@+id/tvErrorMessage"
-            style="@style/TextAppearance.Roomify.Body"
+            style="@style/TextAppearance.Landlord.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
@@ -234,6 +275,8 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRetry"
             style="@style/Widget.Roomify.Button.Primary"
+                app:backgroundTint="@color/student_primary"
+                android:textColor="@color/student_text_on_primary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -260,6 +303,8 @@
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnLoadMore"
         style="@style/Widget.Material3.Button.OutlinedButton"
+                    app:strokeColor="@color/student_border_highlight"
+                    app:backgroundTint="@color/student_surface"
         android:layout_width="wrap_content"
         android:layout_height="48dp"
         android:layout_marginBottom="16dp"

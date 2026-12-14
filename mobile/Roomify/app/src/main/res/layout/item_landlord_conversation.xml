@@ -9,10 +9,10 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    app:cardBackgroundColor="@color/surface_white"
-    app:cardCornerRadius="20dp"
+    app:cardBackgroundColor="@color/student_background_secondary"
+    app:cardCornerRadius="8dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/stroke_border"
+    app:strokeColor="@color/student_border_subtle"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -26,8 +26,8 @@
             android:id="@+id/cardAvatar"
             android:layout_width="52dp"
             android:layout_height="52dp"
-            app:cardBackgroundColor="@color/surface_light"
-            app:cardCornerRadius="26dp"
+            app:cardBackgroundColor="@color/student_background_secondary"
+            app:cardCornerRadius="8dp"
             app:cardElevation="0dp"
             app:strokeWidth="0dp">
 
@@ -37,7 +37,7 @@
                 android:layout_height="match_parent"
                 android:gravity="center"
                 android:text="S"
-                android:textColor="@color/primary_blue"
+                android:textColor="@color/student_primary"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
@@ -58,35 +58,37 @@
 
                 <TextView
                     android:id="@+id/tvStudentName"
-                    style="@style/TextAppearance.Roomify.CardTitle"
+                    style="@style/TextAppearance.Landlord.CardTitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:text="Sinh viên" />
+                    android:text="Sinh viên"
+                    android:textColor="@color/student_text_primary" />
 
                 <TextView
                     android:id="@+id/tvTime"
-                    style="@style/TextAppearance.Roomify.Caption"
+                    style="@style/TextAppearance.Landlord.Body"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:text="19:45"
-                    android:textColor="@color/text_muted" />
+                    android:textSize="12sp"
+                    android:textColor="@color/student_text_secondary" />
 
             </LinearLayout>
 
             <TextView
                 android:id="@+id/tvRoomTitle"
-                style="@style/TextAppearance.Roomify.Caption"
+                style="@style/TextAppearance.Landlord.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="Phòng Roomify"
-                android:textColor="@color/primary_blue" />
+                android:textColor="@color/student_primary" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -97,14 +99,14 @@
 
                 <TextView
                     android:id="@+id/tvLastMessage"
-                    style="@style/TextAppearance.Roomify.Body"
+                    style="@style/TextAppearance.Landlord.Body"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:text="Chưa có tin nhắn."
-                    android:textColor="@color/text_secondary" />
+                    android:textColor="@color/student_text_secondary" />
 
                 <TextView
                     android:id="@+id/tvUnreadCount"

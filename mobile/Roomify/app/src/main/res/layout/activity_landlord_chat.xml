@@ -5,13 +5,13 @@
     android:id="@+id/landlordChatRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_bg"
+    android:background="@color/student_background"
     android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="72dp"
-        android:background="@color/surface_white"
+        android:background="@color/student_background_secondary"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="6dp"
@@ -25,14 +25,14 @@
             android:contentDescription="Quay lại"
             android:padding="12dp"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/text_primary" />
+            app:tint="@color/student_text_primary" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="44dp"
             android:layout_height="44dp"
             android:layout_marginStart="2dp"
-            app:cardBackgroundColor="@color/surface_light"
-            app:cardCornerRadius="22dp"
+            app:cardBackgroundColor="@color/student_background_secondary"
+            app:cardCornerRadius="10dp"
             app:cardElevation="0dp">
 
             <TextView
@@ -41,7 +41,7 @@
                 android:layout_height="match_parent"
                 android:gravity="center"
                 android:text="S"
-                android:textColor="@color/primary_blue"
+                android:textColor="@color/student_primary"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -56,7 +56,7 @@
 
             <TextView
                 android:id="@+id/tvStudentName"
-                style="@style/TextAppearance.Roomify.CardTitle"
+                style="@style/TextAppearance.Landlord.CardTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
@@ -65,14 +65,14 @@
 
             <TextView
                 android:id="@+id/tvRoomTitle"
-                style="@style/TextAppearance.Roomify.Caption"
+                style="@style/TextAppearance.Landlord.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="Phòng Roomify"
-                android:textColor="@color/primary_blue" />
+                android:textColor="@color/student_primary" />
 
         </LinearLayout>
 
@@ -81,7 +81,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/stroke_border" />
+        android:background="@color/student_primary" />
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -106,7 +106,7 @@
             android:layout_height="44dp"
             android:layout_gravity="center"
             android:visibility="gone"
-            app:indicatorColor="@color/primary_blue" />
+            app:indicatorColor="@color/student_primary" />
 
         <LinearLayout
             android:id="@+id/messageStateContainer"
@@ -121,8 +121,8 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="64dp"
                 android:layout_height="64dp"
-                app:cardBackgroundColor="@color/surface_light"
-                app:cardCornerRadius="32dp"
+                app:cardBackgroundColor="@color/student_background_secondary"
+                app:cardCornerRadius="10dp"
                 app:cardElevation="0dp">
 
                 <ImageView
@@ -131,13 +131,13 @@
                     android:contentDescription="Tin nhắn"
                     android:padding="18dp"
                     android:src="@drawable/ic_nav_messages"
-                    app:tint="@color/primary_blue" />
+                    app:tint="@color/student_primary" />
 
             </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:id="@+id/tvMessageStateTitle"
-                style="@style/TextAppearance.Roomify.CardTitle"
+                style="@style/TextAppearance.Landlord.CardTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
@@ -146,7 +146,7 @@
 
             <TextView
                 android:id="@+id/tvMessageStateDescription"
-                style="@style/TextAppearance.Roomify.Secondary"
+                style="@style/TextAppearance.Landlord.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dp"
@@ -170,13 +170,13 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/stroke_border" />
+        android:background="@color/student_primary" />
 
     <LinearLayout
         android:id="@+id/messageInputContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/surface_white"
+        android:background="@color/student_background_secondary"
         android:gravity="bottom"
         android:orientation="horizontal"
         android:paddingStart="12dp"
@@ -189,21 +189,23 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            app:boxBackgroundColor="@color/surface_bg"
-            app:boxBackgroundMode="filled"
-            app:boxCornerRadiusBottomEnd="22dp"
-            app:boxCornerRadiusBottomStart="22dp"
-            app:boxCornerRadiusTopEnd="22dp"
-            app:boxCornerRadiusTopStart="22dp"
-            app:boxStrokeWidth="0dp"
+            app:boxBackgroundColor="@color/student_background"
+            app:boxBackgroundMode="outline"
+            app:boxCornerRadiusBottomEnd="8dp"
+            app:boxCornerRadiusBottomStart="8dp"
+            app:boxCornerRadiusTopEnd="8dp"
+            app:boxCornerRadiusTopStart="8dp"
+            app:boxStrokeWidth="1dp"
             app:boxStrokeWidthFocused="1dp"
-            app:boxStrokeColor="@color/primary_blue">
+            app:boxStrokeColor="@color/student_primary">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/edtMessage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Nhập tin nhắn..."
+                android:textColor="@color/student_text_primary"
+                android:textColorHint="@color/student_text_secondary"
                 android:inputType="textCapSentences|textMultiLine"
                 android:maxLength="2000"
                 android:maxLines="4"
@@ -225,9 +227,11 @@
             android:paddingEnd="8dp"
             android:singleLine="true"
             android:text="Gửi"
+            android:backgroundTint="@color/student_primary"
+            android:textColor="@color/student_background"
             android:textAllCaps="false"
             android:textSize="14sp"
-            app:cornerRadius="18dp" />
+            app:cornerRadius="8dp" />
 
     </LinearLayout>
 

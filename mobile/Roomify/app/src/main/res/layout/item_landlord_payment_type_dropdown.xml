@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hàng lựa chọn loại thanh toán trong popup nền tối. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/text1"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="52dp"
+    android:gravity="center_vertical"
+    android:paddingStart="18dp"
+    android:paddingEnd="18dp"
+    android:fontFamily="@font/student_be_vietnam_regular"
+    android:textColor="@color/student_text_primary"
+    android:textSize="15sp"
+    android:background="?attr/selectableItemBackground" />

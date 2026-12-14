@@ -24,6 +24,7 @@ import com.roomify.app.data.remote.dto.payments.PaymentResponse
 import com.roomify.app.data.remote.network.RetrofitClient
 import com.roomify.app.data.repository.LandlordPaymentRepository
 import com.roomify.app.databinding.ActivityLandlordPaymentDetailBinding
+import com.roomify.app.ui.common.feedback.TitaniumDialogHelper
 import com.roomify.app.ui.common.RoleSessionGuard
 
 import kotlinx.coroutines.CancellationException
@@ -672,27 +673,14 @@ class LandlordPaymentDetailActivity :
     }
 
     private fun showCancelDialog() {
-
-        MaterialAlertDialogBuilder(
-            this
+        TitaniumDialogHelper.confirm(
+            activity = this,
+            title = "Hủy khoản thanh toán?",
+            message = "Khoản thanh toán sẽ chuyển sang trạng thái đã hủy.",
+            confirmLabel = "Hủy khoản",
+            cancelLabel = "Không",
+            onConfirm = { cancelPayment() }
         )
-            .setTitle(
-                "Hủy khoản thanh toán?"
-            )
-            .setMessage(
-                "Khoản thanh toán sẽ chuyển sang trạng thái đã hủy."
-            )
-            .setNegativeButton(
-                "Không",
-                null
-            )
-            .setPositiveButton(
-                "Hủy khoản"
-            ) { _, _ ->
-
-                cancelPayment()
-            }
-            .show()
     }
 
     private fun cancelPayment() {

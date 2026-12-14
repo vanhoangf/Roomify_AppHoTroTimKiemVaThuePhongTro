@@ -5,13 +5,13 @@
     android:id="@+id/editLandlordProfileRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_bg"
+    android:background="@color/student_background"
     android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="68dp"
-        android:background="@color/surface_white"
+        android:background="@color/student_surface"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="6dp"
@@ -25,10 +25,10 @@
             android:contentDescription="Quay lại"
             android:padding="12dp"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/text_primary" />
+            app:tint="@color/student_text_primary" />
 
         <TextView
-            style="@style/TextAppearance.Roomify.Section"
+            style="@style/TextAppearance.Landlord.Section"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -45,7 +45,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/stroke_border" />
+        android:background="@color/student_border_subtle" />
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -70,13 +70,13 @@
                 android:paddingBottom="24dp">
 
                 <TextView
-                    style="@style/TextAppearance.Roomify.Large"
+                    style="@style/TextAppearance.Landlord.Title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Thông tin chủ trọ" />
 
                 <TextView
-                    style="@style/TextAppearance.Roomify.Secondary"
+                    style="@style/TextAppearance.Landlord.Body"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
@@ -86,10 +86,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    app:cardBackgroundColor="@color/surface_white"
-                    app:cardCornerRadius="20dp"
+                    app:cardBackgroundColor="@color/student_surface"
+                    app:cardCornerRadius="12dp"
                     app:cardElevation="0dp"
-                    app:strokeColor="@color/stroke_border"
+                    app:strokeColor="@color/student_border"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -101,12 +101,21 @@
                         <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/tilFullName"
                             style="@style/Widget.Roomify.TextInput"
+                            app:boxBackgroundMode="outline"
+                            app:boxBackgroundColor="@color/student_surface_elevated"
+                            app:boxStrokeColor="@color/student_primary"
+                            app:hintTextColor="@color/student_text_secondary"
+                            app:boxStrokeWidth="1dp"
+                            app:boxStrokeWidthFocused="2dp"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:hint="Họ và tên">
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/edtFullName"
+                                android:textColor="@color/student_text_primary"
+                                android:textColorHint="@color/student_text_secondary"
+                                android:fontFamily="@font/student_be_vietnam_regular"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:inputType="textPersonName|textCapWords"
@@ -118,6 +127,12 @@
                         <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/tilPhone"
                             style="@style/Widget.Roomify.TextInput"
+                            app:boxBackgroundMode="outline"
+                            app:boxBackgroundColor="@color/student_surface_elevated"
+                            app:boxStrokeColor="@color/student_primary"
+                            app:hintTextColor="@color/student_text_secondary"
+                            app:boxStrokeWidth="1dp"
+                            app:boxStrokeWidthFocused="2dp"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="14dp"
@@ -125,6 +140,9 @@
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/edtPhone"
+                                android:textColor="@color/student_text_primary"
+                                android:textColorHint="@color/student_text_secondary"
+                                android:fontFamily="@font/student_be_vietnam_regular"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:inputType="phone"
@@ -136,6 +154,12 @@
                         <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/tilIdentityNumber"
                             style="@style/Widget.Roomify.TextInput"
+                            app:boxBackgroundMode="outline"
+                            app:boxBackgroundColor="@color/student_surface_elevated"
+                            app:boxStrokeColor="@color/student_primary"
+                            app:hintTextColor="@color/student_text_secondary"
+                            app:boxStrokeWidth="1dp"
+                            app:boxStrokeWidthFocused="2dp"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="14dp"
@@ -143,6 +167,9 @@
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/edtIdentityNumber"
+                                android:textColor="@color/student_text_primary"
+                                android:textColorHint="@color/student_text_secondary"
+                                android:fontFamily="@font/student_be_vietnam_regular"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:inputType="text"
@@ -159,15 +186,15 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
-                    app:cardBackgroundColor="@color/surface_light"
-                    app:cardCornerRadius="16dp"
+                    app:cardBackgroundColor="@color/student_surface_elevated"
+                    app:cardCornerRadius="12dp"
                     app:cardElevation="0dp"
-                    app:strokeColor="@color/stroke_border"
+                    app:strokeColor="@color/student_border"
                     app:strokeWidth="1dp">
 
                     <TextView
                         android:id="@+id/tvVerificationWarning"
-                        style="@style/TextAppearance.Roomify.Secondary"
+                        style="@style/TextAppearance.Landlord.Body"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:padding="16dp"
@@ -184,7 +211,7 @@
             android:layout_width="44dp"
             android:layout_height="44dp"
             android:layout_gravity="center"
-            app:indicatorColor="@color/primary_blue" />
+            app:indicatorColor="@color/student_primary" />
 
         <LinearLayout
             android:id="@+id/errorContainer"
@@ -198,7 +225,7 @@
 
             <TextView
                 android:id="@+id/tvErrorMessage"
-                style="@style/TextAppearance.Roomify.Body"
+                style="@style/TextAppearance.Landlord.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -207,6 +234,8 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnRetry"
                 style="@style/Widget.Roomify.Button.Primary"
+                android:textColor="@color/student_text_on_primary"
+                app:backgroundTint="@color/student_primary"
                 android:layout_width="wrap_content"
                 android:layout_height="48dp"
                 android:layout_marginTop="16dp"
@@ -220,13 +249,15 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/surface_white"
+        android:background="@color/student_surface"
         android:elevation="8dp"
         android:padding="12dp">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSave"
             style="@style/Widget.Roomify.Button.Primary"
+            android:textColor="@color/student_text_on_primary"
+            app:backgroundTint="@color/student_primary"
             android:layout_width="match_parent"
             android:layout_height="54dp"
             android:text="Lưu thay đổi"

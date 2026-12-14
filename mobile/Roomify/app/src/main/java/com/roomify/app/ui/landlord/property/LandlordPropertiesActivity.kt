@@ -11,6 +11,8 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 
+import com.roomify.app.R
+import com.roomify.app.ui.landlord.LandlordBottomNavHelper
 import com.roomify.app.data.remote.api.LandlordPropertyApi
 import com.roomify.app.data.remote.common.ApiResult
 import com.roomify.app.data.remote.dto.landlord.PropertyResponse
@@ -98,6 +100,19 @@ class LandlordPropertiesActivity : AppCompatActivity() {
         setupRecyclerView()
         setupActions()
         setupScreenMode()
+        setupBottomNavigation()
+    }
+
+    private fun setupBottomNavigation() {
+        // Chế độ chọn khu trọ cho Phòng trọ không phải tab điều hướng chính.
+        binding.landlordNavigation.root.isVisible = !selectForRooms
+        if (!selectForRooms) {
+            LandlordBottomNavHelper.setup(
+                activity = this,
+                nav = binding.landlordNavigation,
+                selectedItemId = R.id.navLandlordProperties
+            )
+        }
     }
 
     private fun setupScreenMode() {

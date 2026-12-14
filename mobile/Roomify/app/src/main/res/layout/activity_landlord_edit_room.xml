@@ -5,7 +5,7 @@
     android:id="@+id/landlordEditRoomRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_bg">
+    android:background="@color/student_background">
 
     <LinearLayout
         android:id="@+id/headerContainer"
@@ -29,7 +29,7 @@
             android:contentDescription="Quay lại"
             android:padding="12dp"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/text_primary" />
+            app:tint="@color/student_text_primary" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -39,14 +39,14 @@
             android:orientation="vertical">
 
             <TextView
-                style="@style/TextAppearance.Roomify.Large"
+                style="@style/TextAppearance.Landlord.Title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Chỉnh sửa phòng" />
+                android:text="CHỈNH SỬA PHÒNG" />
 
             <TextView
                 android:id="@+id/tvPropertyName"
-                style="@style/TextAppearance.Roomify.Secondary"
+                style="@style/TextAppearance.Landlord.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
@@ -87,14 +87,15 @@
             android:paddingBottom="40dp">
 
             <TextView
-                style="@style/TextAppearance.Roomify.Section"
+                style="@style/TextAppearance.Landlord.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Thông tin phòng" />
+                android:text="THÔNG TIN PHÒNG" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilRoomNumber"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
@@ -102,6 +103,8 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtRoomNumber"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:maxLength="50" />
@@ -111,6 +114,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilTitle"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -118,6 +122,8 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtTitle"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:maxLength="255" />
@@ -127,6 +133,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilDescription"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -134,6 +141,8 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtDescription"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="110dp"
                     android:gravity="top|start"
@@ -142,15 +151,16 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
-                style="@style/TextAppearance.Roomify.Section"
+                style="@style/TextAppearance.Landlord.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="26dp"
-                android:text="Diện tích &amp; giá thuê" />
+                android:text="DIỆN TÍCH &amp; GIÁ THUÊ" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilArea"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
@@ -158,6 +168,8 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtArea"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="numberDecimal" />
@@ -167,6 +179,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilRentPrice"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -174,6 +187,8 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtRentPrice"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="numberDecimal" />
@@ -183,6 +198,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilDeposit"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -190,6 +206,8 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtDeposit"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="numberDecimal" />
@@ -197,14 +215,15 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
-                style="@style/TextAppearance.Roomify.Section"
+                style="@style/TextAppearance.Landlord.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="26dp"
-                android:text="Chi phí dịch vụ" />
+                android:text="CHI PHÍ DỊCH VỤ" />
 
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
@@ -212,6 +231,8 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtElectricity"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="numberDecimal" />
@@ -220,6 +241,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -227,6 +249,8 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtWater"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="numberDecimal" />
@@ -235,6 +259,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -242,6 +267,8 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtInternet"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="numberDecimal" />
@@ -250,6 +277,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -257,6 +285,8 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtServiceFee"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="numberDecimal" />
@@ -265,6 +295,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -272,6 +303,8 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtParkingFee"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="numberDecimal" />
@@ -279,15 +312,16 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
-                style="@style/TextAppearance.Roomify.Section"
+                style="@style/TextAppearance.Landlord.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="26dp"
-                android:text="Điều kiện thuê" />
+                android:text="ĐIỀU KIỆN THUÊ" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilMaxOccupants"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
@@ -295,6 +329,8 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtMaxOccupants"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="number" />
@@ -304,6 +340,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilGender"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -311,6 +348,8 @@
 
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/actGender"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="none" />
@@ -320,6 +359,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilAvailableFrom"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/student_primary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -327,6 +367,8 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtAvailableFrom"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_muted"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:focusable="false"
@@ -336,15 +378,15 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
-                style="@style/TextAppearance.Roomify.Section"
+                style="@style/TextAppearance.Landlord.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="26dp"
-                android:text="Tiện ích" />
+                android:text="TIỆN ÍCH" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSelectAmenities"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/Widget.Roomify.Student.Button"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="14dp"
@@ -353,7 +395,7 @@
 
             <TextView
                 android:id="@+id/tvSelectedAmenities"
-                style="@style/TextAppearance.Roomify.Secondary"
+                style="@style/TextAppearance.Landlord.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -361,11 +403,11 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSaveRoom"
-                style="@style/Widget.Roomify.Button.Primary"
+                style="@style/Widget.Roomify.Student.Button"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="30dp"
-                android:text="Lưu thay đổi"
+                android:text="LƯU THAY ĐỔI"
                 android:textAllCaps="false" />
 
         </LinearLayout>

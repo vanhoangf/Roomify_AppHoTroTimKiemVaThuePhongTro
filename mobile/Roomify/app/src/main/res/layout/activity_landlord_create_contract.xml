@@ -5,10 +5,11 @@
     android:id="@+id/createContractRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface_bg">
+    android:background="@color/student_background">
 
     <LinearLayout
         android:id="@+id/headerContainer"
+        android:background="@color/student_background_secondary"
         android:layout_width="0dp"
         android:layout_height="72dp"
         android:gravity="center_vertical"
@@ -27,10 +28,10 @@
             android:contentDescription="Quay lại"
             android:padding="12dp"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/text_primary" />
+            app:tint="@color/student_text_primary" />
 
         <TextView
-            style="@style/TextAppearance.Roomify.Large"
+            style="@style/TextAppearance.Landlord.Title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
@@ -55,7 +56,7 @@
             android:padding="20dp">
 
             <TextView
-                style="@style/TextAppearance.Roomify.Body"
+                style="@style/TextAppearance.Landlord.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Ngày bắt đầu, thời hạn thuê, tiền thuê và tiền cọc sẽ được lấy tự động từ yêu cầu thuê và thông tin phòng." />
@@ -64,10 +65,15 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:hint="Điều khoản hợp đồng">
+                android:hint="Điều khoản hợp đồng"
+                app:boxBackgroundMode="outline"
+                app:boxStrokeColor="@color/student_primary"
+                app:hintTextColor="@color/student_primary">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtTerms"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_secondary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="top"
@@ -81,10 +87,15 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:hint="URL file hợp đồng (không bắt buộc)">
+                android:hint="URL file hợp đồng (không bắt buộc)"
+                app:boxBackgroundMode="outline"
+                app:boxStrokeColor="@color/student_primary"
+                app:hintTextColor="@color/student_primary">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtContractFileUrl"
+                    android:textColor="@color/student_text_primary"
+                    android:textColorHint="@color/student_text_secondary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textUri"
@@ -95,6 +106,8 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCreateContract"
                 style="@style/Widget.Roomify.Button.Primary"
+                app:backgroundTint="@color/student_primary"
+                android:textColor="@color/student_text_on_primary"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
                 android:layout_marginTop="28dp"

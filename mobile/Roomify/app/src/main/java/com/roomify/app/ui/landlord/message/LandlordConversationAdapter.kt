@@ -131,9 +131,9 @@ class LandlordConversationAdapter(
                 ContextCompat.getColor(
                     context,
                     if (hasUnread) {
-                        R.color.primary_blue
+                        R.color.student_primary
                     } else {
-                        R.color.stroke_border
+                        R.color.student_border_subtle
                     }
                 )
 
@@ -149,9 +149,9 @@ class LandlordConversationAdapter(
                     ContextCompat.getColor(
                         context,
                         if (hasUnread) {
-                            R.color.surface_light
+                            R.color.student_surface
                         } else {
-                            R.color.surface_white
+                            R.color.student_surface
                         }
                     )
                 )
