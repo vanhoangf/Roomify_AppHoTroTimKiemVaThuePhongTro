@@ -34,6 +34,8 @@ class ChangePasswordActivity : AppCompatActivity() {
 
         const val EXTRA_FORCE_CHANGE_PASSWORD =
             "force_change_password"
+
+        const val EXTRA_SOURCE_LANDLORD = "source_landlord"
     }
 
     private var isForcedMode = false
@@ -47,7 +49,11 @@ class ChangePasswordActivity : AppCompatActivity() {
     private var passwordChanged = false
     override fun onCreate(savedInstanceState: Bundle?) {
 
-        setTheme(R.style.Theme_Roomify_Student)
+        val fromLandlord = intent.getBooleanExtra(EXTRA_SOURCE_LANDLORD, false)
+        setTheme(
+            if (fromLandlord) R.style.Theme_Roomify_Landlord
+            else R.style.Theme_Roomify_Student
+        )
 
         super.onCreate(savedInstanceState)
 
@@ -65,6 +71,9 @@ class ChangePasswordActivity : AppCompatActivity() {
         applyWindowInsets()
         setupRepository()
         setupPasswordMode()
+        if (fromLandlord && !isForcedMode) {
+            binding.tvScreenSubtitle.text = "LANDLORD / ACCOUNT SECURITY"
+        }
         setupListeners()
         setupPasswordStrength()
         setupBackNavigation()

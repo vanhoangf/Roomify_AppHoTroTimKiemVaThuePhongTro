@@ -379,6 +379,23 @@
                             android:layout_marginStart="18dp"
                             android:background="@color/student_border" />
 
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="18dp"
+                            android:background="@color/student_border_subtle" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnLandlordChangePassword"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:gravity="start|center_vertical"
+                            android:paddingHorizontal="18dp"
+                            android:text="Đổi mật khẩu"
+                            android:textAllCaps="false"
+                            android:textColor="@color/student_text_primary" />
+
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnMessages"
                             style="@style/Widget.Material3.Button.TextButton"

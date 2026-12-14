@@ -13,6 +13,7 @@ import androidx.lifecycle.lifecycleScope
 
 import com.bumptech.glide.Glide
 import com.roomify.app.R
+import com.roomify.app.ui.auth.ChangePasswordActivity
 import com.roomify.app.data.remote.api.LandlordContactSettingsApi
 import com.roomify.app.data.remote.api.UserApi
 import com.roomify.app.data.remote.common.ApiResult
@@ -255,6 +256,15 @@ class LandlordAccountActivity :
                     )
                 )
             }
+
+        binding.btnLandlordChangePassword.setOnClickListener {
+            // Dùng chung luồng bảo mật đã có, chỉ thay giao diện theo vai trò Landlord.
+            startActivity(
+                Intent(this, ChangePasswordActivity::class.java).apply {
+                    putExtra(ChangePasswordActivity.EXTRA_SOURCE_LANDLORD, true)
+                }
+            )
+        }
 
         binding.btnNotifications.setOnClickListener {
             startActivity(Intent(this, LandlordNotificationsActivity::class.java))
