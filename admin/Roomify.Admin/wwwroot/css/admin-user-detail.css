@@ -1,4 +1,4 @@
-﻿.user-detail-page {
+.user-detail-page {
     width: 100%;
     padding-bottom: 36px;
 }
@@ -941,3 +941,157 @@
             text-align: left;
         }
 }
+
+
+/* STAGE 05 — Identity dossier / Titanium Core V.03.
+   Không sửa dữ liệu, quyền hạn hoặc callback xác nhận. */
+.user-detail-page {--ud-bg:#19212c;--ud-raised:#24303d;--ud-edge:#39495a;--ud-text:#f3f6fa;--ud-sub:#bbc8d7;--ud-reactor:#ff8736;color:var(--ud-text);}
+.user-detail-page .ti-users-eyebrow {margin-bottom:10px;}
+.user-detail-page .detail-breadcrumb,.user-detail-page .detail-breadcrumb a {color:#becbd9;}
+.user-detail-page .detail-breadcrumb strong {color:#ffaf79;}
+.user-detail-page .detail-heading h1 {color:#f3f6fa;font-family:var(--titanium-font-hud,'Chakra Petch',sans-serif);}
+.user-detail-page .detail-heading p {color:#bac8d9;}
+.user-detail-page .detail-back-button,.user-detail-page .detail-primary-link {background:#322921;color:#ffb27c;border:1px solid #a46a44;border-radius:6px;}
+.user-detail-page .detail-back-button:hover,.user-detail-page .detail-primary-link:hover {background:#463023;color:#ffd2aa;}
+.user-detail-page .detail-profile-card,.user-detail-page .detail-card,.user-detail-page .detail-action-card,.user-detail-page .user-detail-error {background:linear-gradient(145deg,#202b37,#19212c);border:1px solid #39495a;box-shadow:0 12px 28px #0004;border-radius:8px;color:#f3f6fa;}
+.user-detail-page .detail-profile-card {border-top:2px solid #ff8736;}
+.user-detail-page .detail-avatar {background:#3c3028;color:#ffc49b;border:1px solid #925d39;}
+.user-detail-page .detail-name-row h2,.user-detail-page .detail-card-heading h2,.user-detail-page .detail-action-card h2,.user-detail-page .user-detail-error h1 {color:#f3f6fa;font-family:var(--titanium-font-hud,'Chakra Petch',sans-serif);}
+.user-detail-page .detail-profile-email,.user-detail-page .detail-profile-meta,.user-detail-page .detail-card-heading p,.user-detail-page .detail-action-card p,.user-detail-page .user-detail-error p {color:#bccada;}
+.user-detail-page .detail-profile-meta strong {color:#f3f6fa;}
+.user-detail-page .detail-role-student {background:#283c48;color:#a4daee;}
+.user-detail-page .detail-role-landlord {background:#403123;color:#ffba87;}
+.user-detail-page .detail-role-admin {background:#342e45;color:#d0bafa;}
+.user-detail-page .detail-status.active {background:#1f3b31;color:#89e7b9;}
+.user-detail-page .detail-status.locked {background:#402a30;color:#ff9ea5;}
+.user-detail-page .detail-info-row,.user-detail-page .verification-meta div {border-color:#3a4959;}
+.user-detail-page .detail-info-row > span,.user-detail-page .verification-meta span,.user-detail-page .verification-summary p,.user-detail-page .account-safe p {color:#b7c6d7;}
+.user-detail-page .detail-info-row strong,.user-detail-page .detail-info-row div,.user-detail-page .verification-summary h3,.user-detail-page .verification-meta strong,.user-detail-page .account-safe strong {color:#edf4fd;}
+.user-detail-page .detail-info-row a,.user-detail-page .document-link {color:#ffb17c;}
+.user-detail-page .document-link {background:#332c26;border:1px solid #76573d;border-radius:4px;}
+.user-detail-page .document-link:hover {background:#493427;color:#ffca9f;}
+.user-detail-page .detail-card-icon {border:1px solid #465568;border-radius:6px;}
+.user-detail-page .detail-card-icon.blue,.user-detail-page .detail-card-icon.teal {background:#273d48;color:#a9d6e9;}
+.user-detail-page .detail-card-icon.green {background:#254038;color:#8ce1bc;}
+.user-detail-page .detail-card-icon.red {background:#402930;color:#ff9ca5;}
+.user-detail-page .verification-summary,.user-detail-page .verification-empty,.user-detail-page .locked-summary,.user-detail-page .account-safe,.user-detail-page .detail-admin-notice,.user-detail-page .current-admin-note {background:#24303d;border:1px solid #415265;border-radius:6px;color:#dbe6f2;}
+.user-detail-page .detail-admin-notice p,.user-detail-page .detail-admin-notice div {color:#b9c9d8;}
+.user-detail-page .detail-alert.success {background:#203a30;border:1px solid #46775e;color:#a1eac6;}
+.user-detail-page .detail-alert.error,.user-detail-page .lock-reason-error {background:#432a30;border:1px solid #84515b;color:#ffc5c9;}
+.user-detail-page .detail-action-button {border-radius:6px;font-family:var(--titanium-font-hud,'Chakra Petch',sans-serif);}
+.user-detail-page .detail-action-button.verify,.user-detail-page .detail-action-button.unlock {background:#ff8736;color:#171c24;border:1px solid #ff8736;}
+.user-detail-page .detail-action-button.lock {background:#39272b;border:1px solid #bb6875;color:#ffa5ae;}
+.user-detail-page .detail-action-button.verify:hover,.user-detail-page .detail-action-button.unlock:hover {background:#ff9d5c;}
+.user-detail-page .detail-action-button.lock:hover {background:#553036;color:#ffd3d6;}
+.user-detail-page :is(a,button,textarea,input):focus-visible {outline:2px solid #ff8736;outline-offset:2px;}
+/* Modal nằm cuối View nên dùng scope theo class thay vì dựa vào .user-detail-page. */
+.admin-action-modal .modal-content {background:#1a2430;color:#f3f6fa;border:1px solid #596575;border-radius:9px;box-shadow:0 24px 70px #0009;}
+.admin-action-modal .modal-header,.admin-action-modal .modal-footer {background:#212d3a;border-color:#3d5061;}
+.admin-action-modal .modal-title {color:#f3f6fa;font-family:var(--titanium-font-hud,'Chakra Petch',sans-serif);}
+.admin-action-modal .modal-header p,.admin-action-modal small,.admin-action-modal .action-user-summary span,.admin-action-modal .action-confirm-text {color:#c0ccda;}
+.admin-action-modal .action-user-summary,.admin-action-modal .verify-confirm-summary {background:#263443;border:1px solid #415164;color:#ebf2fc;border-radius:5px;}
+.admin-action-modal .action-user-summary strong,.admin-action-modal .verify-confirm-summary strong,.admin-action-modal label,.admin-action-modal .verify-confirm-summary span {color:#f1f6fd;}
+.admin-action-modal textarea {background:#101720;color:#f3f6fa;border:1px solid #556579;border-radius:6px;color-scheme:dark;}
+.admin-action-modal textarea::placeholder {color:#a3b1c1;opacity:1;}
+.admin-action-modal textarea:focus {background:#111a25;color:#fff;border-color:#ff8736;box-shadow:0 0 0 3px #ff873633;}
+.admin-action-modal .btn-close {filter:invert(1) grayscale(1);opacity:.8;}
+.admin-action-modal .modal-cancel-button {background:#2b3948;border:1px solid #566679;color:#e8eef7;}
+.admin-action-modal .modal-primary-button,.admin-action-modal .modal-success-button {background:#ff8736;color:#141a21;border:1px solid #ff8736;}
+.admin-action-modal .modal-danger-button {background:#a74453;color:#fff;border:1px solid #bd6470;}
+@media(max-width:650px){.user-detail-page .detail-profile-card,.user-detail-page .detail-card,.user-detail-page .detail-action-card {padding:18px;}}
+@media(prefers-reduced-motion:reduce){.admin-action-modal * {transition:none!important;}}
+
+
+/* 05.1 — Correct selector: .admin-action-modal IS the .modal-content element.
+   Scoped to existing Bootstrap dialogs, no changes to forms or event handlers. */
+.modal-content.admin-action-modal {
+    background: #19232f;
+    color: #f1f5fa;
+    border: 1px solid #53677b;
+    border-radius: 10px;
+    box-shadow: 0 28px 70px rgba(0,0,0,.7);
+    overflow: hidden;
+}
+.modal-content.admin-action-modal .modal-header,
+.modal-content.admin-action-modal .modal-footer {
+    background: #233140;
+    border-color: #46596c;
+}
+.modal-content.admin-action-modal .modal-body {
+    background: #19232f;
+    color: #e9f0f9;
+}
+.modal-content.admin-action-modal .modal-title,
+.modal-content.admin-action-modal .action-user-summary strong,
+.modal-content.admin-action-modal .verify-confirm-summary strong {
+    color: #fff;
+}
+.modal-content.admin-action-modal .modal-header p,
+.modal-content.admin-action-modal .action-user-summary span,
+.modal-content.admin-action-modal .action-confirm-text,
+.modal-content.admin-action-modal small {
+    color: #c2cfdd;
+}
+.modal-content.admin-action-modal .action-user-summary,
+.modal-content.admin-action-modal .verify-confirm-summary > div {
+    background: #2a3949;
+    border: 1px solid #496075;
+    border-radius: 6px;
+}
+.modal-content.admin-action-modal .verify-confirm-summary span,
+.modal-content.admin-action-modal label {
+    color: #dbe5f2;
+}
+.modal-content.admin-action-modal textarea {
+    background: #101923;
+    color: #f5f8fd;
+    border: 1px solid #65778a;
+    color-scheme: dark;
+}
+.modal-content.admin-action-modal textarea::placeholder {color: #b5c4d3;opacity:1;}
+.modal-content.admin-action-modal textarea:focus {background:#101923;color:#fff;border-color:#ff8736;box-shadow:0 0 0 3px #ff873633;}
+.modal-content.admin-action-modal .btn-close {filter: invert(1) grayscale(1);opacity:.9;}
+.modal-content.admin-action-modal .modal-cancel-button {background:#304052;border:1px solid #74859a;color:#f4f7fa;}
+.modal-content.admin-action-modal .modal-primary-button,
+.modal-content.admin-action-modal .modal-success-button {background:#ff8736;border:1px solid #ff8736;color:#161b23;}
+.modal-content.admin-action-modal .modal-danger-button {background:#b44758;border:1px solid #db8290;color:white;}
+/* Verification metadata: remove the old near-white tiles, preserve content. */
+.user-detail-page .verification-meta {border-top-color:#43566b;}
+.user-detail-page .verification-meta div {
+    background:#293747;
+    border:1px solid #496075;
+    border-radius:7px;
+    min-width:0;
+}
+.user-detail-page .verification-meta span {color:#bed0e2;font-size:11px;}
+.user-detail-page .verification-meta strong {color:#f4f8fd;font-size:12px;overflow-wrap:anywhere;}
+.user-detail-page .verification-summary h3 {color:#f4f8fd;}
+.user-detail-page .verification-summary p {color:#bfd0e0;}
+.user-detail-page .verification-icon.verified {background:#214537;color:#8af0bc;}
+.user-detail-page .verification-icon.pending {background:#4a3422;color:#ffba75;}
+@media(max-width:560px) {
+  .user-detail-page .verification-meta {grid-template-columns:1fr;}
+  .modal-content.admin-action-modal .modal-body {padding:16px;}
+}
+
+/* 06 - Admin Password Reset: chỉ áp dụng trong user detail. */
+.user-detail-page .detail-action-button.reset-password {
+    border: 1px solid #ff8736;
+    background: rgba(255,135,54,.12);
+    color: #ffad72;
+}
+.ti-reset-modal.modal-content { background: #1b2633; color: #f3f6fa; border: 1px solid #526073; }
+.ti-reset-modal .modal-header, .ti-reset-modal .modal-footer { background: #202d3b; border-color: #344657; }
+.ti-reset-modal .modal-body { background: #17212d; color: #e3eaf3; }
+.ti-reset-modal .modal-title { color: #f3f6fa; }
+.ti-reset-modal .modal-header p, .ti-reset-help { color: #b4c3d3; }
+.ti-reset-summary { display: grid; gap: 5px; background: #263544; border: 1px solid #405264; border-radius: 8px; padding: 14px; margin-bottom: 18px; }
+.ti-reset-summary strong { color: #fff; } .ti-reset-summary span { color: #d5deea; overflow-wrap: anywhere; }
+.ti-reset-label { display: block; font-weight: 600; color: #f1f5fa; margin-bottom: 8px; }
+.ti-reset-label span { color: #ff8736; }
+.ti-reset-textarea { display: block; width: 100%; padding: 12px; border: 1px solid #526375; border-radius: 8px; background: #0f1722; color: #fff; resize: vertical; }
+.ti-reset-textarea::placeholder { color: #9caec2; }
+.ti-reset-textarea:focus { outline: 2px solid #ff8736; outline-offset: 1px; }
+.ti-reset-confirm { display: flex; align-items: start; gap: 10px; margin: 14px 0; color: #eef3f8; }
+.ti-reset-confirm input { accent-color: #ff8736; margin-top: 5px; }
+.ti-reset-help { line-height: 1.5; font-size: .88rem; }

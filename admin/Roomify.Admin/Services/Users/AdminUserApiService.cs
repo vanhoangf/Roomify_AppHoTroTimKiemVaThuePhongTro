@@ -1,4 +1,4 @@
-﻿using System.Net.Http.Json;
+using System.Net.Http.Json;
 using Roomify.Admin.Models.Common;
 using Roomify.Admin.Models.Users;
 
@@ -205,6 +205,35 @@ public class AdminUserApiService
             cancellationToken);
     }
 
+
+    public async Task<ApiResult<AdminPasswordResetResponseDto>> RequestPasswordResetAsync(
+        long userId, string reason, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var client = _httpClientFactory.CreateClient("RoomifyAdminApi");
+            var response = await client.PostAsJsonAsync(
+                $"api/admin/users/{userId}/reset-password",
+                new AdminPasswordResetRequestDto
+                {
+                    IdentityConfirmed = true,
+                    Reason = reason.Trim()
+                }, cancellationToken);
+            if (!response.IsSuccessStatusCode)
+                return await ReadFailureAsync<AdminPasswordResetResponseDto>(
+                    response, "Không thể gửi yêu cầu đặt lại mật khẩu.", cancellationToken);
+            var data = await response.Content.ReadFromJsonAsync<AdminPasswordResetResponseDto>(
+                cancellationToken: cancellationToken);
+            return data is null
+                ? ApiResult<AdminPasswordResetResponseDto>.Failure("API trả về dữ liệu không hợp lệ.")
+                : ApiResult<AdminPasswordResetResponseDto>.Success(data);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Gửi reset thất bại cho UserId {UserId}.", userId);
+            return ApiResult<AdminPasswordResetResponseDto>.Failure("Không thể kết nối API đặt lại mật khẩu.");
+        }
+    }
 
     private async Task<ApiResult<AdminUserDto>> SendGetUserAsync(
         string url,

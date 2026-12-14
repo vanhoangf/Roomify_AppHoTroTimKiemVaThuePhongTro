@@ -1,4 +1,4 @@
-﻿.statistics-page {
+.statistics-page {
     width: 100%;
     padding-bottom: 40px;
 }
@@ -738,4 +738,235 @@
     .statistics-chart-container-large {
         height: 240px;
     }
+}
+
+
+/* ===============================================================
+   ROOMIFY ADMIN / TITANIUM CORE V.03 / STEP 10
+   Chỉ đổi giao diện; không thay đổi binding hoặc luồng xử lý.
+   =============================================================== */
+
+.statistics-page{--ti-card:#1B2633;--ti-panel:#253444;--ti-border:#425267;--ti-text:#F3F7FC;--ti-muted:#BCCDDE;--ti-orange:#FF8736;color:var(--ti-text);}
+.statistics-page .statistics-heading h1,.statistics-page .statistics-section-heading h2,.statistics-page .statistics-chart-heading h3{color:var(--ti-text);font-family:'Chakra Petch','Be Vietnam Pro',sans-serif;}
+.statistics-page .statistics-breadcrumb,.statistics-page .statistics-breadcrumb span,.statistics-page .statistics-heading p,.statistics-page .statistics-section-heading p,.statistics-page .statistics-chart-heading p{color:var(--ti-muted);}
+.statistics-page .statistics-breadcrumb strong{color:#FFAD73;}
+.statistics-page .statistics-period-label strong{color:var(--ti-text);}
+.statistics-page .statistics-period-label span,.statistics-page .statistics-period-label small{color:var(--ti-muted);}
+.statistics-page .statistics-range-card,.statistics-page .statistics-overview-card,.statistics-page .statistics-breakdown-card,.statistics-page .statistics-chart-card{background:var(--ti-card);border:1px solid var(--ti-border);color:var(--ti-text);}
+.statistics-page .statistics-overview-card.revenue,.statistics-page .statistics-chart-card.revenue-chart-card{background:linear-gradient(135deg,#243443,#1B2633);}
+.statistics-page .statistics-range-tabs{background:#253444;border:1px solid var(--ti-border);}
+.statistics-page .statistics-range-tabs a{background:#253444;color:var(--ti-muted);}
+.statistics-page .statistics-range-tabs a.active{background:var(--ti-orange);color:#151A20;}
+.statistics-page .statistics-custom-range input{background:#121C27;color:var(--ti-text);border:1px solid var(--ti-border);color-scheme:dark;}
+.statistics-page .statistics-custom-range input:focus{border-color:var(--ti-orange);outline:2px solid rgba(255,135,54,.18);}
+.statistics-page .statistics-custom-range label,.statistics-page .statistics-custom-range > span{color:var(--ti-muted);}
+.statistics-page .statistics-custom-range button{background:var(--ti-orange);color:#141920;border-color:var(--ti-orange);}
+.statistics-page .statistics-overview-card > strong,.statistics-page .statistics-period-grid strong,.statistics-page .statistics-card-heading h2,.statistics-page .statistics-chart-heading h3{color:var(--ti-text);}
+.statistics-page .statistics-overview-card small,.statistics-page .statistics-kpi-top > span,.statistics-page .statistics-period-grid span,.statistics-page .statistics-period-grid small,.statistics-page .statistics-card-heading p,.statistics-page .statistics-chart-label{color:var(--ti-muted);}
+.statistics-page .statistics-period-grid article{background:#253444;border:1px solid #3E5064;color:var(--ti-text);}
+.statistics-page .statistics-status-list > div{background:#253444;color:var(--ti-text);border-color:var(--ti-border);}
+.statistics-page .statistics-status-list strong{color:var(--ti-text);}
+.statistics-page .statistics-chart-container,.statistics-page .statistics-chart-container-large{background:#1B2633;}
+.statistics-page .statistics-chart-summary{background:#253444;color:var(--ti-text);}
+.statistics-page .statistics-chart-summary span{color:var(--ti-muted);}
+.statistics-page .statistics-chart-summary strong{color:var(--ti-text);}
+.statistics-page .statistics-state{background:var(--ti-card);color:var(--ti-muted);}
+.statistics-page .statistics-state h2{color:var(--ti-text);}
+.statistics-page .statistics-state a{background:var(--ti-orange);color:#151A20;}
+
+
+/* ROOMIFY ADMIN 10.3 — Statistics Range & Breakdown Visual Polish */
+/* Giới hạn tại trang Thống kê. Giữ nguyên Razor, API và các phép tính. */
+.statistics-page .statistics-heading {
+    gap: 20px;
+}
+.statistics-page .statistics-period-label {
+    min-width: 230px;
+    max-width: 100%;
+    padding: 13px 17px;
+    border: 1px solid #46576a;
+    border-left: 3px solid #ff8736;
+    border-radius: 10px;
+    background: linear-gradient(120deg, #233242 0%, #192633 100%);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .13);
+    color: #f3f7fc;
+    text-align: left;
+}
+.statistics-page .statistics-period-label > span {
+    color: #bfcfe0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .035em;
+}
+.statistics-page .statistics-period-label > strong {
+    display: block;
+    margin: 7px 0 5px;
+    color: #fff0e3;
+    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: normal;
+}
+.statistics-page .statistics-period-label > small {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border: 1px solid rgba(255, 135, 54, .38);
+    border-radius: 5px;
+    background: rgba(255, 135, 54, .13);
+    color: #ffb581;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Bộ ba thẻ phân bố: tiêu đề rõ, số tổng nổi bật, hàng dữ liệu dễ đọc. */
+.statistics-page .statistics-breakdown-grid {
+    gap: 16px;
+    align-items: stretch;
+}
+.statistics-page .statistics-breakdown-card {
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid #3c4e60;
+    border-radius: 12px;
+    background: linear-gradient(155deg, #1e2c3a 0%, #182431 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
+}
+.statistics-page .statistics-card-heading {
+    min-height: 67px;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #3d4e60;
+}
+.statistics-page .statistics-card-heading h2 {
+    margin: 0;
+    color: #f5f8fc;
+    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+.statistics-page .statistics-card-heading p {
+    margin: 6px 0 0;
+    color: #b9cadd;
+    font-size: 11px;
+    line-height: 1.4;
+}
+.statistics-page .statistics-card-heading > strong {
+    flex-shrink: 0;
+    min-width: 46px;
+    padding: 7px 10px;
+    border: 1px solid rgba(255, 135, 54, .30);
+    border-radius: 8px;
+    background: rgba(255, 135, 54, .12);
+    color: #ffab70;
+    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.statistics-page .statistics-status-list {
+    display: grid;
+    gap: 7px;
+    margin-top: 13px;
+}
+.statistics-page .statistics-status-list > div {
+    min-height: 43px;
+    padding: 9px 12px;
+    border: 1px solid #3b4e60;
+    border-radius: 8px;
+    background: #253646;
+    grid-template-columns: 10px minmax(0, 1fr) auto;
+    gap: 11px;
+    transition: background-color .18s ease, border-color .18s ease;
+}
+.statistics-page .statistics-status-list > div:last-child {
+    border-bottom: 1px solid #3b4e60;
+}
+.statistics-page .statistics-status-list > div:hover {
+    border-color: #60738a;
+    background: #2b3d4f;
+}
+.statistics-page .statistics-status-list > div > span:nth-child(2) {
+    min-width: 0;
+    color: #e0e9f3;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+.statistics-page .statistics-status-list strong {
+    color: #fff6ed;
+    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.statistics-page .statistics-status-list .statistics-dot {
+    width: 9px;
+    height: 9px;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, .035);
+}
+@media (max-width: 950px) {
+    .statistics-page .statistics-period-label { min-width: 210px; }
+    .statistics-page .statistics-breakdown-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+    .statistics-page .statistics-period-label { width: 100%; min-width: 0; }
+    .statistics-page .statistics-breakdown-card { padding: 15px; }
+    .statistics-page .statistics-card-heading h2 { font-size: 16px; }
+}
+
+/* =========================================================
+   10.4 — Biểu đồ xu hướng: cột chính + ba biểu đồ nhỏ.
+   Chỉ tác động khu vực biểu đồ, không thay đổi KPI hoặc filter.
+   ========================================================= */
+.statistics-page .statistics-charts-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+}
+.statistics-page .statistics-chart-card {
+    padding: 20px;
+    border: 1px solid #3D5063;
+    border-radius: 12px;
+    background: #1B2633;
+    min-width: 0;
+}
+.statistics-page .statistics-chart-card.revenue-chart-card {
+    grid-column: 1 / -1;
+    border-top: 2px solid #FF8736;
+    background: linear-gradient(150deg,#223242,#1B2633);
+}
+.statistics-page .statistics-chart-heading {
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 72px;
+    border-bottom-color: #405166;
+}
+.statistics-page .statistics-chart-heading h3 {font-size: 15px; line-height: 1.45;}
+.statistics-page .statistics-chart-heading p {font-size: 11px; color: #BFCFDE; line-height: 1.6;}
+.statistics-page .statistics-chart-label {color:#FFAC74; font-size:10px; letter-spacing:.11em;}
+.statistics-page .statistics-chart-summary {flex-shrink:0; background:#293B4B; border:1px solid #43586B; min-width:90px;}
+.statistics-page .statistics-chart-summary span {font-size:10px; color:#BFCFDE;}
+.statistics-page .statistics-chart-summary strong {font-size:14px; color:#F5F8FC; white-space:nowrap;}
+.statistics-page .statistics-chart-container {height:215px;}
+.statistics-page .statistics-chart-container-large {height:300px;}
+.statistics-page .statistics-chart-container,
+.statistics-page .statistics-chart-container-large {border-radius:8px; background:#182430; padding:10px 8px 4px;}
+@media(max-width:1200px){
+    .statistics-page .statistics-charts-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .statistics-page .statistics-chart-card:last-child {grid-column:1/-1;}
+}
+@media(max-width:950px){
+    .statistics-page .statistics-charts-grid {grid-template-columns:1fr;}
+    .statistics-page .statistics-chart-card:last-child {grid-column:auto;}
+}
+@media(max-width:600px){
+    .statistics-page .statistics-chart-heading {flex-direction:column;}
+    .statistics-page .statistics-chart-summary {width:100%; text-align:left;}
+    .statistics-page .statistics-chart-container {height:230px;}
+    .statistics-page .statistics-chart-container-large {height:250px;}
 }

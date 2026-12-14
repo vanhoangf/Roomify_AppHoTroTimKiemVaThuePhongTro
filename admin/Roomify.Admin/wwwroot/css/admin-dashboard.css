@@ -1,4 +1,4 @@
-﻿/* =========================================================
+/* =========================================================
    DASHBOARD PAGE
    Figma geometry:
    Sidebar: 256px
@@ -735,4 +735,156 @@
     .account-summary-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+}
+
+
+/* ==========================================================
+   STAGE 04 — ADMIN COMMAND CENTER / DASHBOARD
+   Only the Dashboard view. No change to data, routes, forms or APIs.
+   Specificity deliberately overrides the previous light dashboard skin.
+   ========================================================== */
+body.admin-body .dashboard-page {
+    --dc-panel: #151e29;
+    --dc-panel-raised: #1c2734;
+    --dc-border: #344252;
+    --dc-text: #eef3fa;
+    --dc-muted: #a9b9ca;
+    --dc-orange: #ff8736;
+    --dc-orange-soft: rgba(255,135,54,.12);
+    color: var(--dc-text);
+    max-width: 1740px;
+    margin: 0 auto;
+}
+body.admin-body .dashboard-heading {
+    min-height: 112px;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 17px 22px;
+    background: linear-gradient(105deg,rgba(255,135,54,.09),transparent 54%),#111923;
+    border: 1px solid var(--dc-border);
+    border-left: 3px solid var(--dc-orange);
+    border-radius: 4px 14px 14px 4px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+body.admin-body .dashboard-system-label {
+    display:flex;align-items:center;gap:9px;
+    color:var(--dc-orange);font:700 10px/1.5 'Chakra Petch',sans-serif;
+    letter-spacing:.13em;margin:6px 0 8px;
+}
+body.admin-body .dashboard-system-label span {
+    width:8px;height:8px;display:inline-block;transform:rotate(45deg);
+    background:var(--dc-orange);box-shadow:0 0 0 4px rgba(255,135,54,.12);
+}
+body.admin-body .dashboard-heading h1 {color:var(--dc-text);font:700 clamp(24px,2.2vw,32px)/1.2 'Chakra Petch',sans-serif;letter-spacing:.025em;}
+body.admin-body .dashboard-heading p,body.admin-body .dashboard-breadcrumb {color:var(--dc-muted);}
+body.admin-body .dashboard-command-actions {display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:flex-end;}
+body.admin-body .dashboard-command-link {
+    display:inline-flex;align-items:center;gap:12px;min-height:40px;
+    padding:9px 13px;border:1px solid #506072;background:#1a2531;
+    border-radius:5px;color:#e9f0f8;text-decoration:none;
+    white-space:nowrap;font:600 12px/1.3 'Chakra Petch',sans-serif;
+    transition:border-color .17s,background-color .17s;
+}
+body.admin-body .dashboard-command-link span {color:var(--dc-orange);font-size:16px;}
+body.admin-body .dashboard-command-link:hover {background:#293747;border-color:var(--dc-orange);color:#fff;}
+body.admin-body .dashboard-command-link--primary {background:var(--dc-orange);border-color:var(--dc-orange);color:#141820;}
+body.admin-body .dashboard-command-link--primary span {color:#141820;}
+body.admin-body .dashboard-command-link--primary:hover {background:#ff9e56;color:#141820;}
+body.admin-body .dashboard-command-link:focus-visible,body.admin-body .dashboard-retry:focus-visible {outline:3px solid rgba(255,135,54,.6);outline-offset:3px;}
+body.admin-body .dashboard-kpi-grid {gap:16px;margin-bottom:18px;}
+body.admin-body .dashboard-page .kpi-card,
+body.admin-body .dashboard-page .dashboard-card,
+body.admin-body .dashboard-page .dashboard-state {
+    background:linear-gradient(158deg,rgba(255,255,255,.025),transparent 75%),var(--dc-panel);
+    border:1px solid var(--dc-border);
+    border-radius:10px;
+    color:var(--dc-text);
+    box-shadow:0 14px 34px rgba(0,0,0,.15);
+}
+body.admin-body .dashboard-page .kpi-card {
+    height:auto;min-height:169px;padding:19px 21px 17px;position:relative;overflow:hidden;
+    border-top:2px solid #677589;
+}
+body.admin-body .dashboard-page .kpi-card:nth-child(1) {border-top-color:#ff8736;}
+body.admin-body .dashboard-page .kpi-card:nth-child(2) {border-top-color:#4cbeb3;}
+body.admin-body .dashboard-page .kpi-card:nth-child(3) {border-top-color:#8e98ec;}
+body.admin-body .dashboard-page .kpi-card:nth-child(4) {border-top-color:#ef8188;}
+body.admin-body .dashboard-page .kpi-card:after {
+    content:'';position:absolute;right:-24px;bottom:-30px;width:90px;height:90px;
+    border:1px solid rgba(255,255,255,.05);transform:rotate(45deg);pointer-events:none;
+}
+body.admin-body .dashboard-page .kpi-card:hover {transform:translateY(-2px);border-color:#677589;box-shadow:0 20px 36px rgba(0,0,0,.26);}
+body.admin-body .dashboard-page .kpi-card-header {color:#bbc9d8;font:600 12px/1.45 'Be Vietnam Pro',sans-serif;}
+body.admin-body .dashboard-page .kpi-icon {border-radius:7px;background:var(--dc-orange-soft);color:var(--dc-orange);}
+body.admin-body .dashboard-page .kpi-icon.blue {background:rgba(255,135,54,.12);color:#ffae71;}
+body.admin-body .dashboard-page .kpi-icon.teal {background:rgba(76,190,179,.12);color:#65d2c6;}
+body.admin-body .dashboard-page .kpi-icon.indigo {background:rgba(142,152,236,.12);color:#a4aeff;}
+body.admin-body .dashboard-page .kpi-icon.red {background:rgba(239,129,136,.12);color:#ff969c;}
+body.admin-body .dashboard-page .kpi-value {margin-top:10px;color:#f7f8fa;font:700 clamp(25px,2vw,34px)/1.15 'Chakra Petch',sans-serif;letter-spacing:.01em;}
+body.admin-body .dashboard-page .kpi-meta {background:#253343;color:#c0ccda;border:1px solid #3a4a5c;border-radius:4px;font-size:10px;white-space:normal;}
+body.admin-body .dashboard-page .kpi-meta.success {background:rgba(82,195,158,.1);color:#78ddbb;border-color:rgba(82,195,158,.3);}
+body.admin-body .dashboard-page .kpi-meta.warning {background:rgba(255,177,85,.1);color:#ffd09b;border-color:rgba(255,177,85,.32);}
+body.admin-body .dashboard-main-grid {gap:18px;margin-bottom:18px;}
+body.admin-body .dashboard-detail-grid {gap:18px;}
+body.admin-body .dashboard-page .dashboard-card {padding:22px 23px;min-width:0;}
+body.admin-body .dashboard-page .dashboard-card-header {border-bottom:1px solid var(--dc-border);}
+body.admin-body .dashboard-page .dashboard-card-header h2 {color:#f4f7fb;font:700 17px/1.4 'Chakra Petch',sans-serif;letter-spacing:.02em;}
+body.admin-body .dashboard-page .dashboard-card-header p {color:var(--dc-muted);font-size:11px;}
+body.admin-body .dashboard-page .dashboard-tag {background:var(--dc-orange-soft);border:1px solid rgba(255,135,54,.3);border-radius:4px;color:#ffb77f;}
+body.admin-body .dashboard-page .horizontal-stat-label {color:#cad5e2;font-size:12px;}
+body.admin-body .dashboard-page .horizontal-stat-label strong,
+body.admin-body .dashboard-page .account-summary-grid strong,
+body.admin-body .dashboard-page .chart-legend strong,
+body.admin-body .dashboard-page .metric-row strong {color:#f1f5fc;font-family:'Chakra Petch',sans-serif;}
+body.admin-body .dashboard-page .horizontal-stat-track {background:#303e4c;height:9px;}
+body.admin-body .dashboard-page .horizontal-stat-track span {background:linear-gradient(90deg,#ff8736,#ffb677);}
+body.admin-body .dashboard-page .horizontal-stat.landlord .horizontal-stat-track span {background:linear-gradient(90deg,#35a99a,#75e0cf);}
+body.admin-body .dashboard-page .horizontal-stat small {color:var(--dc-muted);font-size:10px;}
+body.admin-body .dashboard-page .account-summary-grid {margin-top:24px;}
+body.admin-body .dashboard-page .account-summary-grid > div {background:var(--dc-panel-raised);border:1px solid #374758;border-radius:6px;}
+body.admin-body .dashboard-page .account-summary-grid span {color:#b4c4d4;font-size:10px;}
+body.admin-body .dashboard-page .account-summary-grid strong {font-size:21px;}
+body.admin-body .dashboard-page .dashboard-donut {background:conic-gradient(#ff8736 0deg var(--published),#f3b766 var(--published) var(--pending),#ef7f8c var(--pending) var(--rejected),#435363 var(--rejected) 360deg);box-shadow:0 0 0 9px rgba(255,135,54,.035);}
+body.admin-body .dashboard-page .dashboard-donut::after {background:#192432;}
+body.admin-body .dashboard-page .donut-center strong {color:#fff;font-family:'Chakra Petch',sans-serif;}
+body.admin-body .dashboard-page .donut-center span {color:#b9c7d7;}
+body.admin-body .dashboard-page .legend-dot.published {background:#ff8736;}
+body.admin-body .dashboard-page .legend-dot.pending {background:#f3b766;}
+body.admin-body .dashboard-page .legend-dot.rejected {background:#ef7f8c;}
+body.admin-body .dashboard-page .legend-dot.other {background:#435363;}
+body.admin-body .dashboard-page .chart-legend > div {color:#bdcbd9;font-size:11px;}
+body.admin-body .dashboard-page .metric-row {border-bottom-color:#354454;}
+body.admin-body .dashboard-page .metric-row span {color:#b8c6d5;font-size:11px;}
+body.admin-body .dashboard-page .metric-percent {border:1px solid rgba(82,195,158,.25);border-radius:4px;background:rgba(82,195,158,.13);color:#82e5be!important;}
+body.admin-body .dashboard-page .mini-stat {border:1px solid #405062;border-radius:6px;}
+body.admin-body .dashboard-page .mini-stat.warning {background:rgba(243,183,102,.09);color:#ffcd8b;border-color:rgba(243,183,102,.24);}
+body.admin-body .dashboard-page .mini-stat.success {background:rgba(82,195,158,.09);color:#88e1c5;border-color:rgba(82,195,158,.24);}
+body.admin-body .dashboard-page .mini-stat.muted {background:#202d3c;color:#bfccd9;}
+body.admin-body .dashboard-page .payment-total span {color:#b8c6d5;font-size:11px;}
+body.admin-body .dashboard-page .payment-total strong {color:#ffad6f;font:700 clamp(22px,2vw,29px)/1.3 'Chakra Petch',sans-serif;overflow-wrap:anywhere;}
+body.admin-body .dashboard-page .payment-meta {border-top-color:#354454;color:#b9c8d8;font-size:10px;flex-wrap:wrap;}
+body.admin-body .dashboard-page .dashboard-state {padding:36px 24px;min-height:350px;}
+body.admin-body .dashboard-page .dashboard-state-icon {background:var(--dc-orange-soft);color:#ff9d5b;border-radius:9px;}
+body.admin-body .dashboard-page .dashboard-state-icon.error {background:rgba(239,129,136,.12);color:#ff969c;}
+body.admin-body .dashboard-page .dashboard-state h2 {color:#f4f7fb;font:700 22px/1.3 'Chakra Petch',sans-serif;}
+body.admin-body .dashboard-page .dashboard-state p {color:#bfcbd8;font-size:12px;max-width:460px;overflow-wrap:anywhere;}
+body.admin-body .dashboard-page .dashboard-retry {background:var(--dc-orange);color:#111820;border:1px solid var(--dc-orange);border-radius:5px;font-weight:700;}
+body.admin-body .dashboard-page .dashboard-retry:hover {background:#ffa15e;color:#111820;}
+@media(max-width:1260px) {
+    body.admin-body .dashboard-heading {flex-wrap:wrap;}
+    body.admin-body .dashboard-command-actions {justify-content:flex-start;}
+    body.admin-body .dashboard-page .account-summary-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:600px) {
+    body.admin-body .dashboard-heading {padding:18px 16px;align-items:flex-start;}
+    body.admin-body .dashboard-command-actions {width:100%;}
+    body.admin-body .dashboard-command-link {flex:1;justify-content:center;min-width:90px;font-size:11px;}
+    body.admin-body .dashboard-page .kpi-card {min-height:144px;padding:15px;}
+    body.admin-body .dashboard-page .dashboard-card {padding:18px 15px;}
+    body.admin-body .dashboard-page .dashboard-system-label {font-size:9px;letter-spacing:.035em;}
+    body.admin-body .dashboard-page .dashboard-main-grid,body.admin-body .dashboard-page .dashboard-detail-grid {gap:14px;}
+}
+@media(prefers-reduced-motion:reduce) {
+    body.admin-body .dashboard-page .kpi-card,body.admin-body .dashboard-command-link {transition:none;}
+    body.admin-body .dashboard-page .kpi-card:hover {transform:none;}
 }

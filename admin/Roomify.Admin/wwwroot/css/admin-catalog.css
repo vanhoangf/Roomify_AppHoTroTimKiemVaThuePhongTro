@@ -1,4 +1,4 @@
-﻿.catalog-page {
+.catalog-page {
     width: 100%;
     padding-bottom: 40px;
 }
@@ -908,4 +908,188 @@ input[type="checkbox"]:checked + input[type="hidden"] + .catalog-switch {
     .catalog-search {
         grid-column: auto;
     }
+}
+
+/* =========================================================
+   ROOMIFY ADMIN / TITANIUM CORE V.03 — CATALOG
+   Chỉ thay đổi giao diện. Giữ nguyên ID, biểu mẫu và nghiệp vụ.
+   ========================================================= */
+.catalog-page {
+    --cat-bg: #111923;
+    --cat-card: #1c2632;
+    --cat-card-raised: #243241;
+    --cat-border: #405166;
+    --cat-text: #f5f8fc;
+    --cat-muted: #c1cfdf;
+    --cat-orange: #ff8736;
+    color: var(--cat-text);
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+.catalog-page .catalog-heading h1,
+.catalog-page .catalog-table-header h2,
+.catalog-page .catalog-state h2,
+.catalog-page .catalog-kpi-card > strong {
+    color: var(--cat-text);
+    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+}
+.catalog-page .catalog-breadcrumb,
+.catalog-page .catalog-heading p,
+.catalog-page .catalog-kpi-card > span,
+.catalog-page .catalog-kpi-card small,
+.catalog-page .catalog-table-header p,
+.catalog-page .catalog-table-header > span,
+.catalog-page .catalog-state p {
+    color: var(--cat-muted);
+}
+.catalog-page .catalog-breadcrumb strong { color: var(--cat-orange); }
+.catalog-page .catalog-breadcrumb span { color: #8c9db0; }
+.catalog-page .catalog-add-button,
+.catalog-page .catalog-filter-button {
+    background: var(--cat-orange);
+    border: 1px solid var(--cat-orange);
+    color: #191c22;
+    font-weight: 700;
+    cursor: pointer;
+}
+.catalog-page .catalog-add-button:hover,
+.catalog-page .catalog-filter-button:hover,
+.catalog-modal .catalog-modal-save:hover { background: #ffa15d; color: #14181d; }
+.catalog-page .catalog-main-tabs a,
+.catalog-page .catalog-main-tabs button,
+.catalog-page .catalog-kpi-card,
+.catalog-page .catalog-filter-card,
+.catalog-page .catalog-table-card,
+.catalog-page .catalog-state {
+    background: var(--cat-card);
+    border: 1px solid var(--cat-border);
+    color: var(--cat-text);
+    box-shadow: 0 7px 22px rgba(0,0,0,.12);
+}
+.catalog-page .catalog-main-tabs a:hover,
+.catalog-page .catalog-main-tabs a.active {
+    border-color: var(--cat-orange);
+    background: #2a2c30;
+}
+.catalog-page .catalog-main-tabs a.active { box-shadow: inset 3px 0 0 var(--cat-orange); }
+.catalog-page .catalog-main-tabs strong,
+.catalog-page .catalog-name-cell strong,
+.catalog-page .catalog-location-cell strong,
+.catalog-page .catalog-kpi-card > strong.green,
+.catalog-page .catalog-kpi-card > strong.red { color: var(--cat-text); }
+.catalog-page .catalog-main-tabs small,
+.catalog-page .catalog-name-cell span,
+.catalog-page .catalog-location-cell span,
+.catalog-page .catalog-coordinate span,
+.catalog-page .catalog-icon-url,
+.catalog-page .catalog-empty-value { color: var(--cat-muted); }
+.catalog-page .catalog-tab-icon,
+.catalog-page .catalog-item-icon,
+.catalog-page .catalog-item-icon.amenity,
+.catalog-page .catalog-item-icon.university,
+.catalog-page .catalog-state-icon {
+    background: rgba(255,135,54,.12);
+    border: 1px solid rgba(255,135,54,.28);
+    color: var(--cat-orange);
+}
+.catalog-page .catalog-filter-row input,
+.catalog-page .catalog-filter-row select,
+.catalog-modal .catalog-text-input,
+.catalog-modal .catalog-select-input {
+    background: #111c28;
+    color: #f5f8fc;
+    border: 1px solid #516277;
+    color-scheme: dark;
+}
+.catalog-page .catalog-search input::placeholder,
+.catalog-modal .catalog-text-input::placeholder { color: #aebfd1; opacity: 1; }
+.catalog-page .catalog-search svg { fill: #b9c8da; }
+.catalog-page .catalog-filter-row select option,
+.catalog-modal .catalog-select-input option { background: #172331; color: #f5f8fc; }
+.catalog-page .catalog-filter-row input:focus,
+.catalog-page .catalog-filter-row select:focus,
+.catalog-modal .catalog-text-input:focus,
+.catalog-modal .catalog-select-input:focus {
+    outline: none;
+    border-color: var(--cat-orange, #ff8736);
+    box-shadow: 0 0 0 3px rgba(255,135,54,.18);
+}
+.catalog-page .catalog-reset-button,
+.catalog-modal .catalog-modal-cancel {
+    background: #2a3849;
+    color: #f5f8fc;
+    border-color: #54667c;
+}
+.catalog-page .catalog-reset-button:hover,
+.catalog-modal .catalog-modal-cancel:hover { background: #37485b; color: #fff; }
+.catalog-page .catalog-table-header { border-bottom-color: var(--cat-border); }
+.catalog-page .catalog-table th {
+    background: #273646;
+    color: #e3ecf7;
+    border-bottom-color: var(--cat-border);
+    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    font-size: 10px;
+    letter-spacing: .02em;
+}
+.catalog-page .catalog-table td {
+    background: transparent;
+    color: #e9f0f9;
+    border-bottom-color: #3c4d60;
+}
+.catalog-page .catalog-table tbody tr:nth-child(even) { background: #202d3a; }
+.catalog-page .catalog-table tbody tr.catalog-inactive-row { background: #30252b; }
+.catalog-page .catalog-table tbody tr:hover,
+.catalog-page .catalog-table tbody tr.catalog-inactive-row:hover { background: #304153; }
+.catalog-page .catalog-id { color: #ffa15d; }
+.catalog-page .catalog-status.active { background: #193d33; color: #9de5c4; }
+.catalog-page .catalog-status.inactive { background: #492931; color: #ffb1bf; }
+.catalog-page .catalog-action-button { background: #273748; color: #e1ebf5; border: 1px solid #485b70; }
+.catalog-page .catalog-action-button:hover,
+.catalog-page .catalog-action-button[aria-expanded="true"] { background: #384a5e; color: var(--cat-orange); }
+.catalog-page .catalog-action-menu {
+    background: #1b2734;
+    border-color: #526278;
+    box-shadow: 0 15px 32px rgba(0,0,0,.38);
+}
+.catalog-page .catalog-action-menu .dropdown-item { color: #eef4fb; background: transparent; }
+.catalog-page .catalog-action-menu .dropdown-item:hover,
+.catalog-page .catalog-action-menu .dropdown-item:focus { background: #324357; color: #fff; }
+.catalog-page .catalog-action-menu .dropdown-item.danger { color: #ffb1bf; }
+.catalog-page .catalog-action-menu .dropdown-item.success { color: #9de5c4; }
+.catalog-page .catalog-action-menu .dropdown-divider { border-top-color: #485a70; }
+.catalog-page .catalog-state-icon.error { background: #492931; color: #ffb1bf; border-color: #7a4652; }
+.catalog-page .catalog-alert.success { background: #15372d; border-color: #376d55; color: #b7f0d0; }
+.catalog-page .catalog-alert.error { background: #44262e; border-color: #91505c; color: #ffc0c8; }
+
+/* Bootstrap modal dùng class catalog-modal trên chính .modal-content. */
+.modal-content.catalog-modal {
+    background: #1c2632;
+    border: 1px solid #516277;
+    color: #f5f8fc;
+    box-shadow: 0 22px 68px rgba(0,0,0,.55);
+}
+.catalog-modal .modal-header,
+.catalog-modal .modal-footer { background: #243241; border-color: #44556b; }
+.catalog-modal .modal-body { background: #1c2632; color: #eef4fb; }
+.catalog-modal .modal-title { color: #f6f8fc; font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif; }
+.catalog-modal .modal-header p,
+.catalog-modal .catalog-field-help,
+.catalog-modal .catalog-switch-row small { color: #c1cfdf; }
+.catalog-modal .catalog-field-label,
+.catalog-modal .catalog-switch-row strong { color: #edf4fb; }
+.catalog-modal .catalog-field-label span,
+.catalog-modal .catalog-field-error { color: #ffb1bf; }
+.catalog-modal .catalog-switch-row { background: #243241; border-color: #4a5b70; }
+.catalog-modal .catalog-switch { background: #65758a; }
+.catalog-modal .catalog-switch-row input[type="checkbox"]:checked + input[type="hidden"] + .catalog-switch { background: #ff8736; }
+.catalog-modal .catalog-switch-row input[type="checkbox"]:focus-visible ~ .catalog-switch { outline: 2px solid #ff8736; outline-offset: 3px; }
+.catalog-modal .catalog-select-input:disabled { background: #263341; color: #acbdcf; }
+.catalog-modal .catalog-modal-save { background: #ff8736; color: #191c22; font-weight: 700; }
+.catalog-modal .btn-close { filter: invert(1) grayscale(1); opacity: .9; }
+.catalog-modal .btn-close:hover { opacity: 1; }
+.catalog-modal .catalog-text-input.is-invalid-field { border-color: #ff9aa8; }
+
+@media (max-width: 650px) {
+    .catalog-page .catalog-table-card { max-width: 100%; }
+    .catalog-page .catalog-table-wrapper { overflow-x: auto; }
+    .catalog-page .catalog-main-tabs a { min-width: 0; }
 }

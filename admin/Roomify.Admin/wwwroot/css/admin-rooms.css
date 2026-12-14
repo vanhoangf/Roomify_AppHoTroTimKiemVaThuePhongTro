@@ -1,4 +1,4 @@
-﻿.rooms-page {
+.rooms-page {
     width: 100%;
     padding-bottom: 36px;
 }
@@ -939,3 +939,100 @@
         grid-column: auto;
     }
 }
+
+/* =========================================================
+   ROOMIFY ADMIN / TITANIUM CORE V.03 — STAGE 07
+   Chỉ thay đổi giao diện; giữ nguyên ViewModel, binding và route.
+   ========================================================= */
+.rooms-page {
+    --room-panel: #1b2531;
+    --room-raised: #222e3b;
+    --room-inset: #101923;
+    --room-line: #344659;
+    --room-text: #f2f5fa;
+    --room-muted: #b3c1d1;
+    --room-orange: #ff8736;
+    color: var(--room-text);
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+.rooms-page .rooms-heading h1 { color:var(--room-text); font-family:'Chakra Petch',sans-serif; letter-spacing:.02em; }
+.rooms-page .rooms-breadcrumb, .rooms-page .rooms-heading p { color:var(--room-muted); }
+.rooms-page .rooms-breadcrumb strong { color:var(--room-orange); }
+.rooms-page .rooms-status-tabs,
+.rooms-page .rooms-kpi-card,
+.rooms-page .rooms-filter-card,
+.rooms-page .rooms-table-card,
+.rooms-page .rooms-state {
+    color:var(--room-text); background:var(--room-panel); border:1px solid var(--room-line);
+    box-shadow:0 9px 22px rgba(0,0,0,.12);
+}
+.rooms-page .rooms-kpi-card { border-top:2px solid var(--room-orange); }
+.rooms-page .rooms-status-tabs a { color:var(--room-muted); }
+.rooms-page .rooms-status-tabs a:hover { background:var(--room-raised); color:var(--room-text); }
+.rooms-page .rooms-status-tabs a.active,
+.rooms-page .rooms-status-tabs a.active.pending { background:rgba(255,135,54,.15);color:var(--room-orange); }
+.rooms-page .status-tab-count { background:var(--room-orange); color:#161b23; }
+.rooms-page .rooms-kpi-top, .rooms-page .rooms-kpi-footer,
+.rooms-page .rooms-filter-bottom, .rooms-page .rooms-table-footer,
+.rooms-page .rooms-state p { color:var(--room-muted); }
+.rooms-page .rooms-kpi-card strong,
+.rooms-page .rooms-kpi-card .rooms-kpi-value,
+.rooms-page .rooms-kpi-card .rooms-kpi-number,
+.rooms-page .rooms-result-info, .rooms-page .rooms-result-info strong,
+.rooms-page .rooms-state h2 { color:var(--room-text); }
+.rooms-page .rooms-filter-bottom strong,
+.rooms-page .rooms-active-filter { background:rgba(255,135,54,.12);color:#ffc29c; }
+.rooms-page .rooms-search input,
+.rooms-page .rooms-filter-select,
+.rooms-page .rooms-page-size select,
+.rooms-page .rooms-reset-button,
+.rooms-page .rooms-secondary-button {
+    background:var(--room-inset);border:1px solid var(--room-line);color:var(--room-text);
+}
+.rooms-page .rooms-search input::placeholder { color:#a2b1c4;opacity:1; }
+.rooms-page .rooms-filter-select option, .rooms-page .rooms-page-size option { background:var(--room-inset);color:var(--room-text); }
+.rooms-page .rooms-search input:focus,
+.rooms-page .rooms-filter-select:focus,
+.rooms-page .rooms-page-size select:focus { border-color:var(--room-orange); outline:2px solid rgba(255,135,54,.22);outline-offset:0; }
+.rooms-page .rooms-filter-button,.rooms-page .rooms-retry { background:var(--room-orange);color:#151b23; font-weight:700; }
+.rooms-page .rooms-filter-button:hover,.rooms-page .rooms-retry:hover { background:#ffa367;color:#151b23; }
+.rooms-page .rooms-reset-button:hover,.rooms-page .rooms-secondary-button:hover { color:var(--room-orange);border-color:var(--room-orange); }
+.rooms-page .rooms-table { color:var(--room-text); }
+.rooms-page .rooms-table thead th { background:#263341;color:#dae5f0;border-color:var(--room-line); }
+.rooms-page .rooms-table tbody tr,
+.rooms-page .rooms-table tbody tr:nth-child(even) { background:var(--room-panel); }
+.rooms-page .rooms-table tbody tr:nth-child(odd) { background:#17212c; }
+.rooms-page .rooms-table tbody tr:hover,
+.rooms-page .rooms-table tbody tr.pending-review-row:hover { background:#293442; }
+.rooms-page .rooms-table tbody tr.pending-review-row {background:#282a2a;}
+.rooms-page .rooms-table td {border-color:var(--room-line);color:var(--room-text);}
+.rooms-page .room-main-info strong,
+.rooms-page .room-landlord strong,
+.rooms-page .room-price,
+.rooms-page .room-area,
+.rooms-page .room-date { color:var(--room-text) !important; }
+.rooms-page .room-main-info small,
+.rooms-page .room-main-info span,
+.rooms-page .room-landlord small,
+.rooms-page .room-price small { color:var(--room-muted); }
+.rooms-page .room-icon { background:rgba(255,135,54,.14);color:var(--room-orange); }
+.rooms-page .room-action-button {color:var(--room-muted);background:var(--room-raised);border-color:var(--room-line);}
+.rooms-page .room-action-button:hover {background:rgba(255,135,54,.13);color:var(--room-orange);}
+.rooms-page .room-action-menu { background:var(--room-raised);border:1px solid var(--room-line);color:var(--room-text); }
+.rooms-page .room-action-menu a,
+.rooms-page .room-action-menu button {color:var(--room-text);}
+.rooms-page .room-action-menu a:hover,
+.rooms-page .room-action-menu button:hover {color:var(--room-orange);background:#303d4b;}
+.rooms-page .rooms-pagination a,
+.rooms-page .rooms-pagination span {background:var(--room-inset);color:var(--room-muted);border-color:var(--room-line);}
+.rooms-page .rooms-pagination .active,
+.rooms-page .rooms-pagination a.active {background:var(--room-orange);color:#151b23;}
+.rooms-page .listing-status,.rooms-page .availability-status {border:1px solid transparent;font-weight:650;}
+.rooms-page .listing-draft,.rooms-page .listing-hidden { background:#343d4e;color:#d7e1ee; }
+.rooms-page .listing-pending,.rooms-page .availability-reserved {background:#4a351e;color:#ffd49b;}
+.rooms-page .listing-published,.rooms-page .availability-available {background:#183f34;color:#83efb7;}
+.rooms-page .listing-rejected {background:#4d2834;color:#ffb0bc;}
+.rooms-page .availability-rented {background:#253e53;color:#b2dfff;}
+.rooms-page .review-needed-label {color:#ffc286;}
+.rooms-page .rooms-state-icon {background:rgba(255,135,54,.12);color:var(--room-orange);}
+@media(max-width:850px){.rooms-page .rooms-status-tabs {display:flex;overflow-x:auto;max-width:100%;flex-wrap:nowrap;}.rooms-page .rooms-status-tabs a{white-space:nowrap;}}

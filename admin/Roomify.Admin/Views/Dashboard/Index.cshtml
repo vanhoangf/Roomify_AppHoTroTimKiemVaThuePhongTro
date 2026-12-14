@@ -1,4 +1,4 @@
-﻿@model Roomify.Admin.Models.Dashboard.DashboardViewModel
+@model Roomify.Admin.Models.Dashboard.DashboardViewModel
 
 @{
     ViewData["Title"] = "Dashboard";
@@ -26,13 +26,12 @@
                 <span>›</span>
                 Dashboard
             </div>
-
             <h1>
                 Tổng quan hệ thống
             </h1>
 
             <p>
-                Theo dõi hoạt động, số liệu thống kê và các mục cần kiểm duyệt trong ngày.
+                Theo dõi hoạt động, số liệu thống kê và các mục cần kiểm duyệt.
             </p>
 
         </div>
@@ -389,7 +388,8 @@
 
                     <div class="donut-wrap">
 
-                        <div class="dashboard-donut"
+                        <div class="dashboard-donut" role="img"
+                             aria-label="Tổng @data.TotalRooms phòng: @data.PublishedRooms đã đăng, @data.PendingRooms chờ duyệt, @data.RejectedRooms từ chối và @Model.OtherRoomStatuses trạng thái khác"
                              style="
                             --published:@publishedDegree.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)deg;
                             --pending:@pendingDegree.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)deg;

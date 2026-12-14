@@ -1,4 +1,4 @@
-﻿.report-detail-page {
+.report-detail-page {
     width: 100%;
     padding-bottom: 40px;
 }
@@ -988,3 +988,125 @@
         grid-template-columns: 1fr;
     }
 }
+/* =============================================================
+   ROOMIFY ADMIN / TITANIUM CORE V.03 — GIAI ĐOẠN 09
+   Override có phạm vi: giữ nguyên MVC, form, route và hành động.
+   ============================================================= */
+
+.report-detail-page {color:#EDF3FA; font-family:'Be Vietnam Pro',system-ui,sans-serif;}
+.report-detail-page .report-detail-heading h1 {color:#F5F7FA; font-family:'Chakra Petch',sans-serif; letter-spacing:.01em;}
+.report-detail-page .report-detail-heading p,
+.report-detail-page .report-detail-breadcrumb,
+.report-detail-page .report-detail-breadcrumb a {color:#AEBFD0;}
+.report-detail-page .report-detail-breadcrumb strong {color:#FFAC70;}
+.report-detail-page .report-summary-card,
+.report-detail-page .report-detail-main,
+.report-detail-page .report-detail-sidebar,
+.report-detail-page .report-detail-card,
+.report-detail-page .report-side-card,
+.report-detail-page .report-card,
+.report-detail-page .report-detail-error,
+.report-detail-page .report-action-card,
+.report-detail-page .report-action-preview,
+.report-detail-page .report-alert-card {background:#1C2632; color:#EDF3FA; border-color:#39495B;}
+.report-detail-page .report-reason-box,
+.report-detail-page .report-description-box,
+.report-detail-page .reported-room-box,
+.report-detail-page .reporter-profile,
+.report-detail-page .admin-note-box,
+.report-detail-page .report-processing-list,
+.report-detail-page .report-processing-list > div,
+.report-detail-page .report-side-info,
+.report-detail-page .report-side-info > div,
+.report-detail-page .report-action-preview,
+.report-detail-page .report-reject-preview,
+.report-detail-page .report-resolve-preview,
+.report-detail-page .report-already-processed,
+.report-detail-page .report-pending-state {background:#253342; color:#EDF3FA; border-color:#415367;}
+.report-detail-page .report-decision-modal textarea {background:#121D28; color:#EDF3FA; border-color:#46576B;}
+.report-detail-page .report-detail-back,
+.report-detail-page .decision-cancel-button,
+.report-detail-page .view-room-link {background:#263340; color:#F1F5FA; border-color:#526176;}
+.report-detail-page .report-summary-card h2,
+.report-detail-page .report-card-heading h2,
+.report-detail-page .report-side-heading h2,
+.report-detail-page .report-reason-box strong,
+.report-detail-page .reported-room-main strong,
+.report-detail-page .reporter-profile strong,
+.report-detail-page .report-side-info strong {color:#F2F7FC;}
+.report-detail-page .report-summary-meta,
+.report-detail-page .report-card-heading p,
+.report-detail-page .report-reason-box span,
+.report-detail-page .report-description-box span,
+.report-detail-page .report-description-box p,
+.report-detail-page .report-pending-state p,
+.report-detail-page .reporter-profile span,
+.report-detail-page .report-side-info span,
+.report-detail-page .report-processing-list span {color:#B8C7D8;}
+.report-detail-page input::placeholder, .report-detail-page textarea::placeholder {color:#9EADBF; opacity:1;}
+.report-detail-page input:focus, .report-detail-page select:focus, .report-detail-page textarea:focus {outline:2px solid #FF8736; outline-offset:1px; border-color:#FF8736;}
+.report-detail-page select option {background:#182330;color:#F1F5FA;}
+.report-detail-page a:focus-visible, .report-detail-page button:focus-visible {outline:2px solid #FF8736; outline-offset:3px;}
+
+ .report-detail-page .detail-report-status-open, .report-detail-page .needs-action {background:#4c361f;color:#ffd098}
+.report-detail-page .detail-report-status-resolved {background:#173d33;color:#a6efd0}
+.report-detail-page .detail-report-status-rejected {background:#49252f;color:#ffc3ca}
+.report-detail-page .report-code {background:#33404d;color:#bde4ff}
+.report-decision-modal .modal-content {background:#1b2531;color:#eff4fb;border:1px solid #465568}
+.report-decision-modal .modal-header, .report-decision-modal .modal-body, .report-decision-modal .modal-footer {background:#1b2531;color:#eff4fb;border-color:#405064}
+.report-decision-modal .modal-title, .report-decision-modal .decision-report-summary strong, .report-decision-modal .resolve-info-box strong, .report-decision-modal .reject-info-box strong {color:#f4f7fb}
+.report-decision-modal .modal-header p, .report-decision-modal .decision-report-summary small, .report-decision-modal .resolve-info-box p, .report-decision-modal .reject-info-box p, .report-decision-modal .decision-note-footer {color:#c4cedb}
+.report-decision-modal .decision-report-summary, .report-decision-modal .resolve-info-box, .report-decision-modal .reject-info-box {background:#253443;border:1px solid #405064;color:#f4f7fb}
+.report-decision-modal textarea {background:#111b26;color:#f3f7fb;border:1px solid #526477}
+.report-decision-modal textarea::placeholder {color:#9cacc0;opacity:1}
+.report-decision-modal .decision-note-label, .report-decision-modal .decision-note-label span {color:#e5edf7}
+.report-decision-modal .decision-cancel-button {background:#2b3949;color:#f4f7fb;border-color:#566579}
+
+/* =========================================================
+   09.1 — Report details: contrast fixes / Titanium Core V.03
+   ========================================================= */
+.report-detail-page .report-processing-list,
+.report-detail-page .report-processing-list > div,
+.report-detail-page .report-side-info,
+.report-detail-page .report-side-info > div,
+.report-detail-page .admin-note-box,
+.report-detail-page .report-reason-box,
+.report-detail-page .report-description-box {
+    background:#243241;
+    border-color:#405166;
+    color:#F1F5FB;
+}
+.report-detail-page .report-processing-list > div,
+.report-detail-page .report-side-info > div {border-bottom-color:#435468;}
+.report-detail-page .report-processing-list span,
+.report-detail-page .report-side-info span,
+.report-detail-page .admin-note-box span {color:#C2D0E0;}
+.report-detail-page .report-processing-list strong,
+.report-detail-page .report-side-info strong,
+.report-detail-page .admin-note-box p,
+.report-detail-page .report-reason-box strong,
+.report-detail-page .report-description-box strong {color:#F5F8FC;}
+.report-detail-page .admin-note-box.rejected {
+    background:#352832;border-color:#8B5264;
+}
+.report-detail-page .report-detail-alert.error {background:#422B35;color:#FFD6DF;border-color:#945566;}
+.report-detail-page .report-detail-alert.error > span {background:#603747;color:#FFE2E9;}
+.report-detail-page .report-detail-error {background:#1C2632;border-color:#405166;}
+.report-detail-page .report-detail-error h1 {color:#F4F7FC;}
+.report-detail-page .report-detail-error p {color:#BECCDE;}
+.report-detail-page .report-detail-primary-link {background:#FF8736;color:#171B20;}
+.report-detail-page .report-detail-back {background:#263544;color:#F3F7FC;border-color:#506177;}
+.report-detail-page .report-detail-back:hover {background:#34465A;color:#FFFFFF;}
+.report-detail-page .report-reason-box span,
+.report-detail-page .report-description-box span,
+.report-detail-page .report-description-box p {color:#C9D5E5;}
+/* Modal nằm ngoài root .report-detail-page, nên dùng selector riêng. */
+.report-decision-modal .modal-content,
+.report-decision-modal .modal-header,
+.report-decision-modal .modal-body,
+.report-decision-modal .modal-footer {background:#1C2632;color:#F3F7FC;border-color:#405166;}
+.report-decision-modal .decision-report-summary,
+.report-decision-modal .resolve-info-box,
+.report-decision-modal .reject-info-box {background:#263544;color:#F3F7FC;border-color:#45566B;}
+.report-decision-modal textarea {background:#101B27;color:#F3F7FC;border-color:#52657A;}
+.report-decision-modal .decision-cancel-button {background:#2C3C4D;color:#F3F7FC;border-color:#52657A;}

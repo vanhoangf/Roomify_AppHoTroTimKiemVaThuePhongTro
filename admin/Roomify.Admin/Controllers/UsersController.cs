@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -222,6 +222,34 @@ public class UsersController : Controller
     // ============================================================
     // LOCK USER
     // ============================================================
+
+    // Admin chỉ yêu cầu gửi liên kết; không được nhận mật khẩu hoặc token.
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> RequestPasswordReset(
+        long id, string reason, bool identityConfirmed,
+        string? returnUrl = null, CancellationToken cancellationToken = default)
+    {
+        if (id <= 0) return RedirectToAction(nameof(Index));
+        if (!identityConfirmed || string.IsNullOrWhiteSpace(reason) ||
+            reason.Trim().Length is < 10 or > 500)
+        {
+            TempData["ErrorMessage"] = "Cần xác nhận danh tính và nhập lý do từ 10 đến 500 ký tự.";
+            return RedirectToAction(nameof(Details), new { id, returnUrl });
+        }
+        var result = await _userService.RequestPasswordResetAsync(id, reason, cancellationToken);
+        if (!result.IsSuccess && result.StatusCode == 401)
+        {
+            HttpContext.Session.Clear();
+            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            return RedirectToAction("Login", "Auth");
+        }
+        TempData[result.IsSuccess ? "SuccessMessage" : "ErrorMessage"] =
+            result.IsSuccess
+                ? "Đã gửi liên kết đặt lại mật khẩu đến email đã xác minh (hiệu lực 20 phút)."
+                : result.Message ?? "Không thể đặt lại mật khẩu.";
+        return RedirectToAction(nameof(Details), new { id, returnUrl });
+    }
 
     [HttpPost]
     [ValidateAntiForgeryToken]

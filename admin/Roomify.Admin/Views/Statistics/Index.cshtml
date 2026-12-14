@@ -1,4 +1,4 @@
-﻿@using System.Text.Json
+@using System.Text.Json
 @model Roomify.Admin.Models.Statistics.AdminStatisticsViewModel
 
 @{
@@ -44,7 +44,7 @@
 }
 
 
-<div class="statistics-page">
+<div class="statistics-page" data-chart-range="@Model.Range">
 
     <!-- =====================================================
          HEADER
@@ -825,7 +825,7 @@
                 </h2>
 
                 <p>
-                    Phân tích dữ liệu theo từng ngày trong khoảng thời gian đang chọn.
+                    Doanh thu và số lượng phát sinh theo thời gian; dữ liệu năm được tổng hợp theo tháng.
                 </p>
 
             </div>

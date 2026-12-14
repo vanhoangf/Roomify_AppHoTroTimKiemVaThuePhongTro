@@ -1,4 +1,4 @@
-﻿@using System.Security.Claims
+@using System.Security.Claims
 
 @{
     var displayName =
@@ -25,7 +25,7 @@
     <button type="button"
             class="sidebar-toggle"
             id="sidebarToggle"
-            aria-label="Mở menu">
+            aria-label="Mở menu quản trị" aria-controls="adminSidebar" aria-expanded="false">
 
         <svg viewBox="0 0 24 24"
              aria-hidden="true">
@@ -36,6 +36,15 @@
 
     </button>
 
+
+    <!-- Titanium Command Center: nhãn nhận diện topbar, không thay đổi route -->
+    <div class="ti-command-title" aria-label="Admin Command Center">
+        <span class="ti-command-led" aria-hidden="true"></span>
+        <div class="ti-command-copy">
+            <strong>ADMIN COMMAND CENTER</strong>
+            <small>ROOMIFY // TITANIUM CORE V.03</small>
+        </div>
+    </div>
 
     <!-- ACCOUNT -->
 

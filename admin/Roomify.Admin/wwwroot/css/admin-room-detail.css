@@ -1,4 +1,4 @@
-﻿.room-detail-page {
+.room-detail-page {
     width: 100%;
     padding-bottom: 40px;
 }
@@ -1354,3 +1354,203 @@
         height: 260px;
     }
 }
+
+/* =========================================================
+   ROOMIFY ADMIN / TITANIUM CORE V.03 — STAGE 07
+   Modal và trạng thái giữ nguyên hành vi Bootstrap/POST.
+   ========================================================= */
+.room-detail-page, .room-review-modal {
+    --detail-panel:#1b2531;--detail-raised:#24313f;--detail-inset:#101923;
+    --detail-line:#344659;--detail-text:#f2f5fa;--detail-muted:#b3c1d1;
+    --detail-accent:#ff8736;
+    color:var(--detail-text);font-family:'Be Vietnam Pro',sans-serif;
+}
+.room-detail-page .room-detail-heading h1,
+.room-detail-page .room-summary-card h2 {color:var(--detail-text);font-family:'Chakra Petch',sans-serif;}
+.room-detail-page .room-detail-breadcrumb,
+.room-detail-page .room-detail-heading p,
+.room-detail-page .room-summary-sub,
+.room-detail-page .room-summary-price span,
+.room-detail-page .room-summary-price small {color:var(--detail-muted);}
+.room-detail-page .room-detail-breadcrumb strong {color:var(--detail-accent);}
+.room-detail-page .room-detail-breadcrumb a {color:var(--detail-muted);}
+.room-detail-page .room-detail-breadcrumb a:hover {color:var(--detail-accent);}
+.room-detail-page .room-summary-card,
+.room-detail-page .detail-section,
+.room-detail-page .detail-side-card,
+.room-detail-page .room-detail-error {
+    background:var(--detail-panel);border:1px solid var(--detail-line);color:var(--detail-text);
+}
+.room-detail-page .room-summary-card {border-top:2px solid var(--detail-accent);}
+.room-detail-page .room-summary-price strong {color:var(--detail-accent);}
+.room-detail-page .room-detail-back,
+.room-detail-page .review-action-preview button {background:var(--detail-inset);color:var(--detail-text);border-color:var(--detail-line);}
+.room-detail-page .room-detail-back:hover {color:var(--detail-accent);border-color:var(--detail-accent);}
+.room-detail-page .section-heading,
+.room-detail-page .side-card-heading {border-color:var(--detail-line);color:var(--detail-text);}
+.room-detail-page .section-heading h2,
+.room-detail-page .side-card-heading h2,
+.room-detail-page .section-heading h3,
+.room-detail-page .side-card-heading h3 {color:var(--detail-text);}
+.room-detail-page .section-count, .room-detail-page .report-count,
+.room-detail-page .room-code {background:rgba(255,135,54,.13);color:#ffbc8d;}
+.room-detail-page .room-spec-card,
+.room-detail-page .rent-highlight,
+.room-detail-page .amenity-item,
+.room-detail-page .room-description-box,
+.room-detail-page .property-description-box,
+.room-detail-page .related-report,
+.room-detail-page .interaction-note,
+.room-detail-page .landlord-side-box,
+.room-detail-page .location-info,
+.room-detail-page .side-rejection-box,
+.room-detail-page .review-checklist,
+.room-detail-page .review-action-preview,
+.room-detail-page .simple-empty,
+.room-detail-page .gallery-empty,
+.room-detail-page .room-thumbnail,
+.room-detail-page .room-primary-image {
+    background:var(--detail-raised);border-color:var(--detail-line);color:var(--detail-text);
+}
+.room-detail-page .room-cost-grid > *,
+.room-detail-page .interaction-grid > *,
+.room-detail-page .property-overview,
+.room-detail-page .property-stat-row {border-color:var(--detail-line);color:var(--detail-text);}
+.room-detail-page .detail-section strong,
+.room-detail-page .detail-side-card strong,
+.room-detail-page .room-spec-card strong,
+.room-detail-page .rent-highlight strong,
+.room-detail-page .room-description-box strong,
+.room-detail-page .property-description-box strong {color:var(--detail-text);}
+.room-detail-page .detail-section p,
+.room-detail-page .detail-side-card p,
+.room-detail-page .room-spec-card span,
+.room-detail-page .amenity-item span,
+.room-detail-page .room-description-box p,
+.room-detail-page .property-description-box p {color:var(--detail-muted);}
+.room-detail-page .room-detail-listing-status.status-draft,
+.room-detail-page .room-detail-listing-status.status-hidden {background:#343d4e;color:#d7e1ee;}
+.room-detail-page .room-detail-listing-status.status-pending {background:#4a351e;color:#ffd49b;}
+.room-detail-page .room-detail-listing-status.status-published {background:#183f34;color:#83efb7;}
+.room-detail-page .room-detail-listing-status.status-rejected {background:#4d2834;color:#ffb0bc;}
+.room-detail-page .room-detail-availability.availability-available {background:#183f34;color:#83efb7;}
+.room-detail-page .room-detail-availability.availability-reserved {background:#4a351e;color:#ffd49b;}
+.room-detail-page .room-detail-availability.availability-rented {background:#253e53;color:#b2dfff;}
+.room-detail-page .room-detail-alert.success {background:#14392e;color:#aaf1ca;border-color:#276f52;}
+.room-detail-page .room-detail-alert.error {background:#44242e;color:#ffc3ca;border-color:#8c3d4d;}
+.room-detail-page .room-detail-error h1 {color:var(--detail-text);}
+.room-detail-page .room-detail-error p {color:var(--detail-muted);}
+.room-detail-page .room-detail-primary-link {background:var(--detail-accent);color:#131a22;}
+/* Bootstrap modal có .modal-content.room-review-modal trên cùng một phần tử. */
+.modal-content.room-review-modal {background:#1b2531;border:1px solid #425366;color:#f2f5fa;box-shadow:0 22px 65px rgba(0,0,0,.55);}
+.room-review-modal .modal-header,.room-review-modal .modal-footer {background:#24313f;border-color:#344659;}
+.room-review-modal .modal-body {background:#1b2531;color:#f2f5fa;}
+.room-review-modal .modal-title {color:#f2f5fa;font-family:'Chakra Petch',sans-serif;}
+.room-review-modal .modal-header p,
+.room-review-modal .review-room-summary span,
+.room-review-modal .reject-reason-footer {color:#b3c1d1;}
+.room-review-modal .btn-close {filter:invert(1) grayscale(1);opacity:.85;}
+.room-review-modal .review-room-summary {background:#101923;border:1px solid #344659;}
+.room-review-modal .review-room-summary strong {color:#f2f5fa;}
+.room-review-modal .approve-confirm-box {background:#183f34;border-color:#36775e;}
+.room-review-modal .approve-confirm-box strong {color:#adf7cf;}
+.room-review-modal .approve-confirm-box p {color:#d1eede;}
+.room-review-modal .reject-reason-label {color:#f2f5fa;}
+.room-review-modal textarea {background:#101923;color:#f2f5fa;border:1px solid #425366;}
+.room-review-modal textarea::placeholder {color:#a5b4c6;opacity:1;}
+.room-review-modal textarea:focus {border-color:#ff8736;box-shadow:0 0 0 3px rgba(255,135,54,.16);}
+.room-review-modal .review-modal-cancel {background:#24313f;border-color:#425366;color:#f2f5fa;}
+.room-review-modal .review-modal-cancel:hover {border-color:#ff8736;color:#ffb68b;}
+.room-review-modal .review-modal-approve {background:#218757;color:#fff;}
+.room-review-modal .review-modal-reject {background:#b83e52;color:#fff;}
+
+
+/* =========================================================
+   ROOMIFY ADMIN / TITANIUM CORE V.03 — STAGE 07.1
+   Sửa tương phản các ô con vẫn giữ nền trắng từ theme cũ.
+   Chỉ tác động trang Chi tiết phòng, không đổi nghiệp vụ.
+   ========================================================= */
+.room-detail-page .room-cost-grid article,
+.room-detail-page .interaction-grid article,
+.room-detail-page .property-stat-row > div,
+.room-detail-page .review-checklist,
+.room-detail-page .room-description-box,
+.room-detail-page .property-description-box,
+.room-detail-page .related-report,
+.room-detail-page .amenity-item,
+.room-detail-page .property-overview,
+.room-detail-page .landlord-side-box,
+.room-detail-page .room-spec-card,
+.room-detail-page .room-primary-image,
+.room-detail-page .room-thumbnail {
+    background: #24313f;
+    border-color: #3b4a5d;
+    color: #f2f5fa;
+}
+.room-detail-page .room-cost-grid span,
+.room-detail-page .interaction-grid span,
+.room-detail-page .property-stat-row span,
+.room-detail-page .property-overview span,
+.room-detail-page .landlord-side-box small,
+.room-detail-page .location-info span,
+.room-detail-page .side-info-list span,
+.room-detail-page .room-description-box > span,
+.room-detail-page .related-report-meta,
+.room-detail-page .related-report p,
+.room-detail-page .review-checklist label {
+    color: #b9c7d8;
+}
+.room-detail-page .room-cost-grid strong,
+.room-detail-page .interaction-grid strong,
+.room-detail-page .property-stat-row strong,
+.room-detail-page .property-overview strong,
+.room-detail-page .landlord-name-line strong,
+.room-detail-page .location-info strong,
+.room-detail-page .side-info-list strong,
+.room-detail-page .amenity-item strong,
+.room-detail-page .related-report-top > strong,
+.room-detail-page .related-report-meta strong,
+.room-detail-page .review-checklist > strong {
+    color: #f2f5fa;
+}
+.room-detail-page .rent-highlight small {color: #b9c7d8;}
+.room-detail-page .interaction-note,
+.room-detail-page .simple-empty,
+.room-detail-page .review-action-preview span,
+.room-detail-page .gallery-empty {
+    background: #202c39;
+    border-color: #3b4a5d;
+    color: #c7d3e0;
+}
+.room-detail-page .side-info-list > div {border-bottom-color: #3b4a5d;}
+.room-detail-page .side-rejection-box {
+    background: #422a32;
+    border-color: #80505d;
+}
+.room-detail-page .side-rejection-box strong {color: #ffc2cb;}
+.room-detail-page .side-rejection-box p {color: #f0cbd0;}
+.room-detail-page .reports-section {
+    background: #1b2531;
+    border-color: #62513c;
+}
+.room-detail-page .amenity-icon {
+    background: #344354;
+    color: #ffae70;
+}
+.room-detail-page .landlord-side-avatar {
+    background: #344354;
+    color: #ffae70;
+}
+.room-detail-page .green-text {color: #8ae7b6 !important;}
+.room-detail-page .preview-reject {
+    background: #542d3b;
+    color: #ffc3d0;
+    border: 1px solid #80505d;
+}
+.room-detail-page .preview-approve {
+    background: #214638;
+    color: #aeefd0;
+    border: 1px solid #36775e;
+}
+.room-detail-page .preview-reject:hover {background: #673746;}
+.room-detail-page .preview-approve:hover {background: #2b5947;}

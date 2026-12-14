@@ -1,0 +1,186 @@
+/* Roomify Admin — Titanium Core V.03 / Stage 02
+   Theme chung cho Admin MVC. Các trang dữ liệu hiện hữu giữ CSS cũ,
+   sẽ được migration theo từng giai đoạn để tránh mất tương phản.
+*/
+:root {
+  --titanium-bg: #0c1017;
+  --titanium-shell: #111720;
+  --titanium-surface: #19212c;
+  --titanium-elevated: #222d3a;
+  --titanium-edge: #344150;
+  --titanium-strong-edge: #556476;
+  --titanium-reactor: #ff8736;
+  --titanium-reactor-hover: #ff9c55;
+  --titanium-reactor-soft: rgba(255, 135, 54, .13);
+  --titanium-text: #f3f6fa;
+  --titanium-secondary: #c0cad6;
+  --titanium-muted: #93a1b2;
+  --titanium-success: #58cda2;
+  --titanium-warning: #f6bf6f;
+  --titanium-danger: #ff7782;
+  --titanium-font-hud: "Chakra Petch", "Segoe UI", sans-serif;
+  --titanium-font-body: "Be Vietnam Pro", "Segoe UI", sans-serif;
+  --titanium-cut: 12px;
+  --titanium-ring: 0 0 0 3px rgba(255, 135, 54, .32);
+}
+/* Khung Admin: lớp cũ còn điều khiển nội dung nghiệp vụ. */
+body.admin-body {font-family:var(--titanium-font-body);background:var(--titanium-bg);}
+.admin-sidebar {background:var(--titanium-shell);border-right:1px solid var(--titanium-edge);box-shadow:6px 0 32px rgba(0,0,0,.19);}
+.sidebar-brand {border-bottom-color:var(--titanium-edge);}
+.sidebar-brand-content strong {font-family:var(--titanium-font-hud);color:var(--titanium-text);font-weight:700;letter-spacing:.035em;}
+.sidebar-brand-content span {color:var(--titanium-muted);letter-spacing:.045em;}
+.sidebar-navigation {scrollbar-color:var(--titanium-edge) transparent;}
+.sidebar-navigation::-webkit-scrollbar-thumb {background:var(--titanium-edge);}
+a.admin-nav-link {color:var(--titanium-secondary);border:1px solid transparent;border-radius:6px;font-family:var(--titanium-font-body);font-weight:500;}
+a.admin-nav-link:hover {color:var(--titanium-text);background:rgba(255,255,255,.055);border-color:var(--titanium-edge);}
+a.admin-nav-link.active {color:var(--titanium-reactor);background:var(--titanium-reactor-soft);border-color:rgba(255,135,54,.45);box-shadow:inset 3px 0 var(--titanium-reactor);font-weight:700;}
+a.admin-nav-link:focus-visible {outline:2px solid var(--titanium-reactor);outline-offset:2px;}
+.admin-header {background:rgba(17,23,32,.97);border-bottom:1px solid var(--titanium-edge);color:var(--titanium-text);backdrop-filter:blur(12px);}
+.admin-account {color:var(--titanium-text);}
+.admin-account:hover {background:rgba(255,255,255,.06);}
+.admin-account-info strong {color:var(--titanium-text);font-family:var(--titanium-font-hud);}
+.admin-account-info span {color:var(--titanium-muted);}
+.admin-avatar {background:var(--titanium-reactor-soft);color:var(--titanium-reactor);border:1px solid rgba(255,135,54,.5);border-radius:7px;font-family:var(--titanium-font-hud);}
+.account-chevron {fill:var(--titanium-muted);}
+.admin-user-menu {background:var(--titanium-surface);border:1px solid var(--titanium-edge);color:var(--titanium-text);box-shadow:0 18px 42px rgba(0,0,0,.42);}
+.dropdown-user-summary strong {color:var(--titanium-text);}
+.dropdown-user-summary span {color:var(--titanium-muted);}
+.admin-user-menu .dropdown-divider {border-top-color:var(--titanium-edge);}
+.admin-user-menu .logout-item {color:#ff9b9f;}
+.admin-user-menu .logout-item:hover,.admin-user-menu .logout-item:focus {background:rgba(255,119,130,.12);color:#ffb0b5;}
+.sidebar-toggle {background:var(--titanium-surface);border-color:var(--titanium-edge);color:var(--titanium-text);}
+.sidebar-toggle:hover {background:var(--titanium-elevated);color:var(--titanium-reactor);}
+.sidebar-toggle:focus-visible,.admin-account:focus-visible {outline:2px solid var(--titanium-reactor);outline-offset:2px;}
+.sidebar-overlay {background:rgba(0,0,0,.7);}
+/* Opt-in components for subsequent UI stages — no automatic form/table overrides. */
+.ti-card {background:var(--titanium-surface);color:var(--titanium-text);border:1px solid var(--titanium-edge);border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.14);}
+.ti-card--armor {clip-path:polygon(0 0,calc(100% - var(--titanium-cut)) 0,100% var(--titanium-cut),100% 100%,var(--titanium-cut) 100%,0 calc(100% - var(--titanium-cut)));}
+.ti-heading {font-family:var(--titanium-font-hud);font-weight:700;letter-spacing:.035em;color:var(--titanium-text);}
+.ti-muted {color:var(--titanium-muted);}
+.ti-btn {display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem 1rem;font-family:var(--titanium-font-hud);font-weight:600;letter-spacing:.025em;border:1px solid var(--titanium-reactor);border-radius:6px;cursor:pointer;transition:background-color .18s,color .18s,border-color .18s;}
+.ti-btn--primary {background:var(--titanium-reactor);color:#14181e;}
+.ti-btn--primary:hover {background:var(--titanium-reactor-hover);color:#14181e;}
+.ti-btn--outline {background:transparent;color:var(--titanium-reactor);}
+.ti-btn--outline:hover {background:var(--titanium-reactor-soft);color:var(--titanium-reactor-hover);}
+.ti-btn:focus-visible,.ti-input:focus-visible {outline:3px solid rgba(255,135,54,.4);outline-offset:2px;}
+.ti-btn:disabled {opacity:.5;cursor:not-allowed;}
+.ti-input {width:100%;padding:.7rem .85rem;background:var(--titanium-bg);border:1px solid var(--titanium-edge);border-radius:6px;color:var(--titanium-text);}
+.ti-input::placeholder {color:var(--titanium-muted);opacity:1;}
+.ti-input:focus {border-color:var(--titanium-reactor);box-shadow:var(--titanium-ring);outline:none;}
+.ti-badge {display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .55rem;border:1px solid var(--titanium-edge);border-radius:4px;background:var(--titanium-elevated);color:var(--titanium-secondary);font-family:var(--titanium-font-hud);font-size:.75rem;}
+.ti-table {width:100%;color:var(--titanium-text);border-collapse:collapse;}
+.ti-table th {color:var(--titanium-muted);background:var(--titanium-elevated);font-family:var(--titanium-font-hud);}
+.ti-table th,.ti-table td {padding:.8rem 1rem;border-bottom:1px solid var(--titanium-edge);}
+.ti-table tbody tr:hover {background:rgba(255,255,255,.035);}
+.ti-feedback {padding:.85rem 1rem;background:var(--titanium-elevated);border:1px solid var(--titanium-edge);border-left:3px solid var(--titanium-reactor);color:var(--titanium-text);}
+@media (prefers-reduced-motion:reduce) {.ti-btn,.admin-nav-link {transition:none!important;} .admin-header {backdrop-filter:none;}}
+
+
+/* STAGE 02.1 — Apply the visual shell visibly (original app used light --admin-bg). */
+body.admin-body {
+  --admin-bg: #0c1017;
+  background: #0c1017;
+  color: #e9eef7;
+}
+body.admin-body .admin-workspace {
+  background: #0c1017;
+}
+body.admin-body .admin-content {
+  background:
+    radial-gradient(circle at 92% 5%, rgba(255,135,54,.09), transparent 32%),
+    repeating-linear-gradient(90deg, transparent 0 79px, rgba(132,155,180,.018) 80px),
+    #0c1017;
+  min-height: calc(100vh - var(--admin-header-height));
+}
+body.admin-body .admin-sidebar {
+  background: #111720;
+  border-right-color: #374556;
+}
+body.admin-body .admin-header {
+  background: #141c27;
+  border-bottom-color: #374556;
+  justify-content: space-between;
+}
+body.admin-body .admin-nav-link {color:#c7d1dd;}
+body.admin-body .admin-nav-link.active {color:#ff8736;}
+body.admin-body .admin-account-info strong {color:#f3f6fa;}
+body.admin-body .admin-account-info span {color:#adb9c8;}
+.ti-command-title { display:flex;align-items:center;gap:12px;min-width:0; }
+.ti-command-led {width:10px;height:10px;flex:none;background:#ff8736;transform:rotate(45deg);box-shadow:0 0 0 4px rgba(255,135,54,.13),0 0 16px rgba(255,135,54,.4);}
+.ti-command-copy {min-width:0;display:flex;flex-direction:column;gap:2px;}
+.ti-command-copy strong {font:700 13px/1.2 var(--titanium-font-hud);letter-spacing:.12em;color:#f3f6fa;white-space:nowrap;}
+.ti-command-copy small {font:600 9px/1.2 var(--titanium-font-hud);letter-spacing:.15em;color:#ff8736;white-space:nowrap;}
+/* Headings only: preserve white legacy cards, data tables, form inputs at this stage. */
+body.admin-body .admin-content :is(
+  .dashboard-heading,.users-heading,.rooms-heading,.reports-heading,
+  .reviews-heading,.catalog-heading,.contracts-heading,.payments-heading,
+  .statistics-heading) h1 {
+  color:#f3f6fa;
+  font-family:var(--titanium-font-hud);
+  letter-spacing:.015em;
+}
+body.admin-body .admin-content :is(
+  .dashboard-heading,.users-heading,.rooms-heading,.reports-heading,
+  .reviews-heading,.catalog-heading,.contracts-heading,.payments-heading,
+  .statistics-heading) p {color:#b8c4d2;}
+body.admin-body .admin-content :is(
+  .dashboard-breadcrumb,.users-breadcrumb,.rooms-breadcrumb,.reports-breadcrumb,
+  .reviews-breadcrumb,.catalog-breadcrumb,.contracts-breadcrumb,
+  .payments-breadcrumb,.statistics-breadcrumb) {color:#b8c4d2;}
+body.admin-body .admin-content :is(
+  .dashboard-breadcrumb,.users-breadcrumb,.rooms-breadcrumb,.reports-breadcrumb,
+  .reviews-breadcrumb,.catalog-breadcrumb,.contracts-breadcrumb,
+  .payments-breadcrumb,.statistics-breadcrumb) strong {color:#ffae73;}
+/* Existing page-specific light card backgrounds are deliberately unchanged. */
+@media(max-width:650px){
+  .ti-command-copy strong{font-size:11px;letter-spacing:.05em;}
+  .ti-command-copy small{font-size:8px;letter-spacing:.06em;}
+}
+@media(max-width:480px){.ti-command-copy small{display:none;}.ti-command-title{gap:7px;}}
+
+/* STAGE 03 — Navigation shell: no modifications to business page cards/forms. */
+.ti-sidebar-caption {display:block;margin:9px 12px 11px;font:700 10px/1.5 var(--titanium-font-hud);letter-spacing:.15em;color:var(--titanium-muted);}
+.ti-sidebar-footer {flex:none;display:flex;align-items:center;gap:12px;padding:15px 18px;border-top:1px solid var(--titanium-edge);background:rgba(255,255,255,.025);}
+.ti-footer-led {height:9px;width:9px;flex:none;background:var(--titanium-success);box-shadow:0 0 0 4px rgba(88,205,162,.1);transform:rotate(45deg);}
+.ti-sidebar-footer strong,.ti-sidebar-footer small {display:block;font-family:var(--titanium-font-hud);}
+.ti-sidebar-footer strong {font-size:10px;color:var(--titanium-text);letter-spacing:.09em;}
+.ti-sidebar-footer small {font-size:9px;color:var(--titanium-muted);letter-spacing:.075em;margin-top:2px;}
+.admin-sidebar .admin-nav-link {position:relative;min-height:43px;margin:2px 0;}
+.admin-sidebar .admin-nav-link.active svg {color:var(--titanium-reactor);}
+.ti-header-breadcrumb {min-width:0;display:flex;align-items:center;gap:9px;margin-right:auto;padding:0 4px;color:var(--titanium-muted);font:600 11px/1.3 var(--titanium-font-hud);letter-spacing:.025em;white-space:nowrap;}
+.ti-breadcrumb-root {color:var(--titanium-muted);font-size:10px;letter-spacing:.08em;}
+.ti-breadcrumb-separator {color:var(--titanium-reactor);}
+.ti-breadcrumb-current {color:var(--titanium-text);font-size:12px;overflow:hidden;text-overflow:ellipsis;}
+.ti-breadcrumb-context {color:var(--titanium-muted);font:500 10px/1.2 var(--titanium-font-body);margin-left:3px;}
+.admin-header {gap:18px;}
+.admin-header .ti-command-title {flex:none;}
+.admin-header .admin-header-actions {flex:none;}
+body.ti-sidebar-open {overflow:hidden;}
+@media(min-width:992px) {
+  body.admin-body .ti-header-breadcrumb {border-left:1px solid var(--titanium-edge);padding-left:18px;}
+}
+@media(max-width:1199px) {.ti-breadcrumb-root,.ti-breadcrumb-context {display:none;}}
+@media(max-width:991px) {
+  .admin-sidebar {z-index:1050;}
+  .sidebar-overlay {z-index:1045;}
+  .admin-header .ti-command-title {display:none;}
+  .ti-header-breadcrumb {flex:1;}
+  .admin-sidebar.open {box-shadow:12px 0 36px rgba(0,0,0,.48);}
+}
+@media(max-width:480px){
+  .admin-header {gap:8px;}
+  .ti-breadcrumb-current {max-width:125px;}
+  .admin-header .admin-account {padding:4px;}
+}
+@media(prefers-reduced-motion:reduce) {.admin-sidebar {transition:none!important;}}
+
+/* Stage 11.2: Simplified admin navigation. Guard against stale partial markup. */
+body.admin-body .admin-header .ti-header-breadcrumb,
+body.admin-body .admin-sidebar .ti-sidebar-caption,
+body.admin-body .admin-sidebar .ti-sidebar-footer {
+    display: none !important;
+}
+/* Keep the account menu aligned to the right after removing the duplicate breadcrumb. */
+body.admin-body .admin-header .admin-header-actions {
+    margin-left: auto;
+}

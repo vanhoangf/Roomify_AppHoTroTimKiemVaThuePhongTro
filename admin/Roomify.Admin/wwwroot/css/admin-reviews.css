@@ -1,4 +1,4 @@
-﻿.reviews-page {
+.reviews-page {
     width: 100%;
     padding-bottom: 40px;
 }
@@ -700,3 +700,110 @@
         flex-direction: column;
     }
 }
+
+/* =============================================================
+   ROOMIFY ADMIN / TITANIUM CORE V.03 — GIAI ĐOẠN 09
+   Override có phạm vi: giữ nguyên MVC, form, route và hành động.
+   ============================================================= */
+
+.reviews-page {color:#EDF3FA; font-family:'Be Vietnam Pro',system-ui,sans-serif;}
+.reviews-page .reviews-heading h1 {color:#F5F7FA; font-family:'Chakra Petch',sans-serif; letter-spacing:.01em;}
+.reviews-page .reviews-heading p,
+.reviews-page .reviews-breadcrumb,
+.reviews-page .reviews-breadcrumb a {color:#AEBFD0;}
+.reviews-page .reviews-breadcrumb strong {color:#FFAC70;}
+.reviews-page .reviews-kpi-card,
+.reviews-page .reviews-filter-section,
+.reviews-page .reviews-table-section,
+.reviews-page .reviews-state,
+.reviews-page .reviews-panel,
+.reviews-page .reviews-filters,
+.reviews-page .reviews-table-container,
+.reviews-page .reviews-rating-kpi,
+.reviews-page .reviews-status-section {background:#1C2632; color:#EDF3FA; border-color:#39495B;}
+.reviews-page .unused-never {background:#253342; color:#EDF3FA; border-color:#415367;}
+.reviews-page .reviews-search,
+.reviews-page .reviews-search input,
+.reviews-page .reviews-filter-row select,
+.reviews-page .reviews-page-size select {background:#121D28; color:#EDF3FA; border-color:#46576B;}
+.reviews-page .reviews-export-button,
+.reviews-page .reviews-reset-button,
+.reviews-page .reviews-pagination a,
+.reviews-page .reviews-status-tabs a,
+.reviews-page .review-action-button {background:#263340; color:#F1F5FA; border-color:#526176;}
+.reviews-page .reviews-kpi-card > strong,
+.reviews-page .reviews-rating-kpi strong,
+.reviews-page .review-id-cell strong,
+.reviews-page .review-student-cell strong,
+.reviews-page .review-room-cell strong {color:#F2F7FC;}
+.reviews-page .reviews-kpi-card small,
+.reviews-page .review-id-cell span,
+.reviews-page .review-student-cell span,
+.reviews-page .review-room-cell span,
+.reviews-page .review-comment,
+.reviews-page .review-date,
+.reviews-page .reviews-result-info {color:#B8C7D8;}
+.reviews-page input::placeholder, .reviews-page textarea::placeholder {color:#9EADBF; opacity:1;}
+.reviews-page input:focus, .reviews-page select:focus, .reviews-page textarea:focus {outline:2px solid #FF8736; outline-offset:1px; border-color:#FF8736;}
+.reviews-page select option {background:#182330;color:#F1F5FA;}
+.reviews-page a:focus-visible, .reviews-page button:focus-visible {outline:2px solid #FF8736; outline-offset:3px;}
+
+.reviews-page .reviews-table {background:#1B2632;color:#EDF3FA;}
+.reviews-page .reviews-table th,
+.reviews-page .reviews-table thead {background:#263648;color:#CDD9E7;border-color:#415266;}
+.reviews-page .reviews-table td {color:#E8F0FA;border-color:#39495B;}
+.reviews-page .reviews-table tbody tr:hover,
+.reviews-page .reviews-table tbody tr.review-hidden-row:hover {background:#303C49;}
+.reviews-page .reports-table tbody tr, .reviews-page .reviews-table tbody tr {background:#1E2A37;}
+.reviews-page .reports-table tbody tr:nth-child(even), .reviews-page .reviews-table tbody tr:nth-child(even) {background:#23313F;}
+
+ .reviews-page .reviews-table tbody tr.review-hidden-row {background:#2b2229}
+.reviews-page .reviews-status-tabs a.active, .reviews-page .reviews-pagination a.active, .reviews-page .reviews-status-tabs a.active.visible, .reviews-page .reviews-status-tabs a.active.hidden { background:#FF8736; color:#151920; border-color:#FF8736; }
+.reviews-page .review-status-visible {background:#173d33;color:#a6efd0}
+.reviews-page .review-status-hidden {background:#49252f;color:#ffc3ca}
+.reviews-page .review-action-menu {background:#1b2530;border:1px solid #465568}
+.reviews-page .review-action-menu .dropdown-item {color:#edf3fa}
+.reviews-page .review-action-menu .dropdown-item:hover {background:#304052;color:#fff}
+.reviews-page .reviews-filter-button {background:#FF8736;color:#151920;border-color:#FF8736}
+.reviews-page .reviews-kpi-card strong.green {color:#a6efd0}
+.reviews-page .reviews-kpi-card strong.red {color:#ffc3ca}
+
+/* =========================================================
+   09.1 — Contrast & surfaces / Titanium Core V.03
+   Chỉ chỉnh giao diện, không tác động form, route hoặc nghiệp vụ.
+   ========================================================= */
+.reviews-page .reviews-status-tabs,
+.reviews-page .reviews-filter-card,
+.reviews-page .reviews-filter-section,
+.reviews-page .reviews-table-footer,
+.reviews-page .reviews-table-section,
+.reviews-page .reviews-state {
+    background: #1C2632;
+    color: #F2F6FC;
+    border-color: #3B4B5D;
+}
+.reviews-page .reviews-status-tabs a {color:#D5DFEB;}
+.reviews-page .reviews-status-tabs a:hover:not(.active) {background:#303F50;color:#FFFFFF;}
+.reviews-page .reviews-tab-count.neutral {background:#3A485A;color:#F6F8FC;}
+.reviews-page .reviews-filter-row input,
+.reviews-page .reviews-filter-row select,
+.reviews-page .reviews-page-size select {
+    background:#111D29;color:#F3F7FC;border-color:#506177;
+}
+.reviews-page .reviews-filter-row input::placeholder {color:#B9C8D9;opacity:1;}
+.reviews-page .reviews-table-footer,
+.reviews-page .reviews-page-size,
+.reviews-page .reviews-result-info,
+.reviews-page .reviews-result-info strong {color:#CDD9E8;}
+.reviews-page .reviews-reset-button,
+.reviews-page .reviews-export-button,
+.reviews-page .reviews-pagination a {background:#263544;color:#EEF4FC;border-color:#506177;}
+.reviews-page .reviews-reset-button:hover,
+.reviews-page .reviews-export-button:hover,
+.reviews-page .reviews-pagination a:hover:not(.active) {background:#34465A;color:#FFFFFF;}
+.reviews-page .reviews-state h2 {color:#F2F6FC;}
+.reviews-page .reviews-state p {color:#BECBDD;}
+.reviews-page .reviews-kpi-card > span,
+.reviews-page .reviews-kpi-card > p {color:#CAD6E5;}
+.reviews-page .review-rating, .reviews-page .review-rating-value {color:#FFAC62;}
+.reviews-page .reviews-filter-button {background:#FF8736;color:#171B20;border-color:#FF8736;}
