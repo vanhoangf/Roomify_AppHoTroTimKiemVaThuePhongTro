@@ -1,4 +1,4 @@
-﻿@model Roomify.Admin.Models.Users.AdminUserDetailViewModel
+@model Roomify.Admin.Models.Users.AdminUserDetailViewModel
 
 @{
     ViewData["Title"] = "Chi tiết người dùng";
@@ -119,7 +119,6 @@
         <section class="detail-heading">
 
             <div>
-
                 <h1>
                     Chi tiết người dùng
                 </h1>
@@ -881,6 +880,15 @@
 
 
             <div class="detail-action-buttons">
+                @if (!isCurrentAdmin && (Model.IsStudent || Model.IsLandlord) &&
+                     !Model.IsLocked && user.EmailVerified)
+                {
+                    <button type="button" class="detail-action-button reset-password"
+                            data-bs-toggle="modal" data-bs-target="#adminResetPasswordModal">
+                        Đặt lại mật khẩu
+                    </button>
+                }
+
 
                 @if (isCurrentAdmin)
                 {
@@ -976,6 +984,49 @@
          ===================================================== -->
     @if (user is not null)
     {
+        @if (!isCurrentAdmin && (Model.IsStudent || Model.IsLandlord) &&
+             !Model.IsLocked && user.EmailVerified)
+        {
+            <div class="modal fade" id="adminResetPasswordModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content admin-action-modal ti-reset-modal">
+                        <form asp-controller="Users" asp-action="RequestPasswordReset" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@user.UserId" />
+                            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+                            <div class="modal-header">
+                                <div>
+                                    <h5 class="modal-title">Yêu cầu đặt lại mật khẩu</h5>
+                                    <p>Gửi liên kết một lần, hiệu lực 20 phút tới email đã xác minh.</p>
+                                </div>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="ti-reset-summary">
+                                    <strong>@user.FullName</strong>
+                                    <span>@user.Email</span>
+                                    <span>@user.RoleCode</span>
+                                </div>
+                                <label for="resetReason" class="ti-reset-label">Lý do yêu cầu <span aria-hidden="true">*</span></label>
+                                <textarea class="ti-reset-textarea" id="resetReason" name="reason"
+                                          minlength="10" maxlength="500" required rows="3"
+                                          placeholder="Mô tả lý do hỗ trợ tài khoản..."></textarea>
+                                <label class="ti-reset-confirm">
+                                    <input type="checkbox" name="identityConfirmed" value="true" required />
+                                    Tôi đã kiểm tra danh tính chủ tài khoản.
+                                </label>
+                                <p class="ti-reset-help">Admin không xem mật khẩu mới. Mật khẩu hiện tại chỉ thay đổi khi người dùng hoàn tất bằng liên kết email.</p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="modal-cancel-button" data-bs-dismiss="modal">Hủy</button>
+                                <button type="submit" class="modal-primary-button">Gửi liên kết</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+
         <!-- =================================================
              LOCK MODAL
              ================================================= -->

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace Roomify.API.Entities;
@@ -16,6 +16,10 @@ public partial class PasswordResetToken
     public DateTime? UsedAt { get; set; }
 
     public DateTime CreatedAt { get; set; }
+
+    public long? RequestedByUserId { get; set; }
+
+    public string? Reason { get; set; }
 
     public virtual User User { get; set; } = null!;
 }

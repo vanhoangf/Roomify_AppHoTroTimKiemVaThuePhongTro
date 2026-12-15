@@ -758,8 +758,6 @@
 
                                 <span>
                                     @payment.CreatedAt
-                                    .ToLocalTime()
-                                    .ToString("dd/MM/yyyy HH:mm")
                                 </span>
 
                             </div>
@@ -785,8 +783,6 @@
 
                                     <span>
                                         @payment.UpdatedAt
-                                        .ToLocalTime()
-                                        .ToString("dd/MM/yyyy HH:mm")
                                     </span>
 
                                 </div>
@@ -811,9 +807,7 @@
 
 
                                     <span>
-                                        @payment.ConfirmedAt.Value
-                                        .ToLocalTime()
-                                        .ToString("dd/MM/yyyy HH:mm")
+                                        @payment.ConfirmedAt
                                     </span>
 
                                 </div>
@@ -840,8 +834,6 @@
 
                                     <span>
                                         @payment.PaidAt.Value
-                                        .ToLocalTime()
-                                        .ToString("dd/MM/yyyy HH:mm")
                                     </span>
 
                                 </div>
@@ -1119,8 +1111,6 @@
                             {
                                 <small>
                                     @payment.ConfirmedAt.Value
-                                    .ToLocalTime()
-                                    .ToString("dd/MM/yyyy HH:mm")
                                 </small>
                             }
 

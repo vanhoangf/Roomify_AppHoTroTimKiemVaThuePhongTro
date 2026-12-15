@@ -1,4 +1,4 @@
-﻿@{
+@{
     var currentController =
         ViewContext.RouteData.Values["controller"]?.ToString()
         ?? string.Empty;
@@ -19,7 +19,7 @@
 }
 
 <aside class="admin-sidebar"
-       id="adminSidebar">
+       id="adminSidebar" aria-label="Điều hướng quản trị" tabindex="-1">
 
     <!-- =========================
          BRAND
@@ -42,12 +42,13 @@
     <!-- =========================
          NAVIGATION
          ========================= -->
-    <nav class="sidebar-navigation">
+    <nav class="sidebar-navigation" aria-label="Các phân hệ quản trị">
 
         <!-- Dashboard -->
         <a asp-controller="Dashboard"
            asp-action="Index"
-           class="admin-nav-link @(currentController == "Dashboard" ? "active" : "")">
+           class="admin-nav-link @(currentController == "Dashboard" ? "active" : "")"
+           aria-current="@(currentController == "Dashboard" ? "page" : null)">
 
             <svg viewBox="0 0 24 24"
                  aria-hidden="true">
@@ -61,7 +62,8 @@
         <!-- Users -->
         <a asp-controller="Users"
            asp-action="Index"
-           class="admin-nav-link @(currentController == "Users" ? "active" : "")">
+           class="admin-nav-link @(currentController == "Users" ? "active" : "")"
+           aria-current="@(currentController == "Users" ? "page" : null)">
 
             <svg viewBox="0 0 24 24"
                  aria-hidden="true">
@@ -76,7 +78,8 @@
         <!-- Rooms -->
         <a asp-controller="Rooms"
            asp-action="Index"
-           class="admin-nav-link @(isRoomsPage && !isPendingReviewPage ? "active" : "")">
+           class="admin-nav-link @(isRoomsPage && !isPendingReviewPage ? "active" : "")"
+           aria-current="@(isRoomsPage && !isPendingReviewPage ? "page" : null)">
             <svg viewBox="0 0 24 24"
                  aria-hidden="true">
                 <path d="M4 3h16v18H4V3Zm2 2v14h12V5H6Zm2 2h8v5H8V7Zm0 7h3v3H8v-3Zm5 0h3v3h-3v-3Z" />
@@ -89,7 +92,8 @@
         <a asp-controller="Rooms"
            asp-action="Index"
            asp-route-listingStatus="PENDING"
-           class="admin-nav-link @(isPendingReviewPage ? "active" : "")">
+           class="admin-nav-link @(isPendingReviewPage ? "active" : "")"
+           aria-current="@(isPendingReviewPage ? "page" : null)">
             <svg viewBox="0 0 24 24"
                  aria-hidden="true">
                 <path d="M6 2h9l5 5v15H6V2Zm2 2v16h10V8h-4V4H8Zm2 7h6v2h-6v-2Zm0 4h6v2h-6v-2Zm-1-7 1.4-1.4 1.1 1.1 2.6-2.6L15.5 6.5 11.5 10.5 9 8Z" />
@@ -101,7 +105,8 @@
         <!-- Reports -->
         <a asp-controller="Reports"
            asp-action="Index"
-           class="admin-nav-link @(currentController == "Reports" ? "active" : "")">
+           class="admin-nav-link @(currentController == "Reports" ? "active" : "")"
+           aria-current="@(currentController == "Reports" ? "page" : null)">
             <svg viewBox="0 0 24 24"
                  aria-hidden="true">
                 <path d="M4 3h16v18H4V3Zm2 2v14h12V5H6Zm2 2h8v2H8V7Zm0 4h8v2H8v-2Zm0 4h5v2H8v-2Z" />
@@ -113,7 +118,8 @@
         <!-- Reviews -->
         <a asp-controller="Reviews"
            asp-action="Index"
-           class="admin-nav-link @(currentController == "Reviews" ? "active" : "")">
+           class="admin-nav-link @(currentController == "Reviews" ? "active" : "")"
+           aria-current="@(currentController == "Reviews" ? "page" : null)">
 
             <svg viewBox="0 0 24 24"
                  aria-hidden="true">
@@ -128,7 +134,8 @@
         <!-- Catalog -->
         <a asp-controller="Catalog"
            asp-action="Index"
-           class="admin-nav-link @(currentController == "Catalog" ? "active" : "")">
+           class="admin-nav-link @(currentController == "Catalog" ? "active" : "")"
+           aria-current="@(currentController == "Catalog" ? "page" : null)">
             <svg viewBox="0 0 24 24"
                  aria-hidden="true">
                 <path d="M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6Z" />
@@ -140,7 +147,8 @@
         <!-- Contracts -->
         <a asp-controller="Contracts"
            asp-action="Index"
-           class="admin-nav-link @(currentController == "Contracts" ? "active" : "")">
+           class="admin-nav-link @(currentController == "Contracts" ? "active" : "")"
+           aria-current="@(currentController == "Contracts" ? "page" : null)">
             <svg viewBox="0 0 24 24"
                  aria-hidden="true">
                 <path d="M5 2h10l4 4v16H5V2Zm2 2v16h10V7h-3V4H7Zm2 6h6v2H9v-2Zm0 4h6v2H9v-2Z" />
@@ -152,7 +160,8 @@
         <!-- Payments -->
         <a asp-controller="Payments"
            asp-action="Index"
-           class="admin-nav-link @(currentController == "Payments" ? "active" : "")">
+           class="admin-nav-link @(currentController == "Payments" ? "active" : "")"
+           aria-current="@(currentController == "Payments" ? "page" : null)">
             <svg viewBox="0 0 24 24"
                  aria-hidden="true">
                 <path d="M3 5h18v14H3V5Zm2 2v2h14V7H5Zm0 4v6h14v-6H5Zm2 2h5v2H7v-2Z" />
@@ -164,7 +173,8 @@
         <!-- Statistics -->
         <a asp-controller="Statistics"
            asp-action="Index"
-           class="admin-nav-link @(currentController == "Statistics" ? "active" : "")">
+           class="admin-nav-link @(currentController == "Statistics" ? "active" : "")"
+           aria-current="@(currentController == "Statistics" ? "page" : null)">
             <svg viewBox="0 0 24 24"
                  aria-hidden="true">
                 <path d="M4 19h3V9H4v10Zm5 0h3V5H9v14Zm5 0h3v-7h-3v7Zm5 0h3V2h-3v17Z" />
@@ -173,5 +183,4 @@
         </a>
 
     </nav>
-
 </aside>

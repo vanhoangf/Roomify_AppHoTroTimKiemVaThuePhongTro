@@ -767,3 +767,110 @@
         grid-column: auto;
     }
 }
+
+
+/* STAGE 05 — Titanium Core V.03 / Admin User Registry.
+   Chỉ thay đổi trình bày: giữ nguyên Razor binding, form, modal và hành động hiện có. */
+.users-page {
+  --uc-surface: #19212c; --uc-raised: #212c39; --uc-edge: #344150;
+  --uc-text: #f3f6fa; --uc-sub: #b8c5d4; --uc-muted: #95a5b8;
+  --uc-orange: #ff8736; --uc-green: #70d7ab; --uc-red: #ff8790;
+  color: var(--uc-text);
+}
+.ti-users-eyebrow {display:flex;align-items:center;gap:10px;margin-bottom:12px;font:700 10px/1.4 var(--titanium-font-hud,'Chakra Petch',sans-serif);letter-spacing:.18em;color:#ffab73;}
+.ti-users-eyebrow::before {content:'';width:8px;height:8px;flex:none;background:#ff8736;transform:rotate(45deg);box-shadow:0 0 14px #ff873666;}
+.users-page .users-heading h1,.user-detail-page .detail-heading h1 {color:#f3f6fa;font-family:var(--titanium-font-hud,'Chakra Petch',sans-serif);letter-spacing:.012em;}
+.users-page .users-heading p,.users-page .users-breadcrumb,.user-detail-page .detail-heading p {color:#b8c5d4;}
+.users-page .users-breadcrumb strong {color:#ffab73;}
+.users-page .users-breadcrumb span {color:#7f8b9b;}
+.users-page .users-kpi-grid {gap:14px;}
+.users-page .users-kpi-card {height:auto;min-height:164px;border:1px solid #344150;border-top:2px solid #4b6073;background:linear-gradient(142deg,#202a36,#161d27);border-radius:8px;box-shadow:0 10px 25px #00000026;position:relative;overflow:hidden;}
+.users-page .users-kpi-card::after {content:'';position:absolute;right:0;top:0;border-top:12px solid #ff8736;border-left:12px solid transparent;opacity:.65;}
+.users-page .users-kpi-card:nth-child(3){border-top-color:#ff8736;}
+.users-page .users-kpi-top {color:#c3cfdd;font-family:var(--titanium-font-hud,'Chakra Petch',sans-serif);font-weight:600;}
+.users-page .users-kpi-card > strong {color:#f6f8fc;font-family:var(--titanium-font-hud,'Chakra Petch',sans-serif);font-variant-numeric:tabular-nums;font-size:30px;}
+.users-page .users-kpi-icon {border:1px solid #415164;border-radius:6px;background:#263443;color:#ff8736;}
+.users-page .users-kpi-icon.blue,.users-page .users-kpi-icon.orange {background:#38291e;color:#ffae79;}
+.users-page .users-kpi-icon.teal {background:#1b3835;color:#71d9c4;}
+.users-page .users-kpi-icon.red {background:#3c252d;color:#ff8790;}
+.users-page .users-kpi-footer,.users-page .users-kpi-inline {color:#b4c1d1;}
+.users-page .users-kpi-footer.green,.users-page .percentage.teal {background:#19392f;color:#84e4bb;border-radius:5px;}
+.users-page .percentage.orange {background:#403022;color:#ffb982;border-radius:5px;}
+.users-page .percentage.red {background:#3d252d;color:#ffa1a8;border-radius:5px;}
+.users-page .users-filter-card,.users-page .users-table-card,.users-page .users-state {background:#19212c;border:1px solid #344150;border-radius:8px;box-shadow:0 12px 26px #00000026;}
+.users-page .users-search input,.users-page .users-filter-select,.users-page .users-page-size select {background:#101720;border:1px solid #465568;color:#eef3fa;border-radius:5px;min-height:42px;color-scheme:dark;}
+.users-page .users-search input::placeholder {color:#a0afbf;opacity:1;}
+.users-page .users-search svg {fill:#b6c5d5;}
+.users-page :is(input,select,button,a):focus-visible {outline:2px solid #ff8736;outline-offset:2px;}
+.users-page .users-search input:focus,.users-page .users-filter-select:focus,.users-page .users-page-size select:focus {border-color:#ff8736;box-shadow:0 0 0 3px #ff873633;outline:none;}
+.users-page .users-filter-button,.users-page .users-retry {border:1px solid #ff8736;background:#ff8736;color:#151a21;border-radius:5px;font-family:var(--titanium-font-hud,'Chakra Petch',sans-serif);font-weight:700;}
+.users-page .users-filter-button:hover,.users-page .users-retry:hover {background:#ff9a57;color:#12171e;}
+.users-page .users-reset-button {border:1px solid #ff8736;background:#241e1c;color:#ffab78;border-radius:5px;}
+.users-page .users-reset-button:hover {background:#3b2a22;color:#ffd0a8;}
+.users-page .users-filter-bottom,.users-page .users-page-size,.users-page .users-result-info {color:#b9c6d5;}
+.users-page .users-filter-bottom strong,.users-page .users-result-info strong {color:#f3f6fa;}
+.users-page .active-filter-summary span {background:#2e302f;color:#ffc49b;border:1px solid #72543c;border-radius:4px;}
+.users-page .users-table-card {overflow:visible;}
+.users-page .users-table-wrapper {overflow-x:auto;}
+.users-page .users-table {color:#e9f0fa;min-width:780px;}
+.users-page .users-table thead,.users-page .users-table th {background:#24303d;color:#d8e2ef;font-family:var(--titanium-font-hud,'Chakra Petch',sans-serif);letter-spacing:.04em;}
+.users-page .users-table td,.users-page .users-table th {border-color:#334354;}
+.users-page .users-table tbody tr {background:#19212c;}
+.users-page .users-table tbody tr:nth-child(2n) {background:#1c2631;}
+.users-page .users-table tbody tr:hover {background:#293849;}
+.users-page .user-avatar {background:#322d2b;border:1px solid #9c6641;}
+.users-page .user-avatar-fallback {color:#ffb57e;}
+.users-page .user-identity strong {color:#f2f6fc;}
+.users-page .user-identity span,.users-page .phone-cell,.users-page .date-cell {color:#b9c7d6;}
+.users-page .role-badge {border-radius:4px;border:1px solid #536073;}
+.users-page .role-student {background:#263b47;color:#9dd8ef;}
+.users-page .role-landlord {background:#403126;color:#ffbd8c;}
+.users-page .role-admin {background:#343047;color:#cbb5ff;}
+.users-page .verify-label.verified {color:#81e0b6;}
+.users-page .verify-label.unverified {color:#ffcb88;}
+.users-page .status-badge {border-radius:4px;}
+.users-page .status-badge.active {background:#20392f;color:#83e1b6;}
+.users-page .status-badge.locked {background:#402a30;color:#ff9ca3;}
+.users-page .user-action-button {background:#273443;color:#e6eff9;border:1px solid #495a6c;border-radius:5px;}
+.users-page .user-action-button:hover,.users-page .user-action-button[aria-expanded="true"] {background:#403022;border-color:#ff8736;color:#ffad72;}
+.users-page .user-action-menu {background:#212b37;border:1px solid #49596b;box-shadow:0 18px 40px #0008;}
+.users-page .user-action-menu .dropdown-item {color:#e6edf7;}
+.users-page .user-action-menu .dropdown-item:hover {background:#3c3028;color:#ffb786;}
+.users-page .user-action-menu svg {fill:currentColor;}
+.users-page .users-table-footer {border-top:1px solid #3b4a5b;background:#1b2631;color:#c0cbd9;}
+.users-page .users-pagination a {background:#202b37;border:1px solid #465568;color:#d3deeb;border-radius:4px;}
+.users-page .users-pagination a:hover {background:#393126;border-color:#ff8736;color:#ffb987;}
+.users-page .users-pagination a.active {background:#ff8736;border-color:#ff8736;color:#171b20;}
+.users-page .users-state h2 {color:#f0f5fb;}
+.users-page .users-state p {color:#b8c5d4;}
+@media(max-width:700px) {.users-page .users-kpi-card{padding:16px;min-height:145px;} .users-page .users-filter-card{padding:14px;} }
+@media(prefers-reduced-motion:reduce) {.users-page * {scroll-behavior:auto!important;}}
+
+
+/* 05.1 — Filter result visibility: override legacy white count pill. */
+.users-page .users-filter-bottom {
+    border-top-color: #415164;
+    color: #c4d0de;
+    font-size: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.users-page .users-filter-bottom strong {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 8px;
+    padding: 5px 11px;
+    background: #334252;
+    border: 1px solid #68798b;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+.users-page .active-filter-summary span {
+    background: #3a3029;
+    border-color: #986843;
+    color: #ffcca4;
+    padding: 6px 10px;
+}

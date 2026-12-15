@@ -15,7 +15,10 @@ public class AdminUserService : IAdminUserService
 
     private readonly IPasswordHasher<User> _passwordHasher;
 
-    private const int TemporaryPasswordLifetimeMinutes = 30;
+    private readonly IPasswordResetEmailSender _emailSender;
+    private readonly IConfiguration _config;
+    private readonly ILogger<AdminUserService> _logger;
+    private const int ResetLinkLifetimeMinutes = 20;
     private static readonly HashSet<string> ValidRoles =
         new(StringComparer.OrdinalIgnoreCase)
         {
@@ -33,10 +36,16 @@ public class AdminUserService : IAdminUserService
 
     public AdminUserService(
     RoomifyDbContext db,
-    IPasswordHasher<User> passwordHasher)
+    IPasswordHasher<User> passwordHasher,
+    IPasswordResetEmailSender emailSender,
+    IConfiguration config,
+    ILogger<AdminUserService> logger)
     {
         _db = db;
         _passwordHasher = passwordHasher;
+        _emailSender = emailSender;
+        _config = config;
+        _logger = logger;
     }
 
     // ============================================================
@@ -541,146 +550,138 @@ public class AdminUserService : IAdminUserService
     // ============================================================
 
     public async Task<AdminResetPasswordResponse> ResetPasswordAsync(
-        long adminUserId,
-        long userId,
-        AdminResetPasswordRequest request,
+        long adminUserId, long userId, AdminResetPasswordRequest request,
         CancellationToken cancellationToken = default)
     {
-        // 1. Kiểm tra xác nhận danh tính.
-        if (request.IdentityConfirmed != true)
-        {
-            throw new BadRequestException(
-                "IDENTITY_CONFIRMATION_REQUIRED",
-                "Vui lòng xác minh danh tính chủ tài khoản.");
-        }
+        if (request.IdentityConfirmed != true ||
+            string.IsNullOrWhiteSpace(request.Reason) ||
+            request.Reason.Trim().Length is < 10 or > 500)
+            throw new BadRequestException("RESET_REASON_REQUIRED",
+                "Cần xác minh danh tính và nhập lý do từ 10 đến 500 ký tự.");
 
-        // 2. Không cho phép Admin tự cấp lại mật khẩu.
+        var webBase = _config["PasswordReset:WebBaseUrl"];
+        if (!Uri.TryCreate(webBase, UriKind.Absolute, out var baseUri) ||
+            baseUri.Scheme != Uri.UriSchemeHttps)
+            throw new ConflictException("PASSWORD_RESET_NOT_CONFIGURED",
+                "Chưa cấu hình URL HTTPS cho trang đặt lại mật khẩu.");
+
         if (adminUserId == userId)
-        {
-            throw new ConflictException(
-                "CANNOT_RESET_SELF",
-                "Quản trị viên không thể tự cấp lại mật khẩu.");
-        }
+            throw new ForbiddenException("RESET_ROLE_NOT_ALLOWED", "Không thể cấp lại mật khẩu Admin.");
 
-        // 3. Mở Transaction trước khi đọc dữ liệu tài khoản.
-        await using var transaction =
-            await _db.Database.BeginTransactionAsync(
-                System.Data.IsolationLevel.Serializable,
-                cancellationToken);
+        var admin = await _db.Users.AsNoTracking().Include(x => x.Role)
+            .SingleOrDefaultAsync(x => x.UserId == adminUserId, cancellationToken);
+        if (admin?.Status != "ACTIVE" || admin.Role?.RoleCode != "ADMIN")
+            throw new ForbiddenException("ADMIN_PERMISSION_REQUIRED", "Không có quyền đặt lại mật khẩu.");
 
-        // 4. Kiểm tra quyền thực tế của quản trị viên.
-        var admin = await _db.Users
-            .AsNoTracking()
-            .Include(x => x.Role)
-            .SingleOrDefaultAsync(
-                x => x.UserId == adminUserId,
-                cancellationToken);
-
-        if (admin is null ||
-            admin.Status != "ACTIVE" ||
-            admin.Role?.RoleCode != "ADMIN")
-        {
-            throw new ForbiddenException(
-                "ADMIN_PERMISSION_REQUIRED",
-                "Bạn không có quyền cấp lại mật khẩu.");
-        }
-
-        // 5. Tìm tài khoản cần cấp lại mật khẩu.
-        var user = await _db.Users
-            .Include(x => x.Role)
-            .SingleOrDefaultAsync(
-                x => x.UserId == userId,
-                cancellationToken);
-
+        var user = await _db.Users.AsNoTracking().Include(x => x.Role)
+            .SingleOrDefaultAsync(x => x.UserId == userId, cancellationToken);
         if (user is null)
-        {
-            throw new NotFoundException(
-                "USER_NOT_FOUND",
-                "Không tìm thấy người dùng.");
-        }
+            throw new NotFoundException("USER_NOT_FOUND", "Không tìm thấy người dùng.");
+        if (user.Role?.RoleCode is not ("STUDENT" or "LANDLORD"))
+            throw new ForbiddenException("RESET_ROLE_NOT_ALLOWED", "Chỉ hỗ trợ Student/Landlord.");
+        if (user.Status != "ACTIVE" || !user.EmailVerified)
+            throw new ConflictException("RESET_TARGET_NOT_ELIGIBLE",
+                "Tài khoản phải hoạt động và có email đã xác minh.");
 
-        // 6. Chỉ hỗ trợ tài khoản Student và Landlord.
-        if (user.Role?.RoleCode != "STUDENT" &&
-            user.Role?.RoleCode != "LANDLORD")
-        {
-            throw new ForbiddenException(
-                "RESET_ROLE_NOT_ALLOWED",
-                "Không thể cấp lại mật khẩu cho tài khoản này.");
-        }
-
-        // 7. Không tự động mở khóa tài khoản.
-        if (user.Status != "ACTIVE")
-        {
-            throw new ConflictException(
-                "USER_ACCOUNT_NOT_ACTIVE",
-                "Tài khoản hiện không hoạt động.");
-        }
-
-        // 8. Sinh mật khẩu tạm thời.
-        var temporaryPassword =
-            TemporaryPasswordGenerator.Generate();
-
+        // Serializable bảo vệ kiểm tra chống gửi liên tục và ghi token cùng một transaction.
+        await using var issueTx = await _db.Database.BeginTransactionAsync(
+            System.Data.IsolationLevel.Serializable, cancellationToken);
         var now = DateTime.UtcNow;
+        var latest = await _db.PasswordResetTokens.AsNoTracking()
+            .Where(x => x.UserId == userId && x.RequestedByUserId != null && x.UsedAt == null)
+            .OrderByDescending(x => x.CreatedAt).Select(x => (DateTime?)x.CreatedAt)
+            .FirstOrDefaultAsync(cancellationToken);
+        if (latest.HasValue && latest.Value > now.AddMinutes(-2))
+            throw new ConflictException("RESET_RATE_LIMIT", "Vui lòng đợi 2 phút trước khi gửi lại.");
 
-        var expiresAt = now.AddMinutes(
-            TemporaryPasswordLifetimeMinutes);
-
-        // 9. Hash mật khẩu trước khi lưu Database.
-        user.PasswordHash =
-            _passwordHasher.HashPassword(
-                user,
-                temporaryPassword);
-
-        // 10. Thiết lập trạng thái bắt buộc đổi mật khẩu.
-        user.MustChangePassword = true;
-
-        user.TemporaryPasswordExpiresAt = expiresAt;
-
-        // 11. Ghi nhận thông tin cấp lại mật khẩu.
-        user.PasswordResetAt = now;
-        user.PasswordResetByUserId = adminUserId;
-        user.UpdatedAt = now;
-
-        // 12. Vô hiệu hóa Access Token cũ.
-        user.SecurityVersion =
-            checked(user.SecurityVersion + 1);
-
-        // 13. Thu hồi toàn bộ Refresh Token chưa bị thu hồi.
-        var refreshTokens = await _db.RefreshTokens
-            .Where(x =>
-                x.UserId == userId &&
-                x.RevokedAt == null)
-            .ToListAsync(cancellationToken);
-
-        foreach (var token in refreshTokens)
+        var rawToken = Microsoft.AspNetCore.WebUtilities.WebEncoders.Base64UrlEncode(
+            System.Security.Cryptography.RandomNumberGenerator.GetBytes(32));
+        var tokenHash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+            System.Text.Encoding.UTF8.GetBytes(rawToken)));
+        var expiresAt = now.AddMinutes(ResetLinkLifetimeMinutes);
+        var entry = new PasswordResetToken
         {
-            token.RevokedAt = now;
+            UserId = userId, TokenHash = tokenHash, CreatedAt = now,
+            ExpiresAt = expiresAt, RequestedByUserId = adminUserId,
+            Reason = request.Reason.Trim()
+        };
+        _db.PasswordResetTokens.Add(entry);
+        await _db.SaveChangesAsync(cancellationToken);
+        await issueTx.CommitAsync(cancellationToken);
+
+        // Token chỉ xuất hiện trong email; DB chỉ lưu SHA-256.
+        var link = new Uri(baseUri, "/PasswordRecovery/Reset?token=" +
+            Uri.EscapeDataString(rawToken)).ToString();
+        try
+        {
+            await _emailSender.SendAsync(user.Email, link, cancellationToken);
+        }
+        catch (Exception ex)
+        {
+            entry.UsedAt = DateTime.UtcNow; // Vô hiệu hóa token chưa gửi thành công.
+            await _db.SaveChangesAsync(CancellationToken.None);
+            _logger.LogError(ex, "Gửi liên kết reset thất bại: admin={AdminId}, user={UserId}",
+                adminUserId, userId);
+            throw new ConflictException("RESET_EMAIL_FAILED", "Không thể gửi email đặt lại mật khẩu.");
         }
 
-        // 14. Lưu toàn bộ thay đổi trong cùng Transaction.
+        _logger.LogInformation("Admin password reset requested: admin={AdminId}, user={UserId}, tokenRecord={TokenId}",
+            adminUserId, userId, entry.PasswordResetTokenId);
+        return new AdminResetPasswordResponse { UserId = userId, ExpiresAt = expiresAt };
+    }
+
+    // Token sử dụng một lần, cập nhật mật khẩu và thu hồi mọi phiên trong cùng transaction.
+    public async Task CompleteResetAsync(
+        Roomify.API.DTOs.Auth.CompletePasswordResetRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(request.Token) ||
+            !PasswordValidator.IsValid(request.NewPassword) ||
+            request.NewPassword != request.ConfirmPassword)
+            throw new BadRequestException("INVALID_RESET_REQUEST",
+                "Liên kết hoặc mật khẩu không hợp lệ; mật khẩu phải đủ mạnh và xác nhận khớp.");
+        if (request.Token.Length > 256)
+            throw new BadRequestException("INVALID_RESET_TOKEN", "Liên kết không hợp lệ.");
+
+        var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+            System.Text.Encoding.UTF8.GetBytes(request.Token)));
+        await using var tx = await _db.Database.BeginTransactionAsync(
+            System.Data.IsolationLevel.Serializable, cancellationToken);
+        var token = await _db.PasswordResetTokens.Include(x => x.User)
+            .ThenInclude(x => x.Role)
+            .SingleOrDefaultAsync(x => x.TokenHash == hash, cancellationToken);
+        var now = DateTime.UtcNow;
+        if (token is null || !token.RequestedByUserId.HasValue ||
+            token.UsedAt.HasValue || token.ExpiresAt <= now ||
+            token.User.Status != "ACTIVE" || !token.User.EmailVerified ||
+            token.User.Role?.RoleCode is not ("STUDENT" or "LANDLORD"))
+            throw new BadRequestException("RESET_TOKEN_INVALID_OR_EXPIRED",
+                "Liên kết đã hết hạn, đã dùng hoặc không hợp lệ.");
+
+        var user = token.User;
+        if (_passwordHasher.VerifyHashedPassword(user, user.PasswordHash, request.NewPassword)
+            != PasswordVerificationResult.Failed)
+            throw new BadRequestException("PASSWORD_UNCHANGED", "Mật khẩu mới phải khác mật khẩu cũ.");
+
+        user.PasswordHash = _passwordHasher.HashPassword(user, request.NewPassword);
+        user.MustChangePassword = false;
+        user.TemporaryPasswordExpiresAt = null;
+        user.PasswordResetAt = now;
+        user.PasswordResetByUserId = token.RequestedByUserId;
+        user.UpdatedAt = now;
+        user.SecurityVersion = checked(user.SecurityVersion + 1);
+        var activeTokens = await _db.PasswordResetTokens
+            .Where(x => x.UserId == user.UserId && x.UsedAt == null)
+            .ToListAsync(cancellationToken);
+        foreach (var t in activeTokens) t.UsedAt = now;
+        var refresh = await _db.RefreshTokens
+            .Where(x => x.UserId == user.UserId && x.RevokedAt == null)
+            .ToListAsync(cancellationToken);
+        foreach (var t in refresh) t.RevokedAt = now;
         await _db.SaveChangesAsync(cancellationToken);
-
-        await transaction.CommitAsync(cancellationToken);
-
-        // 15. Trả mật khẩu tạm thời cho Admin.
-        return new AdminResetPasswordResponse
-        {
-            UserId = user.UserId,
-
-            Email = user.Email,
-
-            TemporaryPassword = temporaryPassword,
-
-            TemporaryPasswordExpiresAt = expiresAt,
-
-            MustChangePassword = true,
-
-            PasswordResetAt = now,
-
-            PasswordResetByUserId = adminUserId,
-
-            Message = "Cấp lại mật khẩu thành công."
-        };
+        await tx.CommitAsync(cancellationToken);
+        _logger.LogInformation("Password reset completed: user={UserId}, requestRecord={TokenId}",
+            user.UserId, token.PasswordResetTokenId);
     }
 
     // ============================================================

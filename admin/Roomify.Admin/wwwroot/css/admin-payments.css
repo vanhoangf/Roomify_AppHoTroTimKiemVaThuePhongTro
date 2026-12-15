@@ -1,4 +1,4 @@
-﻿.payments-page {
+.payments-page {
     width: 100%;
     padding-bottom: 40px;
 }
@@ -740,3 +740,58 @@
         flex-direction: column;
     }
 }
+
+
+/* ===============================================================
+   ROOMIFY ADMIN / TITANIUM CORE V.03 / STEP 10
+   Chỉ đổi giao diện; không thay đổi binding hoặc luồng xử lý.
+   =============================================================== */
+
+.payments-page{--ti-bg:#10151E;--ti-card:#1B2633;--ti-panel:#243241;--ti-border:#405064;--ti-fg:#F3F7FC;--ti-muted:#BCCADA;--ti-accent:#FF8736;color:var(--ti-fg);}
+.payments-page .payments-heading h1{color:var(--ti-fg);font-family:'Chakra Petch','Be Vietnam Pro',sans-serif;}
+.payments-page .payments-breadcrumb, .payments-page .payments-breadcrumb span, .payments-page .payments-heading p{color:var(--ti-muted);}
+.payments-page .payments-breadcrumb strong{color:#FFAC74;}
+.payments-page .payments-status-tabs{background:var(--ti-card);border:1px solid var(--ti-border);}
+.payments-page .payments-status-tabs a{background:var(--ti-panel);color:var(--ti-muted);}
+.payments-page .payments-status-tabs a:hover{background:#344459;color:#fff;}
+.payments-page .payments-status-tabs a.active{background:var(--ti-accent);color:#171B21;}
+.payments-page .payments-kpi-card, .payments-page .payments-filter-card, .payments-page .payments-table-card{background:var(--ti-card);border:1px solid var(--ti-border);box-shadow:0 12px 30px rgba(0,0,0,.10);}
+.payments-page .payments-kpi-card > span, .payments-page .payments-kpi-card small{color:var(--ti-muted);}
+.payments-page .payments-kpi-card > strong{color:var(--ti-fg);}
+.payments-page .payments-search input, .payments-page .payments-filter-row select, .payments-page .payments-page-size select{background:#121C27;color:var(--ti-fg);border:1px solid var(--ti-border);color-scheme:dark;}
+.payments-page .payments-search input::placeholder{color:#9EADC0;opacity:1;}
+.payments-page .payments-search input:focus, .payments-page .payments-filter-row select:focus{border-color:var(--ti-accent);outline:2px solid rgba(255,135,54,.16);}
+.payments-page .payments-search svg{color:#AFC0D2;}
+.payments-page .payments-filter-button{background:var(--ti-accent);color:#171B21;border-color:var(--ti-accent);}
+.payments-page .payments-reset-button, .payments-page .payments-export-button{background:var(--ti-panel);color:var(--ti-fg);border:1px solid var(--ti-border);}
+.payments-page .payments-table-wrapper{background:var(--ti-card);}
+.payments-page .payments-table{background:transparent;color:var(--ti-fg);}
+.payments-page .payments-table th{background:#263749;color:#DCE8F5;border-color:var(--ti-border);}
+.payments-page .payments-table td{background:#1C2734;color:#D4E1ED;border-color:#354659;}
+.payments-page .payments-table tbody tr:nth-child(even) td{background:#22303D;}
+.payments-page .payments-table tbody tr:hover td{background:#304052;}
+.payments-page .payments-table .payment-row-cancelled td{color:#C1CDDA;}
+.payments-page .payments-table-footer{background:#1B2633;color:var(--ti-muted);border-top:1px solid var(--ti-border);}
+.payments-page .payments-page-size, .payments-page .payments-result-info{color:var(--ti-muted);}
+.payments-page .payments-result-info strong{color:var(--ti-fg);}
+.payments-page .payments-pagination a{background:var(--ti-panel);border:1px solid var(--ti-border);color:var(--ti-fg);}
+.payments-page .payments-pagination a.active{background:var(--ti-accent);color:#171B21;border-color:var(--ti-accent);}
+.payments-page .payments-pagination a.disabled{opacity:.45;}
+.payments-page .payments-state{background:var(--ti-card);color:var(--ti-muted);}
+.payments-page .payments-state h2{color:var(--ti-fg);}
+.payments-page .payment-action-button{background:var(--ti-panel);border:1px solid var(--ti-border);color:var(--ti-fg);}
+.payments-page .payment-action-menu{background:#202D3C;border:1px solid var(--ti-border);}
+.payments-page .payment-action-menu .dropdown-item{color:var(--ti-fg);}
+.payments-page .payment-action-menu .dropdown-item:hover{background:#35485D;color:#fff;}
+.payments-page .payment-code-cell strong, .payments-page .payment-person-cell strong, .payments-page .payment-room-cell strong, .payments-page .payment-money-cell strong, .payments-page .payment-date-cell strong{color:var(--ti-fg);}
+.payments-page .payment-code-cell span, .payments-page .payment-person-cell span, .payments-page .payment-room-cell span, .payments-page .payment-money-cell span, .payments-page .payment-date-cell span{color:var(--ti-muted);}
+
+.payments-page .payment-id-cell strong, .payments-page .payment-contract-cell strong, .payments-page .payment-amount-cell strong {color:#F3F7FC;}
+.payments-page .payment-id-cell span, .payments-page .payment-contract-cell span, .payments-page .payment-amount-cell span {color:#BBCADA;}
+.payments-page .payments-kpi-card.revenue{background:linear-gradient(135deg,#233445,#1D2937);}
+
+.payment-status-pending, .payments-tab-count.pending {background:#49371F;color:#FFD392;}
+.payment-status-paid, .payments-tab-count.paid {background:#193C35;color:#81E3BC;}
+.payment-status-failed, .payments-tab-count.failed {background:#4A2831;color:#FFACB8;}
+.payment-status-cancelled, .payments-tab-count.cancelled {background:#323C49;color:#CAD4E0;}
+.payment-type-deposit, .payment-type-rent, .payment-type-utility, .payment-type-other {background:#293C4E;color:#C3DDFB;}

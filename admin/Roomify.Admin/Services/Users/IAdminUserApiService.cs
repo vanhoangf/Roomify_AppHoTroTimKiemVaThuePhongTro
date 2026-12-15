@@ -1,4 +1,4 @@
-﻿using Roomify.Admin.Models.Common;
+using Roomify.Admin.Models.Common;
 using Roomify.Admin.Models.Users;
 
 namespace Roomify.Admin.Services.Users;
@@ -30,6 +30,9 @@ public interface IAdminUserApiService
     Task<ApiResult<AdminUserDto>> VerifyStudentAsync(
         long studentId,
         CancellationToken cancellationToken = default);
+
+    Task<ApiResult<AdminPasswordResetResponseDto>> RequestPasswordResetAsync(
+        long userId, string reason, CancellationToken cancellationToken = default);
 
     Task<ApiResult<AdminUserDto>> VerifyLandlordAsync(
         long landlordId,

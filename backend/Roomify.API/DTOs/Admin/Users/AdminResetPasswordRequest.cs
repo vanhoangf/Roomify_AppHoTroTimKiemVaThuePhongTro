@@ -1,10 +1,8 @@
-﻿using System.ComponentModel.DataAnnotations;
-
+using System.ComponentModel.DataAnnotations;
 namespace Roomify.API.DTOs.Admin.Users;
-
-public class AdminResetPasswordRequest
+public sealed class AdminResetPasswordRequest
 {
-    // Xác nhận Admin đã kiểm tra danh tính chủ tài khoản.
-    [Required]
-    public bool? IdentityConfirmed { get; set; }
+    [Required] public bool? IdentityConfirmed { get; set; }
+    [Required, MinLength(10), MaxLength(500)]
+    public string Reason { get; set; } = string.Empty;
 }

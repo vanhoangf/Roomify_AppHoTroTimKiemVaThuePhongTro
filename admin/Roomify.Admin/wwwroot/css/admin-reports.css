@@ -1,4 +1,4 @@
-﻿.reports-page {
+.reports-page {
     width: 100%;
     padding-bottom: 40px;
 }
@@ -709,4 +709,184 @@
         align-items: flex-start;
         flex-direction: column;
     }
+}
+
+/* =============================================================
+   ROOMIFY ADMIN / TITANIUM CORE V.03 — GIAI ĐOẠN 09
+   Override có phạm vi: giữ nguyên MVC, form, route và hành động.
+   ============================================================= */
+
+.reports-page {color:#EDF3FA; font-family:'Be Vietnam Pro',system-ui,sans-serif;}
+.reports-page .reports-heading h1 {color:#F5F7FA; font-family:'Chakra Petch',sans-serif; letter-spacing:.01em;}
+.reports-page .reports-heading p,
+.reports-page .reports-breadcrumb,
+.reports-page .reports-breadcrumb a {color:#AEBFD0;}
+.reports-page .reports-breadcrumb strong {color:#FFAC70;}
+.reports-page .reports-kpi-card,
+.reports-page .reports-filter-section,
+.reports-page .reports-table-section,
+.reports-page .reports-status-section,
+.reports-page .reports-state-card,
+.reports-page .reports-table-card,
+.reports-page .reports-statistics,
+.reports-page .reports-panel,
+.reports-page .reports-filters,
+.reports-page .reports-table-container,
+.reports-page .reports-tabs-container {background:#1C2632; color:#EDF3FA; border-color:#39495B;}
+.reports-page .unused-never {background:#253342; color:#EDF3FA; border-color:#415367;}
+.reports-page .reports-search,
+.reports-page .reports-search input,
+.reports-page .reports-filter-row select,
+.reports-page .reports-page-size select {background:#121D28; color:#EDF3FA; border-color:#46576B;}
+.reports-page .reports-export-button,
+.reports-page .reports-reset-button,
+.reports-page .reports-pagination a,
+.reports-page .reports-status-tabs a,
+.reports-page .report-action-button {background:#263340; color:#F1F5FA; border-color:#526176;}
+.reports-page .reports-kpi-card > strong,
+.reports-page .report-id-cell strong,
+.reports-page .report-user-cell strong,
+.reports-page .report-room-cell strong {color:#F2F7FC;}
+.reports-page .reports-kpi-card small,
+.reports-page .report-id-cell span,
+.reports-page .report-user-cell span,
+.reports-page .report-room-cell span,
+.reports-page .report-reason,
+.reports-page .report-date,
+.reports-page .reports-result-info {color:#B8C7D8;}
+.reports-page input::placeholder, .reports-page textarea::placeholder {color:#9EADBF; opacity:1;}
+.reports-page input:focus, .reports-page select:focus, .reports-page textarea:focus {outline:2px solid #FF8736; outline-offset:1px; border-color:#FF8736;}
+.reports-page select option {background:#182330;color:#F1F5FA;}
+.reports-page a:focus-visible, .reports-page button:focus-visible {outline:2px solid #FF8736; outline-offset:3px;}
+
+.reports-page .reports-table {background:#1B2632;color:#EDF3FA;}
+.reports-page .reports-table th {background:#263648;color:#CDD9E7;border-color:#415266;}
+.reports-page .reports-table td {color:#E8F0FA;border-color:#39495B;}
+.reports-page .reports-table tbody tr:hover,
+.reports-page .reports-table tbody tr.report-open-row:hover {background:#303C49;}
+.reports-page .reports-table tbody tr, .reports-page .reviews-table tbody tr {background:#1E2A37;}
+.reports-page .reports-table tbody tr:nth-child(even), .reports-page .reviews-table tbody tr:nth-child(even) {background:#23313F;}
+
+ .reports-page .reports-table tbody tr.report-open-row { background: #29271f; }
+.reports-page .reports-status-tabs a.active, .reports-page .reports-pagination a.active { background: #FF8736; color: #151920; border-color: #FF8736; }
+.reports-page .reports-status-tabs a.active.open, .reports-page .reports-status-tabs a.active.rejected { background: #FF8736; color: #151920; }
+.reports-page .report-status-open {background:#4c361f;color:#ffd098}
+.reports-page .report-status-resolved {background:#173d33;color:#a6efd0}
+.reports-page .report-status-rejected {background:#49252f;color:#ffc3ca}
+.reports-page .report-action-menu { background:#1b2530; border:1px solid #465568; }
+.reports-page .report-action-menu .dropdown-item {color:#edf3fa}
+.reports-page .report-action-menu .dropdown-item:hover {background:#304052;color:#fff}
+.reports-page .reports-filter-button {background:#FF8736;color:#151920;border-color:#FF8736}
+.reports-page .reports-kpi-icon {background:#303b49}
+
+/* =========================================================
+   09.1 — Contrast & surfaces / Titanium Core V.03
+   Chỉ chỉnh giao diện, không tác động form, route hoặc nghiệp vụ.
+   ========================================================= */
+.reports-page .reports-status-tabs,
+.reports-page .reports-filter-card,
+.reports-page .reports-filter-section,
+.reports-page .reports-table-footer,
+.reports-page .reports-table-section,
+.reports-page .reports-state-card {
+    background: #1C2632;
+    color: #F2F6FC;
+    border-color: #3B4B5D;
+}
+.reports-page .reports-status-tabs a {
+    color: #D5DFEB;
+}
+.reports-page .reports-status-tabs a:hover:not(.active) {
+    background: #303F50;
+    color: #FFFFFF;
+}
+.reports-page .reports-tab-count.neutral {
+    background: #3A485A;
+    color: #F6F8FC;
+}
+.reports-page .reports-filter-row input,
+.reports-page .reports-filter-row select,
+.reports-page .reports-page-size select {
+    background: #111D29;
+    color: #F3F7FC;
+    border-color: #506177;
+}
+.reports-page .reports-filter-row input::placeholder {
+    color: #B9C8D9;
+    opacity: 1;
+}
+.reports-page .reports-table-footer,
+.reports-page .reports-page-size,
+.reports-page .reports-result-info,
+.reports-page .reports-result-info strong {
+    color: #CDD9E8;
+}
+.reports-page .reports-reset-button,
+.reports-page .reports-export-button,
+.reports-page .reports-pagination a {
+    background: #263544;
+    color: #EEF4FC;
+    border-color: #506177;
+}
+.reports-page .reports-reset-button:hover,
+.reports-page .reports-export-button:hover,
+.reports-page .reports-pagination a:hover:not(.active) {
+    background: #34465A;
+    color: #FFFFFF;
+}
+.reports-page .reports-state-card h2 {color:#F2F6FC;}
+.reports-page .reports-state-card p {color:#BECBDD;}
+.reports-page .reports-kpi-card > span,
+.reports-page .reports-kpi-card > p {color:#CAD6E5;}
+.reports-page .reports-filter-button {background:#FF8736;color:#171B20;border-color:#FF8736;}
+
+/* =========================================================
+   09.2 — Sửa ô tìm kiếm Báo cáo bị viền chồng viền
+   Chỉ khung ngoài có viền; input bên trong không tự vẽ viền.
+   ========================================================= */
+.reports-page .reports-filter-row .reports-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    height: 44px;
+    padding: 0 13px;
+    background: #111D29;
+    border: 1px solid #506177;
+    border-radius: 9px;
+    box-shadow: none;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+.reports-page .reports-filter-row .reports-search:focus-within {
+    border-color: #FF8736;
+    box-shadow: 0 0 0 2px rgba(255,135,54,.16);
+}
+.reports-page .reports-filter-row .reports-search svg {
+    flex: 0 0 17px;
+    width: 17px;
+    height: 17px;
+    fill: #AABBD0;
+}
+.reports-page .reports-filter-row .reports-search input,
+.reports-page .reports-filter-row .reports-search input:focus,
+.reports-page .reports-filter-row .reports-search input:focus-visible {
+    flex: 1 1 auto;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: #F3F7FC;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    outline-offset: 0;
+    box-shadow: none;
+    appearance: none;
+}
+.reports-page .reports-filter-row .reports-search input::placeholder {
+    color: #B9C8D9;
+    opacity: 1;
 }

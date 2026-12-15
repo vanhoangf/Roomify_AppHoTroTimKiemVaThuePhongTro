@@ -1,4 +1,4 @@
-﻿.review-detail-page {
+.review-detail-page {
     width: 100%;
     padding-bottom: 40px;
 }
@@ -993,3 +993,123 @@
         flex-direction: column;
     }
 }
+
+/* =============================================================
+   ROOMIFY ADMIN / TITANIUM CORE V.03 — GIAI ĐOẠN 09
+   Override có phạm vi: giữ nguyên MVC, form, route và hành động.
+   ============================================================= */
+
+.review-detail-page {color:#EDF3FA; font-family:'Be Vietnam Pro',system-ui,sans-serif;}
+.review-detail-page .review-detail-heading h1 {color:#F5F7FA; font-family:'Chakra Petch',sans-serif; letter-spacing:.01em;}
+.review-detail-page .review-detail-heading p,
+.review-detail-page .review-detail-breadcrumb,
+.review-detail-page .review-detail-breadcrumb a {color:#AEBFD0;}
+.review-detail-page .review-detail-breadcrumb strong {color:#FFAC70;}
+.review-detail-page .review-summary-card,
+.review-detail-page .review-detail-main,
+.review-detail-page .review-detail-sidebar,
+.review-detail-page .review-detail-card,
+.review-detail-page .review-side-card,
+.review-detail-page .review-card,
+.review-detail-page .review-detail-error,
+.review-detail-page .review-moderation-card,
+.review-detail-page .review-action-preview {background:#1C2632; color:#EDF3FA; border-color:#39495B;}
+.review-detail-page .review-comment-box,
+.review-detail-page .review-rating-display,
+.review-detail-page .review-room-box,
+.review-detail-page .review-student-profile,
+.review-detail-page .review-contract-info,
+.review-detail-page .review-contract-info > div,
+.review-detail-page .review-moderation-info,
+.review-detail-page .review-moderation-info > div,
+.review-detail-page .review-not-moderated,
+.review-detail-page .review-not-moderated > div,
+.review-detail-page .review-side-info,
+.review-detail-page .review-side-info > div,
+.review-detail-page .review-hide-preview,
+.review-detail-page .review-show-preview,
+.review-detail-page .review-moderated-label {background:#253342; color:#EDF3FA; border-color:#415367;}
+.review-detail-page .unused-never {background:#121D28; color:#EDF3FA; border-color:#46576B;}
+.review-detail-page .review-detail-back,
+.review-detail-page .moderation-cancel-button,
+.review-detail-page .review-view-room-link {background:#263340; color:#F1F5FA; border-color:#526176;}
+.review-detail-page .review-summary-card h2,
+.review-detail-page .review-card-heading h2,
+.review-detail-page .review-side-heading h2,
+.review-detail-page .review-room-main strong,
+.review-detail-page .review-student-profile strong,
+.review-detail-page .review-side-info strong {color:#F2F7FC;}
+.review-detail-page .review-summary-meta,
+.review-detail-page .review-card-heading p,
+.review-detail-page .review-room-main span,
+.review-detail-page .review-room-main small,
+.review-detail-page .review-student-profile span,
+.review-detail-page .review-side-info span,
+.review-detail-page .review-comment-box > span,
+.review-detail-page .review-comment-box p,
+.review-detail-page .review-contract-info span,
+.review-detail-page .review-moderation-info span {color:#B8C7D8;}
+.review-detail-page input::placeholder, .review-detail-page textarea::placeholder {color:#9EADBF; opacity:1;}
+.review-detail-page input:focus, .review-detail-page select:focus, .review-detail-page textarea:focus {outline:2px solid #FF8736; outline-offset:1px; border-color:#FF8736;}
+.review-detail-page select option {background:#182330;color:#F1F5FA;}
+.review-detail-page a:focus-visible, .review-detail-page button:focus-visible {outline:2px solid #FF8736; outline-offset:3px;}
+
+ .review-detail-page .detail-review-status-visible {background:#173d33;color:#a6efd0}
+.review-detail-page .detail-review-status-hidden {background:#49252f;color:#ffc3ca}
+.review-detail-page .review-code {background:#33404d;color:#bde4ff}
+.review-moderation-modal .modal-content {background:#1b2531;color:#eff4fb;border:1px solid #465568}
+.review-moderation-modal .modal-header, .review-moderation-modal .modal-body, .review-moderation-modal .modal-footer {background:#1b2531;color:#eff4fb;border-color:#405064}
+.review-moderation-modal .modal-title, .review-moderation-modal .moderation-review-summary strong, .review-moderation-modal .hide-review-warning strong, .review-moderation-modal .show-review-info strong {color:#f4f7fb}
+.review-moderation-modal .modal-header p, .review-moderation-modal .moderation-review-summary small, .review-moderation-modal .hide-review-warning p, .review-moderation-modal .show-review-info p {color:#c4cedb}
+.review-moderation-modal .moderation-review-summary, .review-moderation-modal .hide-review-warning, .review-moderation-modal .show-review-info {background:#253443;border:1px solid #405064;color:#f4f7fb}
+.review-moderation-modal .moderation-cancel-button {background:#2b3949;color:#f4f7fb;border-color:#566579}
+
+/* =========================================================
+   09.1 — Review details: contrast fixes / Titanium Core V.03
+   ========================================================= */
+.review-detail-page .review-rating-number {
+    background:#364251;color:#FFB15F;border:1px solid #556477;
+}
+.review-detail-page .review-contract-info,
+.review-detail-page .review-contract-info > div,
+.review-detail-page .review-moderation-info,
+.review-detail-page .review-moderation-info > div,
+.review-detail-page .review-side-info,
+.review-detail-page .review-side-info > div,
+.review-detail-page .review-comment-box,
+.review-detail-page .review-rating-display {
+    background:#243241;color:#F1F5FB;border-color:#405166;
+}
+.review-detail-page .review-contract-info > div,
+.review-detail-page .review-moderation-info > div,
+.review-detail-page .review-side-info > div {border-bottom-color:#435468;}
+.review-detail-page .review-contract-info span,
+.review-detail-page .review-moderation-info span,
+.review-detail-page .review-side-info span,
+.review-detail-page .review-comment-box > span {color:#C2D0E0;}
+.review-detail-page .review-contract-info strong,
+.review-detail-page .review-moderation-info strong,
+.review-detail-page .review-side-info strong,
+.review-detail-page .review-comment-box p {color:#F5F8FC;}
+.review-detail-page .review-moderated-label {background:#354354;color:#EAF1FC;border-color:#53657A;}
+.review-detail-page .review-detail-alert.error {background:#422B35;color:#FFD6DF;border-color:#945566;}
+.review-detail-page .review-detail-error {background:#1C2632;border-color:#405166;}
+.review-detail-page .review-detail-error h1 {color:#F4F7FC;}
+.review-detail-page .review-detail-error p {color:#BECCDE;}
+.review-detail-page .review-detail-primary-link {background:#FF8736;color:#171B20;}
+.review-detail-page .review-detail-back {background:#263544;color:#F3F7FC;border-color:#506177;}
+.review-detail-page .review-detail-back:hover {background:#34465A;color:#FFFFFF;}
+.review-detail-page .review-contract-info .review-contract-info,
+.review-detail-page .review-moderation-info .review-moderation-info {color:#F5F8FC;}
+/* Modal nằm ngoài root .review-detail-page, nên dùng selector riêng. */
+.review-moderation-modal .modal-content,
+.review-moderation-modal .modal-header,
+.review-moderation-modal .modal-body,
+.review-moderation-modal .modal-footer {background:#1C2632;color:#F3F7FC;border-color:#405166;}
+.review-moderation-modal .moderation-review-summary,
+.review-moderation-modal .hide-review-warning,
+.review-moderation-modal .show-review-info {background:#263544;color:#F3F7FC;border-color:#45566B;}
+.review-moderation-modal .moderation-review-summary strong,
+.review-moderation-modal .hide-review-warning strong,
+.review-moderation-modal .show-review-info strong {color:#F4F8FD;}
+.review-moderation-modal .moderation-cancel-button {background:#2C3C4D;color:#F3F7FC;border-color:#52657A;}

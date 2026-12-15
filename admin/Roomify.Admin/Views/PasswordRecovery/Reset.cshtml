@@ -1,0 +1,24 @@
+@model Roomify.Admin.Models.Users.CompletePasswordResetDto
+@{ Layout = null; ViewData["Title"] = "Đặt lại mật khẩu Roomify"; }
+<!doctype html><html lang="vi"><head><meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="referrer" content="no-referrer" />
+<title>Đặt lại mật khẩu | Roomify</title>
+<style>
+body{font-family:system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;background:#0c1017;color:#f3f6fa;margin:0}
+main{box-sizing:border-box;width:min(440px,94vw);padding:30px;background:#19212c;border:1px solid #3b4c60;border-top:3px solid #ff8736;border-radius:12px}
+h1{font-size:1.5rem}label{display:block;margin:18px 0 6px}input{box-sizing:border-box;width:100%;padding:12px;border-radius:6px;border:1px solid #546477;background:#0c1017;color:white}
+button{width:100%;margin-top:22px;padding:13px;background:#ff8736;color:#171b20;border:0;border-radius:6px;font-weight:bold;cursor:pointer}p{color:#bbcad7;line-height:1.5}.validation-summary-errors{color:#ff9d9d}
+</style></head><body><main>
+<h1>Đặt lại mật khẩu</h1>
+<p>Liên kết chỉ dùng một lần. Mật khẩu mới cần 8–100 ký tự, gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.</p>
+<form asp-action="Reset" method="post">
+@Html.AntiForgeryToken()
+<input type="hidden" asp-for="Token" />
+<div asp-validation-summary="All"></div>
+<label asp-for="NewPassword">Mật khẩu mới</label>
+<input asp-for="NewPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="100" />
+<label asp-for="ConfirmPassword">Xác nhận mật khẩu</label>
+<input asp-for="ConfirmPassword" type="password" autocomplete="new-password" required maxlength="100" />
+<button type="submit">Đặt lại mật khẩu</button>
+</form></main></body></html>

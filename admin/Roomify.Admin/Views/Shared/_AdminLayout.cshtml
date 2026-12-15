@@ -1,4 +1,4 @@
-﻿@{
+@{
     var pageTitle = ViewData["Title"]?.ToString() ?? "Roomify Admin";
 }
 
@@ -23,6 +23,11 @@
     <link rel="stylesheet"
       href="~/css/admin-final-pass.css"
       asp-append-version="true" />
+    <!-- Titanium Core V.03: giao diện chung, không can thiệp nghiệp vụ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/admin-titanium-core.css" asp-append-version="true" />
 </head>
 
 <body class="admin-body">
@@ -43,8 +48,7 @@
 
     </div>
 
-    <div class="sidebar-overlay"
-         id="sidebarOverlay"></div>
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
 

@@ -1,457 +1,138 @@
-﻿:root {
-    --roomify-primary: #004ac6;
-    --roomify-primary-hover: #003b9f;
-    --roomify-bg: #f7f9fc;
-    --roomify-surface: #ffffff;
-    --roomify-text: #10233f;
-    --roomify-muted: #68758a;
-    --roomify-border: #dfe5ee;
-    --roomify-danger: #d92d20;
-    --roomify-danger-bg: #fff4f2;
-    --roomify-success: #16a34a;
+/* Roomify Admin / Titanium Core V.03 — Authentication shell
+   Chỉ dùng cho _AuthLayout. Không thay đổi hành vi xác thực. */
+:root {
+    --auth-bg: #0c1017;
+    --auth-surface: #1b2531;
+    --auth-surface-hover: #222f3e;
+    --auth-input: #111a25;
+    --auth-stroke: #36465a;
+    --auth-primary: #ff8736;
+    --auth-primary-hover: #ff9b55;
+    --auth-text: #f3f6fa;
+    --auth-muted: #bdc9d8;
+    --auth-soft: #93a4ba;
+    --auth-danger: #ff9c9c;
 }
-
-* {
-    box-sizing: border-box;
+*, *::before, *::after { box-sizing: border-box; }
+html { min-height: 100%; }
+body.auth-body {
+    min-height: 100vh; margin: 0; color: var(--auth-text);
+    font-family: "Be Vietnam Pro", "Segoe UI", sans-serif;
+    background: radial-gradient(ellipse at 13% 55%, rgba(255,135,54,.085), transparent 37%),
+                radial-gradient(ellipse at 93% 8%, rgba(70,95,126,.1), transparent 38%), var(--auth-bg);
 }
-
-html,
-body {
-    min-height: 100%;
-}
-
-    body.auth-body {
-        margin: 0;
-        font-family: Inter, "Segoe UI", Arial, sans-serif;
-        background: linear-gradient( 180deg, #f9fbff 0%, #f4f7fb 100% );
-        color: var(--roomify-text);
-    }
-
-.auth-page {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-
-/* =========================================================
-   TOP BAR
-   ========================================================= */
-
-.auth-topbar {
-    padding: 24px 10%;
-}
-
-.auth-topbar-inner {
-    max-width: 1024px;
-    margin: 0 auto;
-    min-height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    font-size: 12px;
-    color: var(--roomify-muted);
-}
-
-.security-note,
-.system-status {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-    .security-note svg {
-        width: 14px;
-        height: 14px;
-        fill: currentColor;
-    }
-
-.status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--roomify-success);
-}
-
-
-/* =========================================================
-   MAIN
-   ========================================================= */
-
+.auth-page { min-height: 100vh; display: flex; flex-direction: column; }
+.auth-topbar { padding: 0 5%; border-bottom: 1px solid rgba(125,149,178,.16); background: rgba(11,16,24,.86); }
+.auth-topbar-inner { min-height: 64px; max-width: 1440px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 18px; color: var(--auth-muted); font-size: 12px; }
+.security-note, .system-status { display: inline-flex; align-items: center; gap: 10px; }
+.security-note svg { width: 18px; height: 18px; fill: var(--auth-primary); }
+.system-status { color: #c3d2e2; }
+.status-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #44d4a9; box-shadow: 0 0 0 4px rgba(68,212,169,.1); }
 .auth-main {
     flex: 1;
     display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 24px 20px 40px;
-}
-
-.login-card {
-    width: min(460px, 100%);
-    background: var(--roomify-surface);
-    border: 1px solid rgba(15, 35, 64, 0.06);
-    border-radius: 16px;
-    padding: 40px;
-    box-shadow: 0 20px 50px rgba(20, 45, 85, 0.08), 0 4px 14px rgba(20, 45, 85, 0.04);
-}
-
-
-/* =========================================================
-   BRAND
-   ========================================================= */
-
-.login-brand {
-    text-align: center;
-    margin-bottom: 32px;
-}
-
-.logo-box {
-    width: 64px;
-    height: 64px;
-    margin: 0 auto 16px;
-    display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 14px;
-    background: #f4f8ff;
-    border: 1px solid #e3ebf8;
-}
-
-    .logo-box img {
-        display: block;
-        max-width: 54px;
-        max-height: 54px;
-        width: auto;
-        height: auto;
-        object-fit: contain;
-    }
-
-.login-brand h1 {
-    margin: 0;
-    font-size: 28px;
-    line-height: 36px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-}
-
-.login-brand p {
-    margin: 4px 0 0;
-    color: var(--roomify-muted);
-    font-size: 14px;
-}
-
-
-/* =========================================================
-   FORM
-   ========================================================= */
-
-.login-form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.form-field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.field-label {
-    margin: 0;
-    font-size: 14px;
-    line-height: 21px;
-    font-weight: 600;
-}
-
-    .field-label span {
-        color: var(--roomify-danger);
-    }
-
-.password-label-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.forgot-placeholder {
-    font-size: 12px;
-    color: var(--roomify-muted);
-}
-
-.input-wrapper {
-    position: relative;
-}
-
-.input-icon {
-    position: absolute;
-    left: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    pointer-events: none;
-    color: #7b8798;
-}
-
-    .input-icon svg {
-        width: 17px;
-        height: 17px;
-        fill: currentColor;
-    }
-
-.roomify-input {
-    height: 46px;
-    padding-left: 42px;
-    border: 1px solid var(--roomify-border);
-    border-radius: 9px;
-    font-size: 14px;
-    color: var(--roomify-text);
-    box-shadow: none;
-}
-
-.password-input {
-    padding-right: 48px;
-}
-
-.roomify-input::placeholder {
-    color: #98a2b3;
-}
-
-.roomify-input:focus {
-    border-color: var(--roomify-primary);
-    box-shadow: 0 0 0 3px rgba(0, 74, 198, 0.09);
-}
-
-.password-toggle {
-    position: absolute;
-    right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 36px;
-    height: 36px;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: #667085;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-}
-
-    .password-toggle:hover {
-        background: #f2f4f7;
-    }
-
-    .password-toggle svg {
-        width: 19px;
-        height: 19px;
-        fill: currentColor;
-    }
-
-.field-helper {
-    font-size: 12px;
-    line-height: 18px;
-    color: var(--roomify-muted);
-}
-
-.field-error {
-    font-size: 12px;
-    color: var(--roomify-danger);
-}
-
-    .field-error:empty {
-        display: none;
-    }
-
-
-/* =========================================================
-   REMEMBER
-   ========================================================= */
-
-.remember-row {
-    min-height: 24px;
-    display: flex;
-    align-items: center;
-}
-
-.remember-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-    .remember-label .form-check-input {
-        margin: 0;
-        width: 16px;
-        height: 16px;
-        cursor: pointer;
-    }
-
-
-/* =========================================================
-   ALERT
-   ========================================================= */
-
-.login-alert {
     width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px;
-    border: 1px solid #f5c2bd;
-    border-radius: 9px;
-    background: var(--roomify-danger-bg);
-    color: #b42318;
-    font-size: 13px;
-    line-height: 18px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 44px 20px 52px;
 }
-
-    .login-alert > div {
-        flex: 1;
-        min-width: 0;
-        word-break: normal;
-        overflow-wrap: normal;
-    }
-
-    .login-alert svg {
-        flex: 0 0 16px;
-        width: 16px;
-        height: 16px;
-        fill: currentColor;
-    }
-
-
-/* =========================================================
-   BUTTON
-   ========================================================= */
-
-.btn-login {
-    height: 46px;
-    border: none;
-    border-radius: 9px;
-    background: var(--roomify-primary);
-    color: white;
-    font-size: 14px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    transition: background-color 0.15s ease, transform 0.1s ease;
+.auth-intro { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; min-height: 540px; padding: clamp(28px,4vw,62px) 0 18px 10px; position: relative; }
+.auth-intro::before { content: ""; position: absolute; left: 0; top: 25px; height: 84%; border-left: 2px solid rgba(255,135,54,.5); }
+.auth-intro-content { max-width: 600px; }
+.auth-kicker, .login-card-kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--auth-primary); font-family: "Chakra Petch", sans-serif; font-size: 12px; letter-spacing: 1.8px; font-weight: 600; }
+.auth-kicker-dot, .login-card-kicker-mark { display: inline-block; width: 9px; height: 9px; flex: none; background: var(--auth-primary); transform: rotate(45deg); box-shadow: 0 0 14px rgba(255,135,54,.45); }
+.auth-intro-heading { margin: 36px 0 21px; font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: clamp(42px, 5.2vw, 78px); line-height: 1.07; letter-spacing: -.03em; color: #f8fafc; }
+.auth-intro-heading em { font-style: normal; color: var(--auth-primary); }
+.auth-intro-description { max-width: 430px; color: var(--auth-muted); font-size: 15px; line-height: 1.9; margin: 0; }
+.auth-intro-divider { width: min(440px,90%); height: 1px; background: linear-gradient(90deg, var(--auth-primary), rgba(113,137,160,.2)); margin: 40px 0 29px; }
+.auth-intro-capabilities { display: grid; gap: 17px; color: #d5deea; font-size: 13px; }
+.auth-intro-capabilities > div { display: flex; align-items: center; gap: 16px; }
+.auth-capability-index { color: var(--auth-primary); font-family: "Chakra Petch", sans-serif; font-weight: 600; font-size: 15px; }
+.auth-intro-footnote { color: var(--auth-soft); font-family: "Chakra Petch", sans-serif; letter-spacing: 1.1px; font-size: 11px; display: flex; align-items: center; gap: 10px; }
+.auth-intro-footnote > span:first-child { color: var(--auth-primary); }
+.auth-intro-footline { display: inline-block; height: 1px; width: 30px; background: var(--auth-stroke); }
+.login-card {
+    position: relative;
+    width: min(100%, 490px);
+    max-width: 490px;
+    margin: 0 auto;
+    padding: 38px 40px;
+    background: linear-gradient(148deg, rgba(35,47,61,.97), rgba(22,31,43,.98));
+    border: 1px solid var(--auth-stroke);
+    border-top: 2px solid var(--auth-primary);
+    border-radius: 10px;
+    box-shadow: 0 24px 64px rgba(0,0,0,.30);
 }
+.login-card::before, .login-card::after { content:""; position:absolute; width:17px; height:17px; pointer-events:none; }
+.login-card::before { top: -2px; right: -1px; border-top: 2px solid var(--auth-primary); border-right:2px solid var(--auth-primary); }
+.login-card::after { bottom: -1px; left:-1px; border-bottom:1px solid var(--auth-primary); border-left:1px solid var(--auth-primary); }
+.login-card-kicker { margin-bottom: 20px; font-size: 11px; letter-spacing: 1.2px; }
+.login-card-kicker-mark { width: 7px; height: 7px; }
+.login-brand { text-align: center; margin-bottom: 23px; }
+.logo-box { width: 57px; height: 57px; display: flex; align-items:center; justify-content:center; border: 1px solid #596a7b; border-radius: 9px; margin: 0 auto 18px; }
+.logo-box img { display: block; width: 57px; height: 57px; max-width: 100%; object-fit: contain; border-radius: 9px;}
+.login-brand h1 { font-family:"Chakra Petch", sans-serif; font-size:clamp(25px,2.4vw,32px); line-height:1.2; letter-spacing: -.01em; font-weight:700; margin:0 0 9px; color:var(--auth-text); }
+.login-brand p { font-size:13px; color:var(--auth-muted); margin:0; line-height:1.65; }
+.login-card-divider { height: 1px; background: linear-gradient(90deg,rgba(255,135,54,.75),rgba(117,141,166,.18)); margin: 0 0 27px; }
+.login-form { display:flex; flex-direction:column; gap:21px; }
+.form-field { display:flex; flex-direction:column; gap:9px; }
+.field-label { margin:0; color:#e5edf6; font-size:13px; font-weight:600; }
+.field-label span { color:var(--auth-primary); }
+.password-label-row { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.forgot-placeholder { color:var(--auth-soft); font-size:11px; }
+.input-wrapper { position:relative; }
+.input-icon { display:flex; align-items:center; position:absolute; left:15px; top:50%; transform:translateY(-50%); pointer-events:none; color:#94a7bb; }
+.input-icon svg { width:18px; height:18px; fill:currentColor; }
+.roomify-input.form-control { width:100%; height:52px; padding:12px 14px 12px 47px; border:1px solid #405269; border-radius:7px; background:var(--auth-input); color:var(--auth-text); font:500 13px "Be Vietnam Pro",sans-serif; box-shadow:none; transition:border-color .18s ease,box-shadow .18s ease; }
+.roomify-input.form-control::placeholder { color:#92a3b6; opacity:1; }
+.roomify-input.form-control:focus { background:#121f2d; color:#fff; border-color:var(--auth-primary); outline:none; box-shadow:0 0 0 3px rgba(255,135,54,.13); }
+.roomify-input.form-control:-webkit-autofill, .roomify-input.form-control:-webkit-autofill:focus { -webkit-text-fill-color:#f3f6fa; -webkit-box-shadow:0 0 0 100px #121f2d inset; caret-color:#fff; }
+.password-input.form-control { padding-right:53px; }
+.password-toggle { position:absolute; right:8px; top:50%; transform:translateY(-50%); border:0; width:37px; height:37px; display:flex; align-items:center; justify-content:center; background:transparent; color:#c8d6e4; border-radius:7px; cursor:pointer; }
+.password-toggle svg { width:19px; height:19px; fill:currentColor; }
+.password-toggle:hover, .password-toggle:focus-visible { color:var(--auth-primary); background:#263547; outline:none; }
+.field-helper { color:var(--auth-soft); font-size:11px; line-height:1.65; }
+.field-error { color:var(--auth-danger); font-size:12px; line-height:1.5; }
+.field-error:empty { display:none; }
+.remember-row { display:flex; align-items:center; }
+.remember-label { display:inline-flex; align-items:center; gap:11px; color:#d8e3ef; cursor:pointer; font-size:12px; }
+.remember-label .form-check-input { margin:0; width:17px; height:17px; background-color:#101a26; border-color:#697a8f; cursor:pointer; }
+.remember-label .form-check-input:checked { background-color:var(--auth-primary); border-color:var(--auth-primary); }
+.remember-label .form-check-input:focus { box-shadow:0 0 0 3px rgba(255,135,54,.16); }
+.login-alert { display:flex; align-items:flex-start; gap:11px; padding:13px; border:1px solid #a65359; background:#37232c; border-radius:7px; color:#ffd0d0; font-size:12px; line-height:1.6; }
+.login-alert svg { width:18px; height:18px; flex:0 0 18px; fill:currentColor; margin-top:2px; }
+.login-alert > div { min-width:0; flex:1; overflow-wrap:anywhere; }
+.btn-login { min-height:52px; border:1px solid #ffa35e; border-radius:7px; background:var(--auth-primary); color:#171b22; display:flex; align-items:center; justify-content:center; gap:10px; font-family:"Chakra Petch", sans-serif; font-size:16px; font-weight:700; letter-spacing:.2px; cursor:pointer; transition:background-color .16s ease,transform .12s ease; }
+.btn-login:hover { background:var(--auth-primary-hover); }
+.btn-login:active { transform:translateY(1px); }
+.btn-login:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+.btn-login:disabled { opacity:.7; cursor:wait; }
+.btn-login svg { width:21px; height:21px; fill:currentColor; }
+.security-box { margin-top:26px; padding-top:22px; border-top:1px solid rgba(137,162,187,.22); text-align:center; }
+.security-badge { display:inline-flex; align-items:center; gap:9px; color:#cbd8e6; font-size:11px; line-height:1.6; }
+.security-badge svg { width:16px; height:16px; fill:var(--auth-primary); }
+.security-box p { margin:9px 0 0; color:var(--auth-soft); font-size:11px; line-height:1.6; }
+.auth-footer { color:#8798ad; text-align:center; padding:16px 20px 22px; font-family:"Chakra Petch",sans-serif; font-size:12px; }
+.input-validation-error.form-control { border-color:#f28c92; }
+.input-validation-error.form-control:focus { border-color:#ffb1b5; box-shadow:0 0 0 3px rgba(242,140,146,.13); }
 
-    .btn-login:hover {
-        background: var(--roomify-primary-hover);
-    }
-
-    .btn-login:active {
-        transform: translateY(1px);
-    }
-
-    .btn-login:disabled {
-        opacity: 0.7;
-        cursor: wait;
-    }
-
-    .btn-login svg {
-        width: 14px;
-        height: 14px;
-        fill: currentColor;
-    }
 
 
-/* =========================================================
-   SECURITY
-   ========================================================= */
+@media(prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none!important; scroll-behavior:auto!important; } }
 
-.security-box {
-    margin-top: 32px;
-    text-align: center;
+/* Login 10.6: one-column centered layout on every viewport. */
+.auth-main > .login-card { flex: 0 1 490px; }
+@media (max-width: 620px) {
+    .auth-main { padding: 24px 16px 38px; }
+    .login-card { padding: 28px 24px; }
+    .auth-topbar { padding: 0 16px; }
+    .auth-topbar-inner { min-height: 58px; font-size: 11px; }
+    .system-status { display: none; }
 }
-
-.security-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 12px;
-    background: #f5f8fc;
-    border: 1px solid #e4eaf2;
-    border-radius: 8px;
-    color: #526176;
-    font-size: 12px;
-}
-
-    .security-badge svg {
-        width: 14px;
-        height: 14px;
-        fill: currentColor;
-    }
-
-.security-box p {
-    margin: 8px 0 0;
-    font-size: 12px;
-    color: var(--roomify-muted);
-}
-
-
-/* =========================================================
-   FOOTER
-   ========================================================= */
-
-.auth-footer {
-    padding: 16px;
-    text-align: center;
-    font-size: 13px;
-    color: var(--roomify-muted);
-}
-
-
-/* =========================================================
-   VALIDATION
-   ========================================================= */
-
-.input-validation-error {
-    border-color: var(--roomify-danger);
-}
-
-    .input-validation-error:focus {
-        border-color: var(--roomify-danger);
-        box-shadow: 0 0 0 3px rgba(217, 45, 32, 0.08);
-    }
-
-
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
-
-@media (max-width: 600px) {
-
-    .auth-topbar {
-        padding: 16px 20px;
-    }
-
-    .auth-topbar-inner {
-        justify-content: center;
-    }
-
-    .system-status {
-        display: none;
-    }
-
-    .auth-main {
-        padding: 10px 16px 30px;
-    }
-
-    .login-card {
-        padding: 28px 22px;
-        border-radius: 14px;
-    }
-
-    .login-brand h1 {
-        font-size: 25px;
-    }
+@media (max-width: 380px) {
+    .login-card { padding: 24px 18px; }
+    .login-brand h1 { font-size: 26px; }
+    .auth-footer { font-size: 11px; }
 }

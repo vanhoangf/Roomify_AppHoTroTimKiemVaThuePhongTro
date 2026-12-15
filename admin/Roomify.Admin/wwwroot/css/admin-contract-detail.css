@@ -1,4 +1,4 @@
-﻿.contract-detail-page {
+.contract-detail-page {
     width: 100%;
     padding-bottom: 40px;
 }
@@ -686,3 +686,44 @@
         flex-direction: column;
     }
 }
+
+
+/* ===============================================================
+   ROOMIFY ADMIN / TITANIUM CORE V.03 / STEP 10
+   Chỉ đổi giao diện; không thay đổi binding hoặc luồng xử lý.
+   =============================================================== */
+
+.contract-detail-page{--ti-card:#1B2633;--ti-panel:#253444;--ti-border:#425267;--ti-text:#F3F7FC;--ti-muted:#BCCDDE;--ti-orange:#FF8736;color:var(--ti-text);}
+.contract-detail-page .contract-detail-breadcrumb, .contract-detail-page .contract-detail-breadcrumb a, .contract-detail-page .contract-detail-heading p{color:var(--ti-muted);}
+.contract-detail-page .contract-detail-breadcrumb strong{color:#FFAD73;}
+.contract-detail-page .contract-detail-heading h1, .contract-detail-page .contract-summary-card h2{color:var(--ti-text);font-family:'Chakra Petch','Be Vietnam Pro',sans-serif;}
+.contract-detail-page .contract-detail-back{background:var(--ti-panel);color:var(--ti-text);border:1px solid var(--ti-border);}
+.contract-detail-page .contract-summary-card, .contract-detail-page .contract-detail-card, .contract-detail-page .contract-side-card{background:var(--ti-card);color:var(--ti-text);border:1px solid var(--ti-border);}
+.contract-detail-page .contract-summary-card{border-top:2px solid var(--ti-orange);}
+.contract-detail-page .contract-summary-meta, .contract-detail-page .contract-summary-meta strong{color:var(--ti-muted);}
+.contract-detail-page .contract-card-heading h2, .contract-detail-page .contract-side-heading h2{color:var(--ti-text);}
+.contract-detail-page .contract-card-heading p{color:var(--ti-muted);}
+.contract-detail-page .contract-card-icon{background:#2E4154;}
+.contract-detail-page .contract-info-grid > div, .contract-detail-page .contract-side-info > div, .contract-detail-page .contract-property-info > div{background:var(--ti-panel);color:var(--ti-text);border-color:var(--ti-border);}
+.contract-detail-page .contract-info-grid span, .contract-detail-page .contract-side-info span, .contract-detail-page .contract-property-info span{color:var(--ti-muted);}
+.contract-detail-page .contract-info-grid strong, .contract-detail-page .contract-side-info strong, .contract-detail-page .contract-property-info strong{color:var(--ti-text);}
+.contract-detail-page .contract-person-profile, .contract-detail-page .contract-current-status{background:var(--ti-panel);color:var(--ti-text);}
+.contract-detail-page .contract-person-profile strong, .contract-detail-page .contract-current-status p{color:var(--ti-text);}
+.contract-detail-page .contract-person-profile span{color:var(--ti-muted);}
+.contract-detail-page .contract-timeline-item strong{color:var(--ti-text);}
+.contract-detail-page .contract-timeline-item div > span{color:var(--ti-muted);}
+.contract-detail-page .contract-timeline-item:not(:last-child)::before{background:#526072;}
+.contract-detail-page .contract-detail-error{background:var(--ti-card);color:var(--ti-muted);}
+.contract-detail-page .contract-detail-error h1{color:var(--ti-text);}
+.contract-detail-page .contract-detail-primary-link{background:var(--ti-orange);color:#111820;}
+
+.contract-detail-page .contract-info-grid > div:nth-child(odd), .contract-detail-page .contract-info-grid > div:nth-child(even){background:#253444;}
+.contract-detail-page .contract-finance-grid > div, .contract-detail-page .contract-room-box, .contract-detail-page .contract-terms, .contract-detail-page .contract-property-info, .contract-detail-page .contract-side-info{background:#243241;color:#F3F7FC;border-color:#425267;}
+.contract-detail-page .contract-finance-grid span, .contract-detail-page .contract-finance-grid small, .contract-detail-page .contract-room-main span, .contract-detail-page .contract-room-main small, .contract-detail-page .contract-terms p.empty{color:#BCCDDE;}
+.contract-detail-page .contract-finance-grid strong, .contract-detail-page .contract-room-main strong, .contract-detail-page .contract-terms p{color:#F3F7FC;}
+.contract-detail-page .contract-file-link, .contract-detail-page .contract-room-link{color:#FFAB74;}
+.contract-detail-page .contract-file-link:hover, .contract-detail-page .contract-room-link:hover{color:#FFD0A9;}
+.contract-detail-page .contract-status-pending, .contract-detail-page .detail-contract-status-pending{background:#49371F;color:#FFD392;}
+.contract-detail-page .detail-contract-status-active{background:#193C35;color:#81E3BC;}
+.contract-detail-page .detail-contract-status-completed{background:#1D3850;color:#A5D3FF;}
+.contract-detail-page .detail-contract-status-cancelled{background:#4A2831;color:#FFACB8;}

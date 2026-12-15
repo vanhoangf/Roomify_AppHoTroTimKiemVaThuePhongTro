@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
 
     "use strict";
 
@@ -57,6 +57,8 @@
     }
 
 
+    const chartRange = document.querySelector(".statistics-page")?.dataset.chartRange ?? "30";
+
     const revenueData =
         readJson(
             "statisticsRevenueData"
@@ -80,6 +82,31 @@
             "statisticsRoomsData"
         );
 
+
+    // Tổng hợp theo tháng chỉ khi người dùng chọn "Năm nay".
+    // Không nội suy ngày trống và không sửa dữ liệu từ Backend.
+    function prepareSeries(items, valueField) {
+        const rows = items.map(item => ({
+            date: String(item.date ?? item.Date ?? "").slice(0, 10),
+            value: Number(item[valueField] ?? item[valueField[0].toUpperCase() + valueField.slice(1)] ?? 0)
+        })).filter(item => /^\d{4}-\d{2}-\d{2}$/.test(item.date) && Number.isFinite(item.value));
+
+        if (chartRange !== "year") {
+            return rows.map(item => ({ ...item, label: formatDate(item.date), tooltip: formatFullDate(item.date) }));
+        }
+
+        const months = new Map();
+        rows.forEach(item => {
+            const key = item.date.slice(0, 7);
+            months.set(key, (months.get(key) ?? 0) + item.value);
+        });
+        return [...months.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([key, value]) => ({
+            date: key,
+            value,
+            label: key.slice(5, 7) + "/" + key.slice(0, 4),
+            tooltip: "Tháng " + key.slice(5, 7) + "/" + key.slice(0, 4)
+        }));
+    }
 
     // ============================================================
     // FORMAT
@@ -151,11 +178,11 @@
     // ============================================================
 
     Chart.defaults.font.family =
-        "Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+        "Be Vietnam Pro, system-ui, -apple-system, sans-serif";
 
 
     Chart.defaults.color =
-        "#748197";
+        "#C2D0E0";
 
 
     Chart.defaults.animation.duration =
@@ -206,7 +233,7 @@
                 ticks: {
 
                     color:
-                        "#8793a5",
+                        "#BAC9DA",
 
                     font: {
                         size: 9
@@ -234,7 +261,7 @@
 
                 grid: {
                     color:
-                        "#edf1f5",
+                        "#36495C",
 
                     drawTicks:
                         false
@@ -243,7 +270,7 @@
                 ticks: {
 
                     color:
-                        "#8793a5",
+                        "#BAC9DA",
 
                     padding:
                         10,
@@ -306,9 +333,7 @@
                             ];
 
 
-                        return formatFullDate(
-                            rawDate
-                        );
+                        return rawDate || "";
                     },
 
 
@@ -342,33 +367,10 @@
         }
 
 
-        const labels =
-            revenueData.map(
-                item =>
-                    formatDate(
-                        item.date
-                        ?? item.Date
-                    )
-            );
-
-
-        const values =
-            revenueData.map(
-                item =>
-                    Number(
-                        item.amount
-                        ?? item.Amount
-                        ?? 0
-                    )
-            );
-
-
-        const rawDates =
-            revenueData.map(
-                item =>
-                    item.date
-                    ?? item.Date
-            );
+        const points = prepareSeries(revenueData, "amount");
+        const labels = points.map(point => point.label);
+        const values = points.map(point => point.value);
+        const rawDates = points.map(point => point.tooltip);
 
 
         const chart =
@@ -376,7 +378,7 @@
                 canvas,
                 {
 
-                    type: "line",
+                    type: "bar",
 
 
                     data: {
@@ -387,34 +389,15 @@
                             {
                                 data: values,
 
-                                borderColor:
-                                    "#15945c",
-
-                                backgroundColor:
-                                    "rgba(21, 148, 92, 0.09)",
-
-                                borderWidth:
-                                    2,
-
-                                fill:
-                                    true,
-
-                                tension:
-                                    0.32,
-
-                                pointRadius:
-                                    values.length <= 30
-                                        ? 2.5
-                                        : 0,
-
-                                pointHoverRadius:
-                                    4,
-
-                                pointBackgroundColor:
-                                    "#15945c",
-
-                                pointBorderWidth:
-                                    0
+                                backgroundColor: "#FF8736",
+                                hoverBackgroundColor: "#FFAC74",
+                                borderColor: "#FF8736",
+                                borderWidth: 0,
+                                borderRadius: 5,
+                                borderSkipped: false,
+                                maxBarThickness: 44,
+                                categoryPercentage: 0.82,
+                                barPercentage: 0.86
                             }
                         ]
                     },
@@ -515,33 +498,10 @@
         }
 
 
-        const labels =
-            data.map(
-                item =>
-                    formatDate(
-                        item.date
-                        ?? item.Date
-                    )
-            );
-
-
-        const values =
-            data.map(
-                item =>
-                    Number(
-                        item.count
-                        ?? item.Count
-                        ?? 0
-                    )
-            );
-
-
-        const rawDates =
-            data.map(
-                item =>
-                    item.date
-                    ?? item.Date
-            );
+        const points = prepareSeries(data, "count");
+        const labels = points.map(point => point.label);
+        const values = points.map(point => point.value);
+        const rawDates = points.map(point => point.tooltip);
 
 
         const chart =
@@ -569,13 +529,15 @@
                                     1,
 
                                 borderRadius:
-                                    4,
+                                    5,
 
                                 borderSkipped:
                                     false,
 
                                 maxBarThickness:
-                                    34
+                                    34,
+                                categoryPercentage: 0.8,
+                                barPercentage: 0.86
                             }
                         ]
                     },
@@ -602,13 +564,13 @@
                             ),
 
 
-                        scales:
-                            commonScales(
-                                values.length,
-                                value =>
-                                    numberFormatter
-                                        .format(value)
-                            )
+                        scales: (() => {
+                            const scales = commonScales(values.length, value => numberFormatter.format(value));
+                            scales.y.ticks.stepSize = 1;
+                            scales.y.ticks.precision = 0;
+                            scales.y.suggestedMax = Math.max(1, ...values);
+                            return scales;
+                        })()
                     }
                 }
             );
@@ -638,7 +600,7 @@
             "#1764df",
 
         backgroundColor:
-            "rgba(23, 100, 223, 0.17)",
+            "#4A9DFF",
 
         label:
             "Hợp đồng"
@@ -657,7 +619,7 @@
             "#6656d8",
 
         backgroundColor:
-            "rgba(102, 86, 216, 0.16)",
+            "#A18AFF",
 
         label:
             "Người dùng"
@@ -676,7 +638,7 @@
             "#16889a",
 
         backgroundColor:
-            "rgba(22, 136, 154, 0.16)",
+            "#44CECA",
 
         label:
             "Phòng"

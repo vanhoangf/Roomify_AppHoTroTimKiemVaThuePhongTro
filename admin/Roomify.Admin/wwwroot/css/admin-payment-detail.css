@@ -862,3 +862,64 @@
         flex-direction: column;
     }
 }
+
+
+/* ===============================================================
+   ROOMIFY ADMIN / TITANIUM CORE V.03 / STEP 10
+   Chỉ đổi giao diện; không thay đổi binding hoặc luồng xử lý.
+   =============================================================== */
+
+.payment-detail-page{--ti-card:#1B2633;--ti-panel:#253444;--ti-border:#425267;--ti-text:#F3F7FC;--ti-muted:#BCCDDE;--ti-orange:#FF8736;color:var(--ti-text);}
+.payment-detail-page .payment-detail-breadcrumb, .payment-detail-page .payment-detail-breadcrumb a, .payment-detail-page .payment-detail-heading p{color:var(--ti-muted);}
+.payment-detail-page .payment-detail-breadcrumb strong{color:#FFAD73;}
+.payment-detail-page .payment-detail-heading h1, .payment-detail-page .payment-summary-card h2{color:var(--ti-text);font-family:'Chakra Petch','Be Vietnam Pro',sans-serif;}
+.payment-detail-page .payment-detail-back{background:var(--ti-panel);color:var(--ti-text);border:1px solid var(--ti-border);}
+.payment-detail-page .payment-summary-card, .payment-detail-page .payment-detail-card, .payment-detail-page .payment-side-card{background:var(--ti-card);color:var(--ti-text);border:1px solid var(--ti-border);}
+.payment-detail-page .payment-summary-card{border-top:2px solid var(--ti-orange);}
+.payment-detail-page .payment-summary-meta, .payment-detail-page .payment-summary-meta strong{color:var(--ti-muted);}
+.payment-detail-page .payment-card-heading h2, .payment-detail-page .payment-side-heading h2{color:var(--ti-text);}
+.payment-detail-page .payment-card-heading p{color:var(--ti-muted);}
+.payment-detail-page .payment-card-icon{background:#2E4154;}
+.payment-detail-page .payment-info-grid > div, .payment-detail-page .payment-side-info > div, .payment-detail-page .payment-property-info > div{background:var(--ti-panel);color:var(--ti-text);border-color:var(--ti-border);}
+.payment-detail-page .payment-info-grid span, .payment-detail-page .payment-side-info span, .payment-detail-page .payment-property-info span{color:var(--ti-muted);}
+.payment-detail-page .payment-info-grid strong, .payment-detail-page .payment-side-info strong, .payment-detail-page .payment-property-info strong{color:var(--ti-text);}
+.payment-detail-page .payment-person-profile, .payment-detail-page .payment-current-status{background:var(--ti-panel);color:var(--ti-text);}
+.payment-detail-page .payment-person-profile strong, .payment-detail-page .payment-current-status p{color:var(--ti-text);}
+.payment-detail-page .payment-person-profile span{color:var(--ti-muted);}
+.payment-detail-page .payment-timeline-item strong{color:var(--ti-text);}
+.payment-detail-page .payment-timeline-item div > span{color:var(--ti-muted);}
+.payment-detail-page .payment-timeline-item:not(:last-child)::before{background:#526072;}
+.payment-detail-page .payment-detail-error{background:var(--ti-card);color:var(--ti-muted);}
+.payment-detail-page .payment-detail-error h1{color:var(--ti-text);}
+.payment-detail-page .payment-detail-primary-link{background:var(--ti-orange);color:#111820;}
+
+.payment-detail-page .payment-info-grid > div:nth-child(odd), .payment-detail-page .payment-info-grid > div:nth-child(even), .payment-detail-page .payment-transaction-list, .payment-detail-page .payment-transaction-list > div, .payment-detail-page .payment-proof-empty, .payment-detail-page .payment-proof, .payment-detail-page .payment-note, .payment-detail-page .payment-related-card, .payment-detail-page .payment-property-info, .payment-detail-page .payment-confirmation, .payment-detail-page .payment-admin-notice{background:#253444;color:#F3F7FC;border-color:#425267;}
+.payment-detail-page .payment-proof-footer, .payment-detail-page .payment-proof-empty div{background:#202D3C;color:#BCCDDE;border-color:#425267;}
+.payment-detail-page .payment-transaction-list span, .payment-detail-page .payment-related-card span, .payment-detail-page .payment-related-card small, .payment-detail-page .payment-note p.empty, .payment-detail-page .payment-confirmation small, .payment-detail-page .payment-admin-notice p{color:#BCCDDE;}
+.payment-detail-page .payment-transaction-list strong, .payment-detail-page .payment-related-card strong, .payment-detail-page .payment-note p, .payment-detail-page .payment-confirmation strong, .payment-detail-page .payment-proof-footer strong{color:#F3F7FC;}
+.payment-detail-page .payment-proof-footer > a, .payment-detail-page .payment-related-card > a{color:#FFAC74;}
+.payment-detail-page .detail-payment-status-pending{background:#49371F;color:#FFD392;}
+.payment-detail-page .detail-payment-status-paid{background:#193C35;color:#81E3BC;}
+.payment-detail-page .detail-payment-status-failed{background:#4A2831;color:#FFACB8;}
+.payment-detail-page .detail-payment-status-cancelled{background:#323C49;color:#CAD4E0;}
+
+
+/* 10.2 — Payment detail: liên kết cùng hàng; không tác động route hay dữ liệu. */
+.payment-detail-page .payment-related-card > a {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+.payment-detail-page .payment-related-card > a > span {
+    display: inline;
+    margin: 0;
+    flex: 0 0 auto;
+    line-height: 1;
+    color: inherit;
+}

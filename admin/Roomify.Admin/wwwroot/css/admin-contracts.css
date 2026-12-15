@@ -1,4 +1,4 @@
-﻿.contracts-page {
+.contracts-page {
     width: 100%;
     padding-bottom: 40px;
 }
@@ -710,3 +710,54 @@
         grid-column: auto;
     }
 }
+
+
+/* ===============================================================
+   ROOMIFY ADMIN / TITANIUM CORE V.03 / STEP 10
+   Chỉ đổi giao diện; không thay đổi binding hoặc luồng xử lý.
+   =============================================================== */
+
+.contracts-page{--ti-bg:#10151E;--ti-card:#1B2633;--ti-panel:#243241;--ti-border:#405064;--ti-fg:#F3F7FC;--ti-muted:#BCCADA;--ti-accent:#FF8736;color:var(--ti-fg);}
+.contracts-page .contracts-heading h1{color:var(--ti-fg);font-family:'Chakra Petch','Be Vietnam Pro',sans-serif;}
+.contracts-page .contracts-breadcrumb, .contracts-page .contracts-breadcrumb span, .contracts-page .contracts-heading p{color:var(--ti-muted);}
+.contracts-page .contracts-breadcrumb strong{color:#FFAC74;}
+.contracts-page .contracts-status-tabs{background:var(--ti-card);border:1px solid var(--ti-border);}
+.contracts-page .contracts-status-tabs a{background:var(--ti-panel);color:var(--ti-muted);}
+.contracts-page .contracts-status-tabs a:hover{background:#344459;color:#fff;}
+.contracts-page .contracts-status-tabs a.active{background:var(--ti-accent);color:#171B21;}
+.contracts-page .contracts-kpi-card, .contracts-page .contracts-filter-card, .contracts-page .contracts-table-card{background:var(--ti-card);border:1px solid var(--ti-border);box-shadow:0 12px 30px rgba(0,0,0,.10);}
+.contracts-page .contracts-kpi-card > span, .contracts-page .contracts-kpi-card small{color:var(--ti-muted);}
+.contracts-page .contracts-kpi-card > strong{color:var(--ti-fg);}
+.contracts-page .contracts-search input, .contracts-page .contracts-filter-row select, .contracts-page .contracts-page-size select{background:#121C27;color:var(--ti-fg);border:1px solid var(--ti-border);color-scheme:dark;}
+.contracts-page .contracts-search input::placeholder{color:#9EADC0;opacity:1;}
+.contracts-page .contracts-search input:focus, .contracts-page .contracts-filter-row select:focus{border-color:var(--ti-accent);outline:2px solid rgba(255,135,54,.16);}
+.contracts-page .contracts-search svg{color:#AFC0D2;}
+.contracts-page .contracts-filter-button{background:var(--ti-accent);color:#171B21;border-color:var(--ti-accent);}
+.contracts-page .contracts-reset-button, .contracts-page .contracts-export-button{background:var(--ti-panel);color:var(--ti-fg);border:1px solid var(--ti-border);}
+.contracts-page .contracts-table-wrapper{background:var(--ti-card);}
+.contracts-page .contracts-table{background:transparent;color:var(--ti-fg);}
+.contracts-page .contracts-table th{background:#263749;color:#DCE8F5;border-color:var(--ti-border);}
+.contracts-page .contracts-table td{background:#1C2734;color:#D4E1ED;border-color:#354659;}
+.contracts-page .contracts-table tbody tr:nth-child(even) td{background:#22303D;}
+.contracts-page .contracts-table tbody tr:hover td{background:#304052;}
+.contracts-page .contracts-table .contract-row-cancelled td{color:#C1CDDA;}
+.contracts-page .contracts-table-footer{background:#1B2633;color:var(--ti-muted);border-top:1px solid var(--ti-border);}
+.contracts-page .contracts-page-size, .contracts-page .contracts-result-info{color:var(--ti-muted);}
+.contracts-page .contracts-result-info strong{color:var(--ti-fg);}
+.contracts-page .contracts-pagination a{background:var(--ti-panel);border:1px solid var(--ti-border);color:var(--ti-fg);}
+.contracts-page .contracts-pagination a.active{background:var(--ti-accent);color:#171B21;border-color:var(--ti-accent);}
+.contracts-page .contracts-pagination a.disabled{opacity:.45;}
+.contracts-page .contracts-state{background:var(--ti-card);color:var(--ti-muted);}
+.contracts-page .contracts-state h2{color:var(--ti-fg);}
+.contracts-page .contract-action-button{background:var(--ti-panel);border:1px solid var(--ti-border);color:var(--ti-fg);}
+.contracts-page .contract-action-menu{background:#202D3C;border:1px solid var(--ti-border);}
+.contracts-page .contract-action-menu .dropdown-item{color:var(--ti-fg);}
+.contracts-page .contract-action-menu .dropdown-item:hover{background:#35485D;color:#fff;}
+.contracts-page .contract-code-cell strong, .contracts-page .contract-person-cell strong, .contracts-page .contract-room-cell strong, .contracts-page .contract-money-cell strong, .contracts-page .contract-date-cell strong{color:var(--ti-fg);}
+.contracts-page .contract-code-cell span, .contracts-page .contract-person-cell span, .contracts-page .contract-room-cell span, .contracts-page .contract-money-cell span, .contracts-page .contract-date-cell span{color:var(--ti-muted);}
+
+
+.contract-status-pending, .contracts-tab-count.pending {background:#49371F;color:#FFD392;}
+.contract-status-active, .contracts-tab-count.active-status {background:#193C35;color:#81E3BC;}
+.contract-status-completed, .contracts-tab-count.completed {background:#1D3850;color:#A5D3FF;}
+.contract-status-cancelled, .contracts-tab-count.cancelled {background:#4A2831;color:#FFACB8;}
